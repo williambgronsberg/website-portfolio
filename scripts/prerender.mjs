@@ -132,18 +132,26 @@ try {
 }
 
 // ===== sitemap.xml =====
-// Public pages only (no /login, /admin). Items with an external `link` never open
-// /p/<slug>, so they are left out. Rebuilt on every deploy, like the pages above.
+// Public pages only (no /login, /admin). Rebuilt on every deploy, like the pages above.
+// Each item is listed at the page its card opens:
+//  - no link            → /p/<slug>
+//  - site-relative link → that page (legacy static pages such as /project-side-edge/)
+//  - external link      → left out, it is not on this site
 const lastmod = (ts) => (ts ? `\n    <lastmod>${String(ts).slice(0, 10)}</lastmod>` : "");
+const isSiteRelative = (url) => url.startsWith("/") && !url.startsWith("//");
+const itemPath = (item) =>
+  !item.link ? `/p/${encodeURIComponent(item.slug)}`
+  : isSiteRelative(item.link) ? encodeURI(decodeURI(item.link.split(/[?#]/)[0]))
+  : null;
 const sitemapUrls = [
   { path: "/" },
   { path: "/projects" },
   { path: "/articles" },
   ...items
-    .filter((item) => !item.link)
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-    .map((item) => ({ path: `/p/${encodeURIComponent(item.slug)}`, updated: item.updatedAt ?? item.createdAt })),
-];
+    .map((item) => ({ path: itemPath(item), updated: item.updatedAt ?? item.createdAt }))
+    .filter((entry) => entry.path),
+].filter((entry, i, all) => all.findIndex((e) => e.path === entry.path) === i);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapUrls
