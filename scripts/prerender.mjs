@@ -75,6 +75,7 @@ const fromValue = (v) =>
   : "booleanValue" in v ? v.booleanValue
   : "integerValue" in v ? Number(v.integerValue)
   : "doubleValue" in v ? v.doubleValue
+  : "timestampValue" in v ? v.timestampValue
   : "nullValue" in v ? null
   : "mapValue" in v ? Object.fromEntries(Object.entries(v.mapValue.fields ?? {}).map(([k, x]) => [k, fromValue(x)]))
   : "arrayValue" in v ? (v.arrayValue.values ?? []).map(fromValue)
@@ -107,8 +108,9 @@ async function publishedItems() {
     }));
 }
 
+let items = [];
 try {
-  const items = await publishedItems();
+  items = await publishedItems();
   for (const item of items) {
     // Items that link elsewhere never open /p/<slug>, but a page is harmless and keeps old links working.
     const thumb = item.thumb?.type === "image" ? item.thumb.url : null;
@@ -128,3 +130,34 @@ try {
   // Never fail the deploy over this: those pages still open through 404.html.
   console.warn(`prerender: skipped items (${err.message})`);
 }
+
+// ===== sitemap.xml =====
+// Public pages only (no /login, /admin). Rebuilt on every deploy, like the pages above.
+// Each item is listed at the page its card opens:
+//  - no link            → /p/<slug>
+//  - site-relative link → that page (legacy static pages such as /project-side-edge/)
+//  - external link      → left out, it is not on this site
+const lastmod = (ts) => (ts ? `\n    <lastmod>${String(ts).slice(0, 10)}</lastmod>` : "");
+const isSiteRelative = (url) => url.startsWith("/") && !url.startsWith("//");
+const itemPath = (item) =>
+  !item.link ? `/p/${encodeURIComponent(item.slug)}`
+  : isSiteRelative(item.link) ? encodeURI(decodeURI(item.link.split(/[?#]/)[0]))
+  : null;
+const sitemapUrls = [
+  { path: "/" },
+  { path: "/projects" },
+  { path: "/articles" },
+  ...items
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    .map((item) => ({ path: itemPath(item), updated: item.updatedAt ?? item.createdAt }))
+    .filter((entry) => entry.path),
+].filter((entry, i, all) => all.findIndex((e) => e.path === entry.path) === i);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls
+  .map(({ path, updated }) => `  <url>\n    <loc>${escapeHtml(SITE + path)}</loc>${lastmod(updated)}\n  </url>`)
+  .join("\n")}
+</urlset>
+`;
+writeFileSync(join(DIST, "sitemap.xml"), sitemap);
+console.log(`prerender: sitemap.xml with ${sitemapUrls.length} urls`);
