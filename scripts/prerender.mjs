@@ -75,6 +75,7 @@ const fromValue = (v) =>
   : "booleanValue" in v ? v.booleanValue
   : "integerValue" in v ? Number(v.integerValue)
   : "doubleValue" in v ? v.doubleValue
+  : "timestampValue" in v ? v.timestampValue
   : "nullValue" in v ? null
   : "mapValue" in v ? Object.fromEntries(Object.entries(v.mapValue.fields ?? {}).map(([k, x]) => [k, fromValue(x)]))
   : "arrayValue" in v ? (v.arrayValue.values ?? []).map(fromValue)
@@ -107,8 +108,9 @@ async function publishedItems() {
     }));
 }
 
+let items = [];
 try {
-  const items = await publishedItems();
+  items = await publishedItems();
   for (const item of items) {
     // Items that link elsewhere never open /p/<slug>, but a page is harmless and keeps old links working.
     const thumb = item.thumb?.type === "image" ? item.thumb.url : null;
@@ -128,3 +130,26 @@ try {
   // Never fail the deploy over this: those pages still open through 404.html.
   console.warn(`prerender: skipped items (${err.message})`);
 }
+
+// ===== sitemap.xml =====
+// Public pages only (no /login, /admin). Items with an external `link` never open
+// /p/<slug>, so they are left out. Rebuilt on every deploy, like the pages above.
+const lastmod = (ts) => (ts ? `\n    <lastmod>${String(ts).slice(0, 10)}</lastmod>` : "");
+const sitemapUrls = [
+  { path: "/" },
+  { path: "/projects" },
+  { path: "/articles" },
+  ...items
+    .filter((item) => !item.link)
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    .map((item) => ({ path: `/p/${encodeURIComponent(item.slug)}`, updated: item.updatedAt ?? item.createdAt })),
+];
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls
+  .map(({ path, updated }) => `  <url>\n    <loc>${escapeHtml(SITE + path)}</loc>${lastmod(updated)}\n  </url>`)
+  .join("\n")}
+</urlset>
+`;
+writeFileSync(join(DIST, "sitemap.xml"), sitemap);
+console.log(`prerender: sitemap.xml with ${sitemapUrls.length} urls`);
