@@ -34,7 +34,7 @@ function setMeta(html, key, value) {
   return html.replace(re, `$1${escapeHtml(value)}$2`);
 }
 
-function render({ path, title, description, image, imageIsDefault }) {
+function render({ path, title, description, image, imageIsDefault, noindex = false }) {
   const url = SITE + path;
   let html = template;
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`);
@@ -46,6 +46,8 @@ function render({ path, title, description, image, imageIsDefault }) {
   html = setMeta(html, "og:url", url);
   html = setMeta(html, "og:image:alt", title);
   if (path.startsWith("/p/")) html = setMeta(html, "og:type", "article");
+  // Private pages stay out of Google (and out of sitelinks under the main result).
+  if (noindex) html = setMeta(html, "robots", "noindex, nofollow");
   // Type/width/height only describe the default 1200×630 PNG card.
   if (!imageIsDefault) html = html.replace(/\s*<meta property="og:image:(width|height|type)" content="[^"]*">/g, "");
   return html;
@@ -63,8 +65,8 @@ const NAME = "William Berge Grønsberg";
 const pages = [
   { path: "/projects", title: `All projects · ${NAME}`, description: "Every project: web design, frontend, school and internship work." },
   { path: "/articles", title: `Articles · ${NAME}`, description: "Articles, reflections and documentation from school, internship and personal projects." },
-  { path: "/login", title: `Admin · ${NAME}`, description: "Admin login." },
-  { path: "/admin", title: `Admin · ${NAME}`, description: "Admin." },
+  { path: "/login", title: `Admin · ${NAME}`, description: "Admin login.", noindex: true },
+  { path: "/admin", title: `Admin · ${NAME}`, description: "Admin.", noindex: true },
 ];
 for (const page of pages) write(page.path, render({ ...page, image: DEFAULT_IMAGE, imageIsDefault: true }));
 
