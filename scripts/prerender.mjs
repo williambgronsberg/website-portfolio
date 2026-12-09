@@ -133,16 +133,14 @@ try {
 
 // ===== sitemap.xml =====
 // Public pages only (no /login, /admin). Rebuilt on every deploy, like the pages above.
-// Each item is listed at the page its card opens:
-//  - no link            → /p/<slug>
-//  - site-relative link → that page (legacy static pages such as /project-side-edge/)
-//  - external link      → left out, it is not on this site
+// Items are listed only when their card opens a site-relative page (legacy static pages such as /project-side-edge/).
+// Left out:
+//  - no link       → /p/<slug> pages are kept off the sitemap; they still open, they just aren't advertised
+//  - external link → not on this site
 const lastmod = (ts) => (ts ? `\n    <lastmod>${String(ts).slice(0, 10)}</lastmod>` : "");
 const isSiteRelative = (url) => url.startsWith("/") && !url.startsWith("//");
 const itemPath = (item) =>
-  !item.link ? `/p/${encodeURIComponent(item.slug)}`
-  : isSiteRelative(item.link) ? encodeURI(decodeURI(item.link.split(/[?#]/)[0]))
-  : null;
+  item.link && isSiteRelative(item.link) ? encodeURI(decodeURI(item.link.split(/[?#]/)[0])) : null;
 const sitemapUrls = [
   { path: "/" },
   { path: "/projects" },
