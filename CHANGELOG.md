@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/williambgronsberg/website-portfolio/compare/v1.2.0...v1.2.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **mobile:** show the name on two lines filling the width, in the hero and the intro ([7c59ac0](https://github.com/williambgronsberg/website-portfolio/commit/7c59ac014315d6fb92dc766ecce2499e7bc2b07f))
+
 ## [1.2.0](https://github.com/williambgronsberg/website-portfolio/compare/v1.1.0...v1.2.0) (2026-12-14)
 
 
