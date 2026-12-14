@@ -1,0 +1,20 @@
+# Changelog
+
+## [1.1.0](https://github.com/williambgronsberg/website-portfolio/compare/v1.0.0...v1.1.0) (2026-12-14)
+
+
+### Features
+
+* add haptic feedback on taps for Android and iOS ([2ac8b6b](https://github.com/williambgronsberg/website-portfolio/commit/2ac8b6bc737a82c31db2d4225bd1c11e70c74f6e))
+* **haptics:** ratchet ticks while scrolling on Android ([514d02c](https://github.com/williambgronsberg/website-portfolio/commit/514d02cb3b825a9102300c2e5b82b81b31cb4e76))
+* **home:** add ASCII portrait behind the hero title ([359d618](https://github.com/williambgronsberg/website-portfolio/commit/359d618b3f78845e7f50717cb12b2d0c3c8b2159))
+* name-scramble preloader that hands off to the hero ([#11](https://github.com/williambgronsberg/website-portfolio/issues/11)) ([521c339](https://github.com/williambgronsberg/website-portfolio/commit/521c339dbde939389f7ca9826062d1dec41c81ba))
+* replace Cookiebot with a lightweight cookie notice ([bf584a8](https://github.com/williambgronsberg/website-portfolio/commit/bf584a847b0ebb7373dbbd46135975742a1f761f))
+
+
+### Bug Fixes
+
+* **haptics:** fire the iOS haptic inside the tap and lengthen the Android pulse ([cae63a1](https://github.com/williambgronsberg/website-portfolio/commit/cae63a130284b36bd1ce266cf1f010f24f130f6e))
+* **haptics:** play iOS 26.5+ haptics from a real tap on a switch label ([16e475e](https://github.com/williambgronsberg/website-portfolio/commit/16e475e144f99239496a9058f79e093454f4b656))
+* **mobile:** stop iOS input zoom, enlarge tap targets, lock scroll behind menu ([5bf09f9](https://github.com/williambgronsberg/website-portfolio/commit/5bf09f9cb6c37a1703699573675e419522107852))
+* **seo:** redirect .html and trailing-slash URLs, noindex missing pages ([cc39139](https://github.com/williambgronsberg/website-portfolio/commit/cc39139a4f7671b2748c7d718673ff65f0416180))
