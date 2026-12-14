@@ -1,0 +1,54 @@
+name: Deploy to dev
+
+# Every push to main is built and published to
+# https://williambgronsberg.github.io/website-portfolio-dev/,
+# served by GitHub Pages from the williambgronsberg/website-portfolio-dev repo.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dev
+  cancel-in-progress: true
+
+jobs:
+  deploy-dev:
+    runs-on: ubuntu-latest
+    environment:
+      name: dev
+      url: https://williambgronsberg.github.io/website-portfolio-dev/
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Typecheck, build and prerender: a failure here stops the deploy.
+      - run: npm run build
+        env:
+          BASE_PATH: /website-portfolio-dev/
+
+      # Keep the dev site out of search engines and drop prod-only files.
+      - name: Make the build dev-only
+        run: |
+          find dist -name '*.html' -exec sed -i \
+            's|<meta name="robots" content="[^"]*">|<meta name="robots" content="noindex, nofollow">|' {} +
+          printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
+          rm -f dist/sitemap.xml dist/CNAME dist/google*.html
+
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.DEV_DEPLOY_KEY }}
+          external_repository: williambgronsberg/website-portfolio-dev
+          publish_branch: gh-pages
+          publish_dir: dist
+          force_orphan: true
+          commit_message: Deploy ${{ github.sha }}

@@ -3,7 +3,7 @@ import { computed, inject, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { useContent } from "@/composables/useContent";
 import { useAuth } from "@/composables/useAuth";
-import { isExternal, mediaTypeFromUrl, parseBody, type Item, type ToastType } from "@/types";
+import { isExternal, mediaTypeFromUrl, parseBody, withBase, type Item, type ToastType } from "@/types";
 
 const props = defineProps<{ slug: string }>();
 
@@ -31,7 +31,7 @@ async function load(slug: string) {
 watch(() => props.slug, load, { immediate: true });
 
 // The detail page falls back to the card's content, so every item has a decent page.
-const heroUrl = computed(() => item.value?.hero || item.value?.thumb?.url || "");
+const heroUrl = computed(() => withBase(item.value?.hero || item.value?.thumb?.url || ""));
 const heroIsVideo = computed(() => !!heroUrl.value && mediaTypeFromUrl(heroUrl.value) === "video");
 const lead = computed(() => {
   const l = item.value?.lead.filter(Boolean) ?? [];
@@ -103,7 +103,7 @@ async function copyHex(hex: string) {
         <div v-if="item.links.length || item.link" class="d-links">
           <a
             v-if="item.link"
-            :href="item.link"
+            :href="withBase(item.link)"
             class="d-link"
             :target="isExternal(item.link) ? '_blank' : undefined"
             rel="noopener"
@@ -113,7 +113,7 @@ async function copyHex(hex: string) {
           <a
             v-for="(link, i) in item.links"
             :key="i"
-            :href="link.url"
+            :href="withBase(link.url)"
             class="d-link"
             :target="isExternal(link.url) ? '_blank' : undefined"
             rel="noopener"
@@ -133,8 +133,8 @@ async function copyHex(hex: string) {
 
         <div v-if="item.gallery.length || item.palette.length" class="d-gallery">
           <div v-for="(img, i) in item.gallery" :key="i" class="d-img" :class="img.size">
-            <video v-if="mediaTypeFromUrl(img.url) === 'video'" :src="img.url" autoplay loop muted playsinline></video>
-            <img v-else :src="img.url" :alt="img.alt" loading="lazy" />
+            <video v-if="mediaTypeFromUrl(img.url) === 'video'" :src="withBase(img.url)" autoplay loop muted playsinline></video>
+            <img v-else :src="withBase(img.url)" :alt="img.alt" loading="lazy" />
           </div>
           <div v-if="item.palette.length" class="d-img split">
             <div class="d-color-card" aria-label="Project color palette">

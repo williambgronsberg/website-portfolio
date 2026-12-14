@@ -120,6 +120,16 @@ export function isExternal(url: string): boolean {
   return /^(https?:)?\/\//.test(url) || url.startsWith("mailto:");
 }
 
+/**
+ * Prefixes a site-relative URL ("/assets/…") with the deploy base path.
+ * Prod is served from "/", so this is a no-op there; the dev build lives under
+ * "/website-portfolio-dev/" on GitHub Pages and needs the prefix.
+ */
+export function withBase(url: string): string {
+  if (!url || !url.startsWith("/") || url.startsWith("//")) return url;
+  return import.meta.env.BASE_URL.replace(/\/$/, "") + url;
+}
+
 export function mediaTypeFromUrl(url: string): MediaType {
   return /\.(mp4|webm|mov|m4v)(\?|$)/i.test(url) || url.includes("/video/upload/") ? "video" : "image";
 }
