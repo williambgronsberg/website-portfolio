@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { provide, ref } from "vue";
 import type { ToastType } from "@/types";
+import CookieBanner from "@/components/CookieBanner.vue";
 
 const toast = ref<{ message: string; type: ToastType } | null>(null);
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -16,6 +17,7 @@ provide("showToast", showToast);
 
 <template>
   <RouterView />
+  <CookieBanner />
   <div class="toast" :class="[toast?.type, { show: toast }]" role="status" aria-live="polite">
     {{ toast?.message }}
   </div>
