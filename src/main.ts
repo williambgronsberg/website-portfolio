@@ -4,5 +4,6 @@ import { router } from "./router";
 import "aos/dist/aos.css";
 import "./home.css";
 import "./style.css";
+import "./mobile.css";
 
 createApp(App).use(router).mount("#app");

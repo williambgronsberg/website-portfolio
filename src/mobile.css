@@ -1,0 +1,83 @@
+/* ===== MOBILE & TOUCH =====
+   Loaded last so it can adjust the page styles for phones and tablets. */
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+/* No grey flash on tap, and no double-tap-to-zoom delay on controls. */
+a,
+button,
+label,
+summary,
+[role="button"] {
+	-webkit-tap-highlight-color: transparent;
+	touch-action: manipulation;
+}
+
+/* The page behind the open menu should not scroll. */
+html:has(#menu-icon:checked),
+body:has(#menu-icon:checked) {
+	overflow: hidden;
+}
+
+/* 100vh is taller than the visible screen on phones while the browser toolbar shows,
+   so the hero jumped as you scrolled. svh is the visible height. */
+@media (max-width: 900px) {
+	@supports (height: 100svh) {
+		.hero {
+			min-height: 100svh;
+		}
+	}
+}
+
+@media (pointer: coarse) {
+	/* iOS Safari zooms the page into any field smaller than 16px. */
+	input:not([type="checkbox"]):not([type="radio"]),
+	textarea,
+	select {
+		font-size: 16px !important;
+	}
+
+	/* 44px touch area for the close ✕ (same visual position). */
+	.close-btn {
+		top: 20px;
+		right: 20px;
+		width: 44px;
+		height: 44px;
+	}
+
+	/* Small text links: a taller touch area without moving the layout. */
+	footer a,
+	.d-empty a {
+		display: inline-block;
+		padding: 14px 4px;
+		margin: -14px -4px;
+	}
+
+	.login-back {
+		padding: 16px 0;
+		margin-top: 2px;
+	}
+}
+
+@media (pointer: coarse) and (max-width: 900px) {
+	.close-btn {
+		top: 8px;
+		right: 8px;
+	}
+}
+
+/* Touch screens keep :hover after a tap, which left the menu button highlighted. */
+@media (hover: none) {
+	.nav-btn:hover {
+		border-color: rgba(255, 255, 255, .12);
+		background: rgba(255, 255, 255, .03);
+	}
+
+	.nav a:hover,
+	footer a:hover {
+		color: inherit;
+	}
+}
