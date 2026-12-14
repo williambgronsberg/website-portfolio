@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import { withBase } from "@/types";
 
 const open = ref(false);
 </script>
@@ -15,7 +16,7 @@ const open = ref(false);
     <ul>
       <li><a href="#articles" @click="open = false">Articles</a></li>
       <li><a href="#projects" @click="open = false">Projects</a></li>
-      <li><a href="/project-side-edge/service/" @click="open = false">Hire me</a></li>
+      <li><a :href="withBase('/project-side-edge/service/')" @click="open = false">Hire me</a></li>
     </ul>
   </nav>
 </template>

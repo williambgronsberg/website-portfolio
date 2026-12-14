@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
-import type { Item } from "@/types";
+import { withBase, type Item } from "@/types";
 
 const props = defineProps<{ item: Item }>();
 
@@ -10,7 +10,7 @@ const props = defineProps<{ item: Item }>();
 const tag = computed(() => (props.item.link ? "a" : RouterLink));
 const attrs = computed(() =>
   props.item.link
-    ? { href: props.item.link }
+    ? { href: withBase(props.item.link) }
     : { to: { name: "item", params: { slug: props.item.slug } } }
 );
 </script>
@@ -19,9 +19,9 @@ const attrs = computed(() =>
   <component :is="tag" v-bind="attrs" class="project" data-aos="fade-up">
     <div v-if="item.thumb?.url" class="thumb">
       <video v-if="item.thumb.type === 'video'" autoplay loop muted playsinline :aria-label="item.thumb.alt">
-        <source :src="item.thumb.url" />
+        <source :src="withBase(item.thumb.url)" />
       </video>
-      <img v-else :src="item.thumb.url" :alt="item.thumb.alt" loading="lazy" />
+      <img v-else :src="withBase(item.thumb.url)" :alt="item.thumb.alt" loading="lazy" />
     </div>
 
     <div class="project-info">

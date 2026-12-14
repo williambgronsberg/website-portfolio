@@ -9,8 +9,9 @@ export default defineConfig({
       "@": resolve(import.meta.dirname, "src"),
     },
   },
-  // Custom domain (williambgronsberg.no) is served from the root.
-  base: "/",
+  // Prod (williambgronsberg.no) is served from the root. The dev build sets
+  // BASE_PATH=/website-portfolio-dev/ for its GitHub Pages project URL.
+  base: process.env.BASE_PATH || "/",
   build: {
     outDir: "dist",
     // Firebase is most of the bundle; it is cached after the first visit.

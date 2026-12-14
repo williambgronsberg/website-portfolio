@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Item } from "@/types";
+import { withBase, type Item } from "@/types";
 import ContentCard from "@/components/ContentCard.vue";
 
 defineProps<{
@@ -35,7 +35,7 @@ defineProps<{
           <span>{{ seeAll.label }}</span>
           <span>›</span>
         </RouterLink>
-        <a v-else :href="seeAll.href" class="see-all-btn">
+        <a v-else :href="withBase(seeAll.href ?? '')" class="see-all-btn">
           <span>{{ seeAll.label }}</span>
           <span>›</span>
         </a>
