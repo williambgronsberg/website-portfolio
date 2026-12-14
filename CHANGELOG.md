@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/williambgronsberg/website-portfolio/compare/v1.1.0...v1.2.0) (2026-12-14)
+
+
+### Features
+
+* remove the cookie notice ([bc6f377](https://github.com/williambgronsberg/website-portfolio/commit/bc6f377e5015b5f4915d45456ab8c87250c5196f))
+
 ## [1.1.0](https://github.com/williambgronsberg/website-portfolio/compare/v1.0.0...v1.1.0) (2026-12-14)
 
 
