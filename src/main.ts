@@ -5,5 +5,7 @@ import "aos/dist/aos.css";
 import "./home.css";
 import "./style.css";
 import "./mobile.css";
+import { installTapHaptics } from "./haptics";
 
 createApp(App).use(router).mount("#app");
+installTapHaptics();
