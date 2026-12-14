@@ -59,8 +59,65 @@ const INTERACTIVE =
 /** One light tap for every link, button and toggle on the site. */
 export function installTapHaptics() {
   if (!isTouch) return;
-  if (canVibrate) installVibrateOnClick();
-  else if (isIOS) installIOSTapSwitches();
+  if (canVibrate) {
+    installVibrateOnClick();
+    installScrollTicks();
+  } else if (isIOS) installIOSTapSwitches();
+}
+
+/*
+ * Ratchet ticks while scrolling (Android only: iOS plays web haptics only on a tap).
+ * The longer you keep scrolling without pausing, the tighter it gets: the ticks come
+ * closer together (200px → 50px apart) and stronger (12ms → 26ms). A short pause resets it.
+ * Chrome ignores vibrate() until the visitor has tapped the page once.
+ */
+const SCROLL = { maxTension: 3000, stepFrom: 200, stepTo: 50, msFrom: 12, msTo: 26, minGap: 40, resetAfter: 220 };
+
+function installScrollTicks() {
+  let lastY = window.scrollY;
+  let sinceTick = 0;
+  let tension = 0;
+  let lastTick = 0;
+  let idle: number | undefined;
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      const y = window.scrollY;
+      const moved = Math.abs(y - lastY);
+      lastY = y;
+      if (!moved) return;
+      // A jump (anchor link, scroll restore) isn't a drag: reset instead of ticking.
+      if (moved > window.innerHeight) {
+        tension = 0;
+        sinceTick = 0;
+        return;
+      }
+
+      tension += moved;
+      sinceTick += moved;
+      clearTimeout(idle);
+      idle = window.setTimeout(() => {
+        tension = 0;
+        sinceTick = 0;
+      }, SCROLL.resetAfter);
+
+      const t = Math.min(tension / SCROLL.maxTension, 1);
+      if (sinceTick < SCROLL.stepFrom - (SCROLL.stepFrom - SCROLL.stepTo) * t) return;
+      sinceTick = 0;
+
+      const now = performance.now();
+      if (now - lastTick < SCROLL.minGap) return;
+      if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+      lastTick = now;
+      try {
+        navigator.vibrate(Math.round(SCROLL.msFrom + (SCROLL.msTo - SCROLL.msFrom) * t));
+      } catch {
+        // never let haptics break scrolling
+      }
+    },
+    { passive: true },
+  );
 }
 
 function installVibrateOnClick() {
