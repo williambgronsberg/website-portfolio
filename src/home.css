@@ -491,10 +491,17 @@ footer a:hover {
 		max-width: 440px;
 	}
 
+	/* Two lines ("William B." / "Groensberg") filling the width, like desktop.
+	   9.15em ≈ the widest line at any weight, plus a little room; 68px = body + wrapper padding. */
 	.breathe-animation h1 {
-		font-size: clamp(30px, 9vw, 52px);
+		font-size: calc((100vw - 68px) / 9.15);
 		line-height: .9;
 		letter-spacing: -.03em;
+	}
+
+	html body .breathe-animation h1 > span {
+		display: block;
+		white-space: nowrap;
 	}
 
 	.editorial-section {
@@ -562,8 +569,8 @@ footer a:hover {
 	}
 
 	.breathe-animation h1 {
-		font-size: clamp(26px, 8vw, 40px);
-		line-height: .92;
+		font-size: calc((100vw - 40px) / 9.15);
+		line-height: .9;
 	}
 
 	.caption {

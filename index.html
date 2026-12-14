@@ -155,7 +155,12 @@
 		@media (max-width: 1100px) { .pl { padding-left: calc(24px + 36px); padding-right: calc(24px + 36px); } }
 		@media (max-width: 900px) {
 			.pl { padding: 18px 34px 32px; }
-			.pl-name { font-size: clamp(30px, 9vw, 52px); letter-spacing: -.03em; }
+			/* Same size and two-line layout as the mobile hero, so the letters land 1:1 */
+			.pl-name { font-size: calc((100vw - 68px) / 9.15); letter-spacing: -.03em; white-space: normal; text-align: left; }
+			.pl-word { display: block; }
+		}
+		@media (max-width: 520px) {
+			.pl-name { font-size: calc((100vw - 40px) / 9.15); }
 			.pl-row:first-child .pl-cap:last-child { display: none; }
 		}
 		@media (prefers-reduced-motion: reduce) {
