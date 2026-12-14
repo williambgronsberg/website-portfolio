@@ -3,6 +3,7 @@ import { computed, inject, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { useContent } from "@/composables/useContent";
 import { useAuth } from "@/composables/useAuth";
+import { useNoindex } from "@/composables/useNoindex";
 import { isExternal, mediaTypeFromUrl, parseBody, withBase, type Item, type ToastType } from "@/types";
 
 const props = defineProps<{ slug: string }>();
@@ -14,15 +15,22 @@ const { whenReady } = useAuth();
 
 const item = ref<Item | null>(null);
 const loading = ref(true);
+const loadFailed = ref(false);
+
+// noindex only when the item really doesn't exist, never when loading failed
+// (e.g. a crawler's Firestore request timing out), so real pages are never dropped.
+useNoindex(() => !loading.value && !item.value && !loadFailed.value);
 
 async function load(slug: string) {
   loading.value = true;
+  loadFailed.value = false;
   await whenReady(); // so an admin can preview drafts
   try {
     item.value = await getItem(slug);
   } catch (err) {
     console.error(err);
     item.value = null;
+    loadFailed.value = true;
   }
   loading.value = false;
   if (item.value) document.title = `${item.value.title} · William Berge Grønsberg`;

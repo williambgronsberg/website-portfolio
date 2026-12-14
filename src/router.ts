@@ -30,6 +30,22 @@ export const router = createRouter({
   },
 });
 
+// GitHub Pages also serves every prerendered page at its file name (/projects.html,
+// /p/<slug>.html, /index.html), and Google tries trailing-slash variants (/projects/).
+// Send those to the real route instead of showing "Not found" (a soft 404).
+export function canonicalPath(path: string): string {
+  let p = path;
+  if (p.endsWith("/index.html")) p = p.slice(0, -"index.html".length);
+  else if (p.endsWith(".html")) p = p.slice(0, -".html".length);
+  if (p.length > 1) p = p.replace(/\/+$/, "");
+  return p || "/";
+}
+
+router.beforeEach((to) => {
+  const path = canonicalPath(to.path);
+  return path === to.path ? true : { path, query: to.query, hash: to.hash, replace: true };
+});
+
 router.beforeEach(async (to) => {
   if (!to.meta.requiresAdmin) return true;
   const { whenReady, isAdmin } = useAuth();
