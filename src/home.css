@@ -161,6 +161,30 @@ video {
 	align-items: end;
 	padding-bottom: 72px;
 	position: relative;
+	isolation: isolate;
+}
+
+/* ASCII portrait layer: sits behind the hero text, fades out at the edges */
+.hero-ascii {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background: url("/assets/img/hero-ascii.webp") center 30% / cover no-repeat;
+	mix-blend-mode: screen;
+	opacity: .45;
+	-webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 45%, #000 25%, transparent 100%);
+	mask-image: radial-gradient(ellipse 55% 60% at 50% 45%, #000 25%, transparent 100%);
+	animation: asciiIn 1.6s ease both;
+}
+
+@keyframes asciiIn {
+	from { opacity: 0; transform: scale(1.03); }
+	to { opacity: .45; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero-ascii { animation: none; }
 }
 
 .hero-title {
