@@ -91,11 +91,11 @@ video {
 	transition: .25s ease;
 }
 
-.nav-btn span:first-child {
+.nav-btn span:first-of-type {
 	transform: translateY(-4px);
 }
 
-.nav-btn span:last-child {
+.nav-btn span:last-of-type {
 	transform: translateY(4px);
 }
 
@@ -103,11 +103,11 @@ video {
 	display: none;
 }
 
-#menu-icon:checked+.nav-btn span:first-child {
+#menu-icon:checked+.nav-btn span:first-of-type {
 	transform: rotate(45deg);
 }
 
-#menu-icon:checked+.nav-btn span:last-child {
+#menu-icon:checked+.nav-btn span:last-of-type {
 	transform: rotate(-45deg);
 }
 

@@ -74,8 +74,8 @@
 	transition: .2s ease;
 }
 
-.close-btn span:first-child { transform: rotate(45deg); }
-.close-btn span:last-child { transform: rotate(-45deg); }
+.close-btn span:first-of-type { transform: rotate(45deg); }
+.close-btn span:last-of-type { transform: rotate(-45deg); }
 .close-btn:hover span { background: #fff; }
 
 .d-caption {

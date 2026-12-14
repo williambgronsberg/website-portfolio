@@ -81,3 +81,25 @@ body:has(#menu-icon:checked) {
 		color: inherit;
 	}
 }
+
+/* iOS haptics: invisible switch label laid over each link/button (see src/haptics.ts). */
+.haptic-tap {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	margin: 0;
+	padding: 0;
+	opacity: 0;
+	cursor: inherit;
+	-webkit-tap-highlight-color: transparent;
+	-webkit-touch-callout: none;
+}
+
+.haptic-tap input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	opacity: 0;
+	pointer-events: none;
+}

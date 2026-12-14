@@ -58,7 +58,12 @@ const INTERACTIVE =
 
 /** One light tap for every link, button and toggle on the site. */
 export function installTapHaptics() {
-  if (!isTouch || (!canVibrate && !isIOS)) return;
+  if (!isTouch) return;
+  if (canVibrate) installVibrateOnClick();
+  else if (isIOS) installIOSTapSwitches();
+}
+
+function installVibrateOnClick() {
   let last = 0;
   document.addEventListener(
     "click",
@@ -74,4 +79,58 @@ export function installTapHaptics() {
     },
     { capture: true, passive: true },
   );
+}
+
+/*
+ * iOS 26.5+ only plays the switch haptic when a real finger taps the switch's <label>;
+ * clicking it from script (label.click()) no longer ticks. So every link and button gets
+ * an invisible <label> with a switch laid over it (as its last child, so :active/:hover
+ * still apply to the real element). The finger taps the label → the switch toggles and
+ * iOS plays the tick → we pass the tap on to the real link/button with host.click().
+ */
+const IOS_HOSTS = 'a[href], button, summary, [role="button"], label.nav-btn';
+
+function attachTapSwitch(host: HTMLElement) {
+  // Vue can wipe extra children when it re-renders a link's text, so check for the label itself.
+  if (host.querySelector(":scope > .haptic-tap") || host.closest("[data-haptic], [contenteditable]")) return;
+  if (getComputedStyle(host).position === "static") host.style.position = "relative";
+
+  const label = document.createElement("label");
+  label.className = "haptic-tap";
+  label.setAttribute("data-haptic", "");
+  label.setAttribute("aria-hidden", "true");
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  input.setAttribute("switch", "");
+  input.tabIndex = -1;
+  label.appendChild(input);
+
+  // The label's own click: keep it away from the host's handlers (e.g. RouterLink),
+  // let the browser toggle the switch, and replay the tap on the real element.
+  label.addEventListener("click", (e) => {
+    if (e.target !== label) return;
+    e.stopPropagation();
+    if (host instanceof HTMLButtonElement && host.disabled) return;
+    host.click();
+  });
+  // The click the label sends to the switch must not reach the host either.
+  input.addEventListener("click", (e) => e.stopPropagation());
+
+  host.appendChild(label);
+}
+
+function installIOSTapSwitches() {
+  const scan = (root: ParentNode) => {
+    root.querySelectorAll<HTMLElement>(IOS_HOSTS).forEach(attachTapSwitch);
+  };
+  scan(document);
+  let queued = false;
+  new MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      scan(document);
+    });
+  }).observe(document.body, { childList: true, subtree: true });
 }
