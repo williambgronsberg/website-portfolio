@@ -43,6 +43,8 @@ jobs:
             's|<meta name="robots" content="[^"]*">|<meta name="robots" content="noindex, nofollow">|' {} +
           printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
           rm -f dist/sitemap.xml dist/CNAME dist/google*.html
+          # Test pages that only exist on dev.
+          cp -r dev-only/. dist/
 
       - uses: peaceiris/actions-gh-pages@v4
         with:
