@@ -24,8 +24,6 @@ usePageEffects(root, published);
 
     <div class="wrapper">
       <header class="hero">
-        <div class="hero-ascii" aria-hidden="true"></div>
-
         <div class="hero-title">
           <p class="caption">Portfolio · Web design · Development</p>
 
