@@ -3,15 +3,17 @@
  *  - Android (Chrome, Edge, Samsung Internet, Opera…): the Vibration API.
  *  - iPhone/iPad (Safari and every iOS browser, iOS 18+): Safari has no Vibration API,
  *    but toggling an <input type="checkbox" switch> plays the system haptic, so we click
- *    a hidden one. It only works inside a tap, which is when we call it.
+ *    a hidden one. iOS only plays it while it is handling the tap itself, so the first
+ *    tick must run synchronously in the click handler (not in a setTimeout).
  *  - Desktop and older iOS: no vibration hardware or API, so it does nothing.
  */
 
 export type HapticKind = "tap" | "success" | "error";
 
 const PATTERNS: Record<HapticKind, number | number[]> = {
-  tap: 8,
-  success: [10, 60, 10],
+  // Under ~15ms many Android vibration motors don't spin up at all.
+  tap: 18,
+  success: [18, 70, 18],
   error: [30, 60, 30, 60, 30],
 };
 const IOS_TICKS: Record<HapticKind, number> = { tap: 1, success: 2, error: 3 };
@@ -43,7 +45,8 @@ export function haptic(kind: HapticKind = "tap") {
     if (canVibrate) {
       navigator.vibrate(PATTERNS[kind]);
     } else if (isIOS) {
-      for (let i = 0; i < IOS_TICKS[kind]; i++) setTimeout(iosTick, i * 90);
+      iosTick(); // synchronous: still inside the user's tap
+      for (let i = 1; i < IOS_TICKS[kind]; i++) setTimeout(iosTick, i * 90);
     }
   } catch {
     // Haptics are a nice-to-have; never let them break a tap.
