@@ -92,9 +92,9 @@ A portfolio uses a tiny fraction of this. On the Spark plan, Firebase stops serv
 
 `/admin` has a **Continue with Google** button. Turn it on once in Firebase under **Authentication → Sign-in method → Add new provider → Google → Enable**. Only Google accounts that have an `admins/<uid>` document can get in.
 
-## MCP: write article drafts with Claude
+## MCP: write article and project drafts with Claude
 
-`mcp/server.mjs` is an MCP server with four tools: `list_articles`, `get_article`, `create_article_draft` and `update_article_draft`. It is **draft-only**: it can't publish, unpublish or delete, and you publish drafts yourself in `/admin`.
+`mcp/server.mjs` is an MCP server with eight tools: `list_articles`, `get_article`, `create_article_draft`, `update_article_draft`, and the same four for projects (`list_projects`, `get_project`, `create_project_draft`, `update_project_draft`). It is **draft-only**: it can't publish, unpublish or delete, and you publish drafts yourself in `/admin`.
 
 It signs in as a separate bot admin account, so the Firestore rules still apply.
 
@@ -109,6 +109,6 @@ Setup (once):
      -e PORTFOLIO_MCP_PASSWORD='<the password>' \
      -- node "$(pwd)/server.mjs"
    ```
-4. Ask Claude something like *"Write a draft article about …"*.
+4. Ask Claude something like *"Write a draft article about …"* or *"Add my chess game as a project draft"*.
 
 To revoke access, delete `admins/<bot UID>` in Firestore, or delete the bot user.
