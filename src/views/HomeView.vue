@@ -3,6 +3,7 @@ import { computed, ref } from "vue";
 import SiteNav from "@/components/SiteNav.vue";
 import SiteFooter from "@/components/SiteFooter.vue";
 import EditorialSection from "@/components/EditorialSection.vue";
+import AsciiSweater from "@/components/AsciiSweater.vue";
 import { byKind, useContent } from "@/composables/useContent";
 import { usePageEffects } from "@/composables/usePageEffects";
 
@@ -82,6 +83,8 @@ usePageEffects(root, published);
           :loaded="publishedLoaded"
           :see-all="{ label: 'See all articles', to: '/articles' }"
         />
+
+        <AsciiSweater />
       </main>
 
       <SiteFooter />
