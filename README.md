@@ -48,6 +48,8 @@ Only users with a document in `admins` can publish. Anyone else who signs in is 
 1. Go to **Project settings**, then **Your apps**, then **Web**, and register an app. Don't tick Hosting.
 2. Put the `VITE_FIREBASE_*` values in `.env.production`, which is committed and used by the GitHub Actions build, and in `.env` for local development (see `.env.example`). The web config isn't secret: it ships in the site's JavaScript anyway, and `firestore.rules` controls access.
 
+The dev site (main, built by dev.yml) uses its own Firebase project, `test-8cfa9`, so testing on dev never touches prod data. dev.yml copies `.env.dev` to the gitignored `.env.production.local`, which Vite and `scripts/prerender.mjs` prefer over `.env.production`. Prod builds (release.yml, ci.yml) and the MCP server keep using `.env.production`.
+
 ### 5. Media (pick one)
 - **Free, no extra account:** put images and videos in `public/assets/…`, push, then in the admin panel enter the path, for example `/assets/img/photo.jpg`. Any image URL works too.
 - **Upload from the admin panel (free Cloudinary account, no card):**
