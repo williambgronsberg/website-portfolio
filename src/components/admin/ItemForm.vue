@@ -64,6 +64,8 @@ function build(): ItemInput | null {
     title: draft.title.trim(),
     summary: draft.summary.trim(),
     body: draft.body.trim(),
+    demo: draft.demo.trim(),
+    setup: draft.setup.trim(),
     link: linkText.value.trim() || null,
     thumb: thumbUrl.value
       ? { url: thumbUrl.value, alt: thumbAlt.value.trim() || draft.title.trim(), type: thumbType.value }
@@ -181,6 +183,25 @@ Leave a blank line between paragraphs.
       ></textarea>
       <span class="form-hint">Blank line = new paragraph · "## " heading · "### " subheading · "> " quote</span>
     </div>
+
+    <!-- ===== AI SNACK ===== -->
+    <fieldset v-if="draft.kind === 'snack'" class="form-fieldset">
+      <legend>AI snack</legend>
+
+      <div class="form-group">
+        <label for="f-demo">Demo file (HTML)</label>
+        <input id="f-demo" v-model.trim="draft.demo" class="input" placeholder="/snacks/morning-brief.html" />
+        <span class="form-hint">
+          Put the .html file in public/snacks/ and push, then enter its path here. It runs in a sandbox on the page.
+          Only publish sample data, never a real brief.
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="f-setup">Setup prompt (shown with a Copy button)</label>
+        <textarea id="f-setup" v-model="draft.setup" class="input" rows="14"></textarea>
+      </div>
+    </fieldset>
 
     <!-- ===== DETAIL PAGE ===== -->
     <fieldset class="form-fieldset">

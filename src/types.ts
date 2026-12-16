@@ -1,6 +1,6 @@
 import type { Timestamp } from "firebase/firestore";
 
-export type Kind = "project" | "mockup" | "article";
+export type Kind = "project" | "snack" | "mockup" | "article";
 export type MediaType = "image" | "video";
 export type ItemStatus = "draft" | "published";
 export type ToastType = "info" | "success" | "error";
@@ -55,6 +55,10 @@ export interface Item {
   sections: Section[];
   /** Long-form text (articles). Blank line = new paragraph, "## " = heading, "### " = subheading. */
   body: string;
+  /** AI snacks: a self-contained HTML file to try inside the page ("/snacks/x.html" or https://…). */
+  demo: string;
+  /** AI snacks: the setup prompt, shown in a copyable block. Plain text. */
+  setup: string;
 
   status: ItemStatus;
   order: number;
@@ -68,6 +72,7 @@ export type ItemInput = Omit<Item, "id" | "createdAt" | "updatedAt">;
 
 export const KIND_LABELS: Record<Kind, string> = {
   project: "Projects",
+  snack: "AI snacks",
   mockup: "Mockups",
   article: "Articles",
 };
@@ -93,6 +98,8 @@ export function emptyItem(kind: Kind = "project"): ItemInput {
     palette: [],
     sections: [],
     body: "",
+    demo: "",
+    setup: "",
     status: "draft",
     order: 0,
     featured: true,

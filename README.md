@@ -6,7 +6,7 @@ My portfolio at [williambgronsberg.no](https://williambgronsberg.no), with a bui
 **Platform:** GitHub Pages + Firebase free tier (Spark), with Cloudinary's free tier optional
 **Stack:** Vue 3 + Vite + TypeScript, set up the same way as `pc_loaner`
 
-Log in at `/admin` to add, edit, reorder, hide or publish **projects**, **mockups** and **articles**. Changes show up on the site right away with no redeploy. Code changes deploy automatically when you push to `main`.
+Log in at `/admin` to add, edit, reorder, hide or publish **projects**, **AI snacks**, **mockups** and **articles**. Changes show up on the site right away with no redeploy. Code changes deploy automatically when you push to `main`.
 
 ---
 

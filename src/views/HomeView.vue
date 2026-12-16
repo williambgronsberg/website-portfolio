@@ -3,7 +3,6 @@ import { computed, ref } from "vue";
 import SiteNav from "@/components/SiteNav.vue";
 import SiteFooter from "@/components/SiteFooter.vue";
 import EditorialSection from "@/components/EditorialSection.vue";
-import AsciiSweater from "@/components/AsciiSweater.vue";
 import { byKind, useContent } from "@/composables/useContent";
 import { usePageEffects } from "@/composables/usePageEffects";
 
@@ -12,7 +11,7 @@ subscribePublished();
 
 const featured = computed(() => published.value.filter((i) => i.featured));
 const projects = computed(() => byKind(featured.value, "project"));
-const mockups = computed(() => byKind(featured.value, "mockup"));
+const snacks = computed(() => byKind(featured.value, "snack"));
 const articles = computed(() => byKind(featured.value, "article"));
 
 const root = ref<HTMLElement | null>(null);
@@ -60,14 +59,14 @@ usePageEffects(root, published);
         />
 
         <EditorialSection
-          id="mockups"
-          title="Mockup work"
-          label="A visual part of my portfolio showing how I present finished projects through clean mockups."
+          id="snacks"
+          title="AI snacks"
+          label="Small automations I run every day. Open one, try it, then set it up yourself."
           :intro="[
-            'I use mockups to present projects in a realistic and structured way. This makes the work easier to understand and more professional.',
-            'The focus is clarity, spacing and consistency — the same principles I use in my web design work.',
+            'Each snack is one small thing AI does for me on a schedule, like turning my inbox into a short morning presentation.',
+            'Every page has a live demo to click through and the exact prompt I use, so you can build your own.',
           ]"
-          :items="mockups"
+          :items="snacks"
           :loaded="publishedLoaded"
         />
 
@@ -84,7 +83,6 @@ usePageEffects(root, published);
           :see-all="{ label: 'See all articles', to: '/articles' }"
         />
 
-        <AsciiSweater />
       </main>
 
       <SiteFooter />

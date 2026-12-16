@@ -39,13 +39,38 @@ async function load(slug: string) {
 watch(() => props.slug, load, { immediate: true });
 
 // The detail page falls back to the card's content, so every item has a decent page.
-const heroUrl = computed(() => withBase(item.value?.hero || item.value?.thumb?.url || ""));
+// An AI snack's live demo is its hero, so it only gets an image when one is set on purpose.
+const heroUrl = computed(() =>
+  withBase(item.value?.hero || (item.value?.demo ? "" : item.value?.thumb?.url) || "")
+);
 const heroIsVideo = computed(() => !!heroUrl.value && mediaTypeFromUrl(heroUrl.value) === "video");
 const lead = computed(() => {
   const l = item.value?.lead.filter(Boolean) ?? [];
   return l.length ? l : item.value?.summary ? [item.value.summary] : [];
 });
 const body = computed(() => parseBody(item.value?.body ?? ""));
+const demoUrl = computed(() => withBase(item.value?.demo ?? ""));
+const demoFrame = ref<HTMLIFrameElement | null>(null);
+
+function focusDemo() {
+  // So the arrow keys move the demo once it has been tapped.
+  demoFrame.value?.focus();
+}
+
+async function copyText(text: string, label: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+  }
+  showToast(`${label} copied`);
+}
+
 const leadColumns = computed(() => {
   const half = Math.ceil(lead.value.length / 2);
   return [lead.value.slice(0, half), lead.value.slice(half)].filter((c) => c.length);
@@ -56,18 +81,8 @@ function close() {
   else router.push("/");
 }
 
-async function copyHex(hex: string) {
-  try {
-    await navigator.clipboard.writeText(hex);
-  } catch {
-    const input = document.createElement("input");
-    input.value = hex;
-    document.body.appendChild(input);
-    input.select();
-    document.execCommand("copy");
-    input.remove();
-  }
-  showToast(`${hex} copied`);
+function copyHex(hex: string) {
+  return copyText(hex, hex);
 }
 </script>
 
@@ -130,6 +145,24 @@ async function copyHex(hex: string) {
           </a>
         </div>
 
+        <section v-if="demoUrl" class="d-demo" aria-label="Try it">
+          <div class="d-demo-head">
+            <p class="d-caption">Try it · tap the sides or use ← →</p>
+            <a :href="demoUrl" target="_blank" rel="noopener" class="d-caption d-demo-open">Open full screen ›</a>
+          </div>
+          <div class="d-demo-frame" @pointerdown="focusDemo">
+            <!-- No allow-same-origin: the file runs its own scripts but can't touch this site. -->
+            <iframe
+              ref="demoFrame"
+              :src="demoUrl"
+              :title="`${item.title} demo`"
+              sandbox="allow-scripts"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            ></iframe>
+          </div>
+        </section>
+
         <article v-if="body.length" class="d-article">
           <template v-for="(block, i) in body" :key="i">
             <h2 v-if="block.type === 'h2'">{{ block.text }}</h2>
@@ -138,6 +171,14 @@ async function copyHex(hex: string) {
             <p v-else>{{ block.text }}</p>
           </template>
         </article>
+
+        <section v-if="item.setup" class="d-setup">
+          <div class="d-setup-head">
+            <h2>The prompt</h2>
+            <button type="button" class="d-copy" @click="copyText(item.setup, 'Prompt')">Copy prompt</button>
+          </div>
+          <pre><code>{{ item.setup }}</code></pre>
+        </section>
 
         <div v-if="item.gallery.length || item.palette.length" class="d-gallery">
           <div v-for="(img, i) in item.gallery" :key="i" class="d-img" :class="img.size">

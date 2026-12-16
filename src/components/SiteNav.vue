@@ -16,6 +16,7 @@ const open = ref(false);
     <ul>
       <li><a href="#articles" @click="open = false">Articles</a></li>
       <li><a href="#projects" @click="open = false">Projects</a></li>
+      <li><a href="#snacks" @click="open = false">AI snacks</a></li>
       <li><a :href="withBase('/project-side-edge/service/')" @click="open = false">Hire me</a></li>
     </ul>
   </nav>

@@ -27,6 +27,15 @@ const COPY = {
     ],
     empty: "No articles here yet.",
   },
+  snack: {
+    title: ["AI", "Snacks"],
+    side: "AI Snacks",
+    lead: [
+      "Small automations I run every day, each with a live demo.",
+      "Every page includes the prompt, so you can set it up yourself.",
+    ],
+    empty: "No snacks here yet.",
+  },
   mockup: {
     title: ["All", "Mockups"],
     side: "Mockup Archive",
