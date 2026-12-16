@@ -8,6 +8,7 @@ import BaseSheet from "@/components/BaseSheet.vue";
 import ConfirmSheet from "@/components/ConfirmSheet.vue";
 import ItemForm from "@/components/admin/ItemForm.vue";
 import { emptyItem, KIND_LABELS, type Item, type ItemInput, type ItemStatus, type Kind, type ToastType } from "@/types";
+import { seedItems } from "@/seed/seed";
 import "@/admin.css";
 
 const router = useRouter();
@@ -92,10 +93,18 @@ function askDelete(item: Item) {
   };
 }
 
+// Built-in starter items (e.g. a new AI snack) that aren't in the database yet.
+const missingSeed = computed(() => {
+  const have = new Set(allItems.value.map((i) => i.slug));
+  return seedItems.filter((s) => !have.has(s.slug));
+});
+const missingHere = computed(() => missingSeed.value.filter((s) => s.kind === activeKind.value));
+
 function askImport() {
+  const n = allItems.value.length ? missingSeed.value.length : seedItems.length;
   confirmState.value = {
-    title: "Import existing content?",
-    message: "Adds the 11 cards from the old site. Items that already exist are skipped.",
+    title: "Import built-in content?",
+    message: `Adds ${n} built-in item${n === 1 ? "" : "s"}. Items that already exist are skipped.`,
     confirmLabel: "Import",
     onConfirm: async () => {
       try {
@@ -169,6 +178,9 @@ async function handleLogout() {
 
       <div v-else-if="!list.length" class="adm-empty">
         <p>No {{ KIND_LABELS[activeKind].toLowerCase() }} yet.</p>
+        <button v-if="missingHere.length" class="btn btn-primary" @click="askImport">
+          Import {{ missingHere.map((s) => s.title).join(", ") }}
+        </button>
       </div>
 
       <div v-else class="adm-list">
