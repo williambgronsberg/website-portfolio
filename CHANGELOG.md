@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.3.0](https://github.com/williambgronsberg/website-portfolio/compare/v1.2.1...v1.3.0) (2026-12-16)
+
+
+### Features
+
+* **home:** add seasonal ASCII holiday sweater section ([3488c26](https://github.com/williambgronsberg/website-portfolio/commit/3488c2640544831201bcccdc82abfe77f84a1e2c))
+* **home:** replace mockups with an AI snacks section and remove the holiday sweater ([f72507d](https://github.com/williambgronsberg/website-portfolio/commit/f72507dfe50b76b285e78b4941af0336fd98bf44))
+* **mcp:** add project draft tools to the portfolio MCP server ([#16](https://github.com/williambgronsberg/website-portfolio/issues/16)) ([52272e8](https://github.com/williambgronsberg/website-portfolio/commit/52272e8b208ed878792e7a024b2b6fefdc78f7e5))
+
+
+### Bug Fixes
+
+* **admin:** offer to import built-in items that are missing, not only into an empty database ([06016de](https://github.com/williambgronsberg/website-portfolio/commit/06016deb56c6b40b098561974efa737072ac777b))
+
 ## [1.2.1](https://github.com/williambgronsberg/website-portfolio/compare/v1.2.0...v1.2.1) (2026-12-14)
 
 
