@@ -1,0 +1,133 @@
+/*
+ * ===== POLISH =====
+ * Three rules, applied site-wide:
+ *  1. One design system: everything reads from the tokens in style.css.
+ *  2. It feels fast: every control answers the press at once, and content shows its shape before it arrives.
+ *  3. Don't innovate on the basics: focus rings, a keyboard-reachable menu, hover only where there is a mouse.
+ */
+
+/* ---------- 2. Press feedback: instant on press, eased on release ---------- */
+.project,
+.see-all-btn,
+.nav-btn,
+.close-btn,
+.ap-filter,
+.d-link,
+.d-copy,
+.d-demo-open,
+.btn {
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.see-all-btn:active,
+.nav-btn:active,
+.close-btn:active,
+.ap-filter:active,
+.d-link:active,
+.d-copy:active,
+.btn:active:not(:disabled) {
+	transform: scale(var(--press-scale));
+	transition-duration: var(--duration-press);
+}
+
+/* Cards are big, so they press less */
+.project:active {
+	transform: scale(.985);
+	transition-duration: var(--duration-press);
+}
+
+/* ---------- 3. Hover lifts only with a mouse (on touch they stick after a tap) ---------- */
+@media (hover: none) {
+	.project:hover,
+	.see-all-btn:hover,
+	.project:hover .arrow,
+	.project:hover .thumb img,
+	.project:hover .thumb video {
+		transform: none;
+	}
+
+	.project:hover {
+		border-color: var(--separator);
+	}
+
+	.project:active {
+		transform: scale(.985);
+		border-color: var(--accent);
+	}
+}
+
+/* ---------- 3. Focus: visible for keyboard users, invisible for mouse users ---------- */
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+}
+
+.project:focus-visible {
+	outline-offset: 4px;
+	border-color: var(--accent);
+}
+
+/* The menu checkbox used to be display:none, which made the menu unreachable by keyboard.
+   Now it is visually hidden but focusable, and the round button shows its focus. */
+#menu-icon {
+	display: block;
+	position: fixed;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	pointer-events: none;
+}
+
+#menu-icon:focus-visible + .nav-btn {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+}
+
+/* ---------- 2. Skeleton cards while content loads from Firestore ---------- */
+.project.is-skeleton {
+	pointer-events: none;
+	border-color: var(--separator);
+}
+
+.sk {
+	display: block;
+	border-radius: 4px;
+	background: linear-gradient(90deg, var(--fill) 0%, rgba(255, 255, 255, .09) 50%, var(--fill) 100%);
+	background-size: 200% 100%;
+	animation: sk-shimmer 1.4s ease-in-out infinite;
+}
+
+.sk-thumb {
+	aspect-ratio: 16 / 10;
+	border-radius: 0;
+}
+
+.sk-title { height: 22px; width: 55%; margin-bottom: 20px; }
+.sk-line { height: 12px; margin-bottom: 10px; }
+.sk-line.short { width: 70%; margin-bottom: 24px; }
+.sk-meta { height: 30px; width: 40%; }
+
+@keyframes sk-shimmer {
+	from { background-position: 100% 0; }
+	to { background-position: -100% 0; }
+}
+
+@media (max-width: 520px) {
+	.sk-thumb { aspect-ratio: 4 / 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sk { animation: none; }
+
+	.project:active,
+	.see-all-btn:active,
+	.nav-btn:active,
+	.close-btn:active,
+	.ap-filter:active,
+	.d-link:active,
+	.d-copy:active,
+	.btn:active:not(:disabled) {
+		transform: none;
+	}
+}

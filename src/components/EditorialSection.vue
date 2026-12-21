@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { withBase, type Item } from "@/types";
 import ContentCard from "@/components/ContentCard.vue";
+import SkeletonCards from "@/components/SkeletonCards.vue";
 
 defineProps<{
   id: string;
@@ -26,7 +27,8 @@ defineProps<{
         <p>{{ intro[1] }}</p>
       </div>
 
-      <div class="projects">
+      <div class="projects" :aria-busy="!loaded">
+        <SkeletonCards v-if="!loaded" />
         <ContentCard v-for="item in items" :key="item.id" :item="item" />
       </div>
 

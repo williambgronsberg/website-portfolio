@@ -2,6 +2,7 @@
 import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
 import ContentCard from "@/components/ContentCard.vue";
+import SkeletonCards from "@/components/SkeletonCards.vue";
 import { byKind, useContent } from "@/composables/useContent";
 import { usePageEffects } from "@/composables/usePageEffects";
 import type { Kind } from "@/types";
@@ -89,19 +90,21 @@ usePageEffects(root, visible);
           </div>
 
           <div v-if="tags.length" class="ap-filters">
-            <button class="ap-filter" :class="{ active: filter === 'all' }" @click="filter = 'all'">All</button>
+            <button class="ap-filter" :class="{ active: filter === 'all' }" :aria-pressed="filter === 'all'" @click="filter = 'all'">All</button>
             <button
               v-for="tag in tags"
               :key="tag"
               class="ap-filter"
               :class="{ active: filter === tag }"
+              :aria-pressed="filter === tag"
               @click="filter = tag"
             >
               {{ tag }}
             </button>
           </div>
 
-          <div class="projects">
+          <div class="projects" :aria-busy="!publishedLoaded">
+            <SkeletonCards v-if="!publishedLoaded" :count="4" />
             <ContentCard v-for="item in visible" :key="item.id" :item="item" />
           </div>
           <p v-if="publishedLoaded && !visible.length" class="ap-empty">{{ copy.empty }}</p>
