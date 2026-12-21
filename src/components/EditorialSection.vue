@@ -7,7 +7,7 @@ defineProps<{
   id: string;
   title: string;
   label: string;
-  intro: [string, string];
+  intro: string[];
   items: Item[];
   loaded: boolean;
   seeAll?: { label: string; href?: string; to?: string };

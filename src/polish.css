@@ -131,3 +131,11 @@
 		transform: none;
 	}
 }
+
+/* Link to the services page under the hero's About text */
+.hero-link {
+	display: inline-block;
+	padding: 12px 0;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}

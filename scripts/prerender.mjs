@@ -16,6 +16,9 @@ const DIST = "dist";
 const DEFAULT_IMAGE = `${SITE}/assets/og-image.png`;
 
 const template = readFileSync(join(DIST, "index.html"), "utf8");
+// Same text as the Vue views, so crawlers that don't run JavaScript read what visitors see.
+const copy = JSON.parse(readFileSync("src/copy.json", "utf8"));
+const BASE = (process.env.BASE_PATH || "/").replace(/\/$/, "");
 const env = loadEnv("production", process.cwd(), "VITE_");
 
 const escapeHtml = (s) =>
@@ -34,7 +37,7 @@ function setMeta(html, key, value) {
   return html.replace(re, `$1${escapeHtml(value)}$2`);
 }
 
-function render({ path, title, description, image, imageIsDefault, noindex = false }) {
+function render({ path, title, description, image, imageIsDefault, noindex = false, body = "", schema = null }) {
   const url = SITE + path;
   let html = template;
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`);
@@ -50,7 +53,71 @@ function render({ path, title, description, image, imageIsDefault, noindex = fal
   if (noindex) html = setMeta(html, "robots", "noindex, nofollow");
   // Type/width/height only describe the default 1200×630 PNG card.
   if (!imageIsDefault) html = html.replace(/\s*<meta property="og:image:(width|height|type)" content="[^"]*">/g, "");
+  // Function replacements: item text may contain "$&" and similar patterns.
+  if (schema) {
+    const json = JSON.stringify({ "@context": "https://schema.org", ...schema }).replace(/</g, "\\u003c");
+    html = html.replace("</head>", () => `<script type="application/ld+json">${json}</script>\n</head>`);
+  }
+  if (body) html = html.replace('<div id="app"></div>', () => `<div id="app"><div class="prerendered">${body}</div></div>`);
   return html;
+}
+
+// ===== Page text (replaced by Vue when it mounts) =====
+const p = (text) => (text ? `<p>${escapeHtml(text)}</p>` : "");
+const href = (url) => escapeHtml(url.startsWith("/") && !url.startsWith("//") ? BASE + url : url);
+const a = (url, label) => (/^(https?:|mailto:|\/)/.test(url) ? `<a href="${href(url)}">${escapeHtml(label)}</a>` : escapeHtml(label));
+const siteNav = `<nav>${[["/", "Home"], ["/projects", "Projects"], ["/articles", "Articles"], ["/tjenester/", "Services and prices"]]
+  .map(([url, label]) => a(url, label)).join(" · ")}</nav>`;
+const metaRows = (item) => (item.meta ?? []).filter((m) => m.value).map((m) => p(`${m.label}: ${m.value}`)).join("");
+const card = (item) => `<article><h3>${a(item.link || `/p/${item.slug}`, item.title)}</h3>${p(item.summary)}${metaRows(item)}</article>`;
+const byKind = (kind) => items.filter((i) => i.kind === kind).sort((x, y) => (x.order ?? 0) - (y.order ?? 0));
+
+function homeBody() {
+  const sections = Object.entries(copy.home.sections).map(([kind, s]) =>
+    `<section><h2>${escapeHtml(s.title)}</h2>${p(s.label)}${s.intro.map(p).join("")}${byKind(kind).filter((i) => i.featured).map(card).join("")}</section>`);
+  return `${siteNav}<main><h1>${NAME}</h1>${p(copy.home.about)}${sections.join("")}</main>`;
+}
+
+function archiveBody(kind) {
+  const c = copy.archive[kind];
+  return `${siteNav}<main><h1>${escapeHtml(c.title.join(" "))}</h1>${c.lead.map(p).join("")}${byKind(kind).map(card).join("")}</main>`;
+}
+
+/** Same block rules as parseBody() in src/types.ts. */
+function articleBody(text) {
+  return (text ?? "").split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean).map((b) =>
+    b.startsWith("### ") ? `<h3>${escapeHtml(b.slice(4).trim())}</h3>`
+    : b.startsWith("## ") ? `<h2>${escapeHtml(b.slice(3).trim())}</h2>`
+    : b.startsWith("> ") ? `<blockquote>${escapeHtml(b.replace(/^> ?/gm, "").trim())}</blockquote>`
+    : p(b)).join("");
+}
+
+function itemBody(item) {
+  const lead = (item.lead ?? []).filter(Boolean);
+  const links = [...(item.link ? [{ url: item.link, label: "Open project" }] : []), ...(item.links ?? [])].filter((l) => l.url);
+  return `${siteNav}<main><h1>${escapeHtml(item.title)}</h1>${p(item.caption)}${(lead.length ? lead : [item.summary]).map(p).join("")}`
+    + metaRows(item)
+    + links.map((l) => `<p>${a(l.url, l.label || l.url)}</p>`).join("")
+    + articleBody(item.body)
+    + (item.setup ? `<h2>The prompt</h2><pre>${escapeHtml(item.setup)}</pre>` : "")
+    + (item.sections ?? []).map((s) => `<section><h2>${escapeHtml(s.heading)}</h2>${p(s.body)}</section>`).join("")
+    + "</main>";
+}
+
+function itemSchema(item, description, image) {
+  const url = `${SITE}/p/${item.slug}`;
+  return {
+    "@type": item.kind === "article" ? "Article" : "CreativeWork",
+    "@id": `${url}#item`,
+    url,
+    [item.kind === "article" ? "headline" : "name"]: item.title,
+    description,
+    image,
+    author: { "@type": "Person", "@id": `${SITE}/#person`, name: NAME, url: `${SITE}/` },
+    ...(item.createdAt && { datePublished: item.createdAt }),
+    ...(item.updatedAt && { dateModified: item.updatedAt }),
+    ...(item.tags?.length && { keywords: item.tags.join(", ") }),
+  };
 }
 
 function write(path, html) {
@@ -68,7 +135,6 @@ const pages = [
   { path: "/login", title: `Admin · ${NAME}`, description: "Admin login.", noindex: true },
   { path: "/admin", title: `Admin · ${NAME}`, description: "Admin.", noindex: true },
 ];
-for (const page of pages) write(page.path, render({ ...page, image: DEFAULT_IMAGE, imageIsDefault: true }));
 
 // ===== One page per published item (from Firestore) =====
 const fromValue = (v) =>
@@ -125,6 +191,8 @@ try {
       description,
       image,
       imageIsDefault: image === DEFAULT_IMAGE,
+      body: itemBody(item),
+      schema: itemSchema(item, description, image),
     }));
   }
   console.log(`prerender: ${pages.length} pages + ${items.length} items`);
@@ -132,6 +200,16 @@ try {
   // Never fail the deploy over this: those pages still open through 404.html.
   console.warn(`prerender: skipped items (${err.message})`);
 }
+
+// Written after the items are loaded, because these pages list them.
+// dist/404.html was copied before this and stays empty, so unknown URLs don't show the home page text.
+const bodies = { "/projects": () => archiveBody("project"), "/articles": () => archiveBody("article") };
+for (const page of pages)
+  write(page.path, render({ ...page, image: DEFAULT_IMAGE, imageIsDefault: true, body: bodies[page.path]?.() }));
+writeFileSync(
+  join(DIST, "index.html"),
+  template.replace('<div id="app"></div>', () => `<div id="app"><div class="prerendered">${homeBody()}</div></div>`)
+);
 
 // ===== sitemap.xml =====
 // Public pages only (no /login, /admin). Rebuilt on every deploy, like the pages above.
@@ -147,6 +225,7 @@ const sitemapUrls = [
   { path: "/" },
   { path: "/projects" },
   { path: "/articles" },
+  { path: "/tjenester/" },
   ...items
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
     .map((item) => ({ path: itemPath(item), updated: item.updatedAt ?? item.createdAt }))

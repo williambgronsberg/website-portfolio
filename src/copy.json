@@ -1,0 +1,82 @@
+{
+  "home": {
+    "about": "I'm William Berge Grønsberg, a web designer and developer in Norway. Through my studio, Grønsberg Development, I design and build websites, prototypes and web apps for small businesses, startups and personal brands. This portfolio also shows my own projects and experiments.",
+    "servicesLink": "Services and prices",
+    "sections": {
+      "project": {
+        "title": "Selected work",
+        "label": "Projects from school, internship work and personal experiments. The focus is clean interfaces, structure and practical development.",
+        "intro": [
+          "This portfolio shows the work I have done with websites, systems, visual design and digital presentation.",
+          "Each project has helped me understand design, code, structure and how to build something that works for real users."
+        ]
+      },
+      "snack": {
+        "title": "AI snacks",
+        "label": "Small automations I run every day. Open one, try it, then set it up yourself.",
+        "intro": [
+          "Each snack is one small thing AI does for me on a schedule, like turning my inbox into a short morning presentation.",
+          "Every page has a live demo to click through and the exact prompt I use, so you can build your own."
+        ]
+      },
+      "article": {
+        "title": "Articles",
+        "label": "Selected articles, reflections and written work from school and personal projects.",
+        "intro": [
+          "A small collection of selected articles and documentation work.",
+          "These articles focus on development, design, workflow and school projects."
+        ]
+      }
+    }
+  },
+  "archive": {
+    "project": {
+      "title": [
+        "All",
+        "Projects"
+      ],
+      "side": "Project Archive",
+      "lead": [
+        "This page gathers my projects in one clean overview. Each card shows the idea, role, tools and type of work behind the project.",
+        "The focus is not only finished design, but also process, problem solving, technical choices and what I learned while building."
+      ],
+      "empty": "No projects here yet."
+    },
+    "article": {
+      "title": [
+        "All",
+        "Articles"
+      ],
+      "side": "Article Archive",
+      "lead": [
+        "Articles, reflections and documentation from school, my internship and personal projects.",
+        "They focus on development, design, workflow and what I learned along the way."
+      ],
+      "empty": "No articles here yet."
+    },
+    "snack": {
+      "title": [
+        "AI",
+        "Snacks"
+      ],
+      "side": "AI Snacks",
+      "lead": [
+        "Small automations I run every day, each with a live demo.",
+        "Every page includes the prompt, so you can set it up yourself."
+      ],
+      "empty": "No snacks here yet."
+    },
+    "mockup": {
+      "title": [
+        "All",
+        "Mockups"
+      ],
+      "side": "Mockup Archive",
+      "lead": [
+        "How I present finished projects through clean mockups.",
+        "The focus is clarity, spacing and consistency."
+      ],
+      "empty": "No mockups here yet."
+    }
+  }
+}

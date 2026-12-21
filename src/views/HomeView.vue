@@ -4,7 +4,11 @@ import SiteNav from "@/components/SiteNav.vue";
 import SiteFooter from "@/components/SiteFooter.vue";
 import EditorialSection from "@/components/EditorialSection.vue";
 import { byKind, useContent } from "@/composables/useContent";
+import copyText from "@/copy.json";
+import { withBase } from "@/types";
 import { usePageEffects } from "@/composables/usePageEffects";
+
+const { about, servicesLink, sections } = copyText.home;
 
 const { published, publishedLoaded, subscribePublished } = useContent();
 subscribePublished();
@@ -37,22 +41,17 @@ usePageEffects(root, published);
 
         <div class="hero-info">
           <p class="caption">About</p>
-          <p>
-            I build clean, minimal and functional digital projects. My portfolio contains web design, frontend
-            experiments, PHP systems, photography and school projects from VG1 and VG2.
-          </p>
+          <p>{{ about }}</p>
+          <p><a class="hero-link" :href="withBase('/tjenester/')">{{ servicesLink }} ›</a></p>
         </div>
       </header>
 
       <main>
         <EditorialSection
           id="projects"
-          title="Selected work"
-          label="Projects from school, internship work and personal experiments. The focus is clean interfaces, structure and practical development."
-          :intro="[
-            'This portfolio shows the work I have done with websites, systems, visual design and digital presentation.',
-            'Each project has helped me understand design, code, structure and how to build something that works for real users.',
-          ]"
+          :title="sections.project.title"
+          :label="sections.project.label"
+          :intro="sections.project.intro"
           :items="projects"
           :loaded="publishedLoaded"
           :see-all="{ label: 'See all projects', to: '/projects' }"
@@ -60,24 +59,18 @@ usePageEffects(root, published);
 
         <EditorialSection
           id="snacks"
-          title="AI snacks"
-          label="Small automations I run every day. Open one, try it, then set it up yourself."
-          :intro="[
-            'Each snack is one small thing AI does for me on a schedule, like turning my inbox into a short morning presentation.',
-            'Every page has a live demo to click through and the exact prompt I use, so you can build your own.',
-          ]"
+          :title="sections.snack.title"
+          :label="sections.snack.label"
+          :intro="sections.snack.intro"
           :items="snacks"
           :loaded="publishedLoaded"
         />
 
         <EditorialSection
           id="articles"
-          title="Articles"
-          label="Selected articles, reflections and written work from school and personal projects."
-          :intro="[
-            'A small collection of selected articles and documentation work.',
-            'These articles focus on development, design, workflow and school projects.',
-          ]"
+          :title="sections.article.title"
+          :label="sections.article.label"
+          :intro="sections.article.intro"
           :items="articles"
           :loaded="publishedLoaded"
           :see-all="{ label: 'See all articles', to: '/articles' }"

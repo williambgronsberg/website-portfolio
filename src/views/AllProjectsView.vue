@@ -5,49 +5,12 @@ import ContentCard from "@/components/ContentCard.vue";
 import SkeletonCards from "@/components/SkeletonCards.vue";
 import { byKind, useContent } from "@/composables/useContent";
 import { usePageEffects } from "@/composables/usePageEffects";
+import copyText from "@/copy.json";
 import type { Kind } from "@/types";
 
 const props = withDefaults(defineProps<{ kind?: Kind }>(), { kind: "project" });
 
-const COPY = {
-  project: {
-    title: ["All", "Projects"],
-    side: "Project Archive",
-    lead: [
-      "This page gathers my projects in one clean overview. Each card shows the idea, role, tools and type of work behind the project.",
-      "The focus is not only finished design, but also process, problem solving, technical choices and what I learned while building.",
-    ],
-    empty: "No projects here yet.",
-  },
-  article: {
-    title: ["All", "Articles"],
-    side: "Article Archive",
-    lead: [
-      "Articles, reflections and documentation from school, my internship and personal projects.",
-      "They focus on development, design, workflow and what I learned along the way.",
-    ],
-    empty: "No articles here yet.",
-  },
-  snack: {
-    title: ["AI", "Snacks"],
-    side: "AI Snacks",
-    lead: [
-      "Small automations I run every day, each with a live demo.",
-      "Every page includes the prompt, so you can set it up yourself.",
-    ],
-    empty: "No snacks here yet.",
-  },
-  mockup: {
-    title: ["All", "Mockups"],
-    side: "Mockup Archive",
-    lead: [
-      "How I present finished projects through clean mockups.",
-      "The focus is clarity, spacing and consistency.",
-    ],
-    empty: "No mockups here yet.",
-  },
-} as const;
-const copy = computed(() => COPY[props.kind]);
+const copy = computed(() => copyText.archive[props.kind]);
 
 const router = useRouter();
 const { published, publishedLoaded, subscribePublished } = useContent();
