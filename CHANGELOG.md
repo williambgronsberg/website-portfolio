@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.5.0](https://github.com/williambgronsberg/website-portfolio/compare/v1.4.0...v1.5.0) (2026-12-22)
+
+
+### Features
+
+* cards open into their project page ([a21d786](https://github.com/williambgronsberg/website-portfolio/commit/a21d786f54c944cdd6b8c7797a80141f5cdc46c6))
+* cards open like a window, with lighter images and better focus ([f8fea57](https://github.com/williambgronsberg/website-portfolio/commit/f8fea57b492b012a7cd85fb7c5acd6b99c89be2e))
+
+
+### Bug Fixes
+
+* cards open with the animation every time ([3a3b079](https://github.com/williambgronsberg/website-portfolio/commit/3a3b07999527b1044cdf7827411d42e8ce998991))
+* no focus ring after a tap, and no overlapping text when a card closes ([83e7e3a](https://github.com/williambgronsberg/website-portfolio/commit/83e7e3a9b34cfbd8d96760a516b2d1a0fd4ddb50))
+
 ## [1.4.0](https://github.com/williambgronsberg/website-portfolio/compare/v1.3.0...v1.4.0) (2026-12-22)
 
 
