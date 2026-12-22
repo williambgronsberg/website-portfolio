@@ -82,9 +82,25 @@
             },
             "priceSpecification": {
               "@type": "PriceSpecification",
-              "minPrice": 17500,
-              "maxPrice": 35000,
+              "minPrice": 10000,
               "priceCurrency": "NOK"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Nettsideabonnement",
+              "description": "Jeg holder nettsiden din oppdatert hver måned.",
+              "provider": {
+                "@id": "https://williambgronsberg.no/#studio"
+              }
+            },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 500,
+              "priceCurrency": "NOK",
+              "unitCode": "MON"
             }
           },
           {
@@ -595,13 +611,31 @@
 							<a class="cta" href="mailto:william.berge.gronsberg27@gmail.com?subject=Foresp%C3%B8rsel%3A%20Webapplikasjon">Spør om webapp</a>
 						</div>
 						<div class="service-offer">
-							<p class="price">17 500 – 35 000 kr</p>
+							<p class="price">Fra 10 000 kr</p>
 							<p class="price-note">Ferdig på 4–8 uker</p>
 							<ul class="included">
 								<li>React / Next.js</li>
 								<li>REST API</li>
 								<li>Databaseintegrasjon</li>
 								<li>Adminpanel</li>
+							</ul>
+						</div>
+					</article>
+
+					<article class="service">
+						<div class="service-about">
+							<h3>Nettsideabonnement</h3>
+							<p>Jeg holder nettsiden din oppdatert. Du sender meg det du vil endre, så legger jeg det ut.</p>
+							<p class="fits">Passer for: bedrifter som vil ha en oppdatert nettside uten å gjøre jobben selv.</p>
+							<a class="cta" href="mailto:william.berge.gronsberg27@gmail.com?subject=Foresp%C3%B8rsel%3A%20Nettsideabonnement">Spør om abonnement</a>
+						</div>
+						<div class="service-offer">
+							<p class="price">500 kr</p>
+							<p class="price-note">per måned</p>
+							<ul class="included">
+								<li>Endringer i tekst og bilder</li>
+								<li>Inntil 1 time arbeid hver måned</li>
+								<li>Tekniske oppdateringer</li>
 							</ul>
 						</div>
 					</article>
