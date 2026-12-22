@@ -239,7 +239,7 @@
 			font-size: 11px;
 			letter-spacing: .18em;
 			text-transform: uppercase;
-			color: rgba(255, 255, 255, .36);
+			color: rgba(255, 255, 255, .55);
 		}
 
 		.content {
@@ -482,7 +482,7 @@
 			}
 
 			.grid {
-				grid-template-columns: 1fr;
+				grid-template-columns: minmax(0, 1fr);
 			}
 
 			.side,
@@ -501,7 +501,11 @@
 			}
 
 			.services:not(.services-small) .service {
-				grid-template-columns: 1fr;
+				grid-template-columns: minmax(0, 1fr);
+			}
+
+			.service-about h3 {
+				font-size: clamp(22px, 7vw, 28px);
 			}
 
 			.service-about,
@@ -515,7 +519,12 @@
 			}
 
 			.section {
-				grid-template-columns: 1fr;
+				grid-template-columns: minmax(0, 1fr);
+			}
+
+			.section a {
+				min-width: 0;
+				overflow-wrap: anywhere;
 			}
 
 			.section h2,

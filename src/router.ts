@@ -1,4 +1,5 @@
-import { createRouter, createWebHistory } from "vue-router";
+import { nextTick } from "vue";
+import { createRouter, createWebHistory, START_LOCATION } from "vue-router";
 import { useAuth } from "@/composables/useAuth";
 import { installPageTransition } from "@/pageTransition";
 import HomeView from "@/views/HomeView.vue";
@@ -56,3 +57,35 @@ router.beforeEach(async (to) => {
 });
 
 installPageTransition(router);
+
+// ===== Title and focus after a page change =====
+// Same titles as scripts/prerender.mjs. ItemView sets its own once the item is loaded.
+const NAME = "William Berge Grønsberg";
+const titles: Record<string, string> = {
+  home: `${NAME} · Web designer in Porsgrunn and Skien`,
+  projects: `All projects · ${NAME}`,
+  articles: `Articles · ${NAME}`,
+  login: `Admin · ${NAME}`,
+  admin: `Admin · ${NAME}`,
+  "not-found": `Not found · ${NAME}`,
+};
+
+router.afterEach((to, from, failure) => {
+  if (failure || from === START_LOCATION || to.path === from.path) return;
+  const title = titles[String(to.name)];
+  if (title) document.title = title;
+
+  // Keyboard and screen reader users continue where they are: on the new page's heading, or back on the card.
+  void nextTick(() => {
+    const card =
+      from.name === "item" &&
+      document.querySelector<HTMLElement>(`.project[data-slug="${CSS.escape(String(from.params.slug))}"]`);
+    const target = card || document.querySelector<HTMLElement>("#app h1");
+    if (!target) return;
+    if (!card) target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  });
+});
+
+// The project page is its own file: fetch it early, so the first card opens without a wait.
+window.addEventListener("load", () => setTimeout(() => void import("@/views/ItemView.vue"), 1500), { once: true });

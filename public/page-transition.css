@@ -60,26 +60,59 @@ html[data-nav="back"] [data-aos] {
 }
 
 /* The card border still eases under the mouse */
-html[data-nav="back"] .project[data-aos] { transition: border-color var(--duration-normal, .25s) !important; }
+html[data-nav="back"] .project[data-aos] { transition: border-color var(--duration-normal, .25s), scale .16s ease-out !important; }
 
 /*
  * ===== CARD ↔ PROJECT =====
- * The card's picture and title travel to their place on the project page, and back again.
- * src/pageTransition.ts names the pairs; view-transition-class styles them with one rule.
+ * The tapped card opens: a window with an accent rim grows from the card until it is the whole page,
+ * while its picture and title travel to their places and the other cards are pushed past you.
+ * Closing runs it backwards, quicker and without the spring.
+ * src/pageTransition.ts names the pairs and measures the card (--card-*).
  */
-html[data-shared]::view-transition-old(root),
-html[data-shared]::view-transition-new(root) {
-	z-index: auto;
-	box-shadow: none;
-	animation: .3s ease both;
+html[data-shared] {
+	/* A spring that overshoots by 2% and settles */
+	--card-ease: linear(0, .056, .184, .339, .494, .633, .749, .839, .907, .954, .986, 1.005, 1.015, 1.019, 1.02, 1.018, 1.015, 1.012, 1.009, 1.006, 1.004, 1.003, 1.001, 1.001, 1);
+	--card-time: .6s;
 }
 
-html[data-shared]::view-transition-old(root) { animation-name: page-fade-out; }
-html[data-shared]::view-transition-new(root) { animation-name: page-fade-in; animation-delay: .25s; animation-duration: .4s; }
+html[data-shared][data-nav="back"] {
+	--card-ease: cubic-bezier(.32, .72, 0, 1);
+	--card-time: .42s;
+}
+
+/* Taps reach the page while the last of the motion plays */
+html[data-shared]::view-transition { pointer-events: none; }
+
+html[data-shared]::view-transition-old(root),
+html[data-shared]::view-transition-new(root) {
+	box-shadow: none;
+}
+
+/* Opening: the new page shows through the window, on top of home */
+html[data-shared][data-nav="forward"]::view-transition-new(root) {
+	animation: card-open var(--card-time) var(--card-ease) both, page-fade-in .14s linear both;
+}
+
+html[data-shared][data-nav="forward"]::view-transition-old(root) {
+	z-index: 0;
+	transform-origin: var(--card-x) var(--card-y);
+	animation: page-push .4s cubic-bezier(.23, 1, .32, 1) both;
+}
+
+/* Closing: the project page folds back into its card, and hands over to it at the end */
+html[data-shared][data-nav="back"]::view-transition-old(root) {
+	z-index: 1;
+	animation: card-close var(--card-time) var(--card-ease) both, page-fade-out .1s ease-out both;
+}
+
+html[data-shared][data-nav="back"]::view-transition-new(root) {
+	transform-origin: var(--card-x) var(--card-y);
+	animation: page-pull var(--card-time) var(--card-ease) both;
+}
 
 ::view-transition-group(.shared) {
-	animation-duration: .7s;
-	animation-timing-function: cubic-bezier(.7, 0, .15, 1);
+	animation-duration: var(--card-time);
+	animation-timing-function: var(--card-ease);
 }
 
 ::view-transition-image-pair(.shared) { overflow: clip; }
@@ -90,17 +123,52 @@ html[data-shared]::view-transition-new(root) { animation-name: page-fade-in; ani
 ::view-transition-old(item-title),
 ::view-transition-new(item-title) { width: 100%; object-fit: none; object-position: left center; }
 
-/* Depth: home sinks back while the project opens, and comes forward again on the way back */
-html[data-shared][data-nav="forward"]::view-transition-old(root) { animation: page-sink .45s cubic-bezier(.4, 0, .2, 1) both; }
-html[data-shared][data-nav="back"]::view-transition-new(root) { animation: page-surface .5s cubic-bezier(.2, 0, 0, 1) .2s both; }
+/* No card to travel back to: the picture and title stay on the page and slide down with it */
+html[data-nav="back"]:not([data-shared])::view-transition-group(.shared) {
+	animation: page-drop .7s cubic-bezier(.7, 0, .15, 1) both;
+}
+
+html[data-nav="back"]:not([data-shared])::view-transition-old(.shared) { animation: none; }
+
+/* The rim is an empty box: only its size is animated, and the line is drawn on top of it */
+.card-rim {
+	position: fixed;
+	pointer-events: none;
+}
+
+::view-transition-old(item-rim),
+::view-transition-new(item-rim) { display: none; }
+
+html[data-shared]::view-transition-image-pair(item-rim) {
+	box-sizing: border-box;
+	border: 1.5px solid #F0FE71;
+	border-radius: 8px;
+	animation: rim-fade var(--card-time) linear both;
+}
 
 /* The project text rises in, one part after the other */
-html[data-shared][data-nav="forward"] .d-content > * { animation: part-rise .6s cubic-bezier(.2, 0, 0, 1) .3s backwards; }
-html[data-shared][data-nav="forward"] .d-content > :nth-child(2) { animation-delay: .38s; }
-html[data-shared][data-nav="forward"] .d-content > :nth-child(n + 3) { animation-delay: .46s; }
+html[data-shared][data-nav="forward"] .d-content > * { animation: part-rise .45s cubic-bezier(.23, 1, .32, 1) .22s backwards; }
+html[data-shared][data-nav="forward"] .d-content > :nth-child(2) { animation-delay: .28s; }
+html[data-shared][data-nav="forward"] .d-content > :nth-child(n + 3) { animation-delay: .34s; }
 
+@keyframes card-open {
+	from { clip-path: inset(var(--card-top) var(--card-right) var(--card-bottom) var(--card-left) round 8px); }
+	to { clip-path: inset(0 0 0 0 round 0px); }
+}
+
+@keyframes card-close {
+	from { clip-path: inset(0 0 0 0 round 0px); }
+	to { clip-path: inset(var(--card-top) var(--card-right) var(--card-bottom) var(--card-left) round 8px); }
+}
+
+@keyframes rim-fade {
+	0%, 50% { opacity: 1; }
+	100% { opacity: 0; }
+}
+
+@keyframes page-drop { to { translate: 0 calc(100vh + 4px); } }
 @keyframes page-fade-out { to { opacity: 0; } }
 @keyframes page-fade-in { from { opacity: 0; } }
-@keyframes page-sink { to { opacity: 0; transform: scale(.9); } }
-@keyframes page-surface { from { opacity: 0; transform: scale(.94); } }
-@keyframes part-rise { from { opacity: 0; transform: translateY(56px); } }
+@keyframes page-push { to { opacity: 0; transform: scale(1.08); } }
+@keyframes page-pull { from { opacity: 0; transform: scale(1.05); } }
+@keyframes part-rise { from { opacity: 0; transform: translateY(32px); } }
