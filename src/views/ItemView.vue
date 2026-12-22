@@ -45,6 +45,14 @@ watch(() => props.slug, load, { immediate: true });
 const heroUrl = computed(() =>
   withBase(item.value?.hero || (item.value?.demo ? "" : item.value?.thumb?.url) || "")
 );
+// Until the project picture has loaded, the card's picture stands in for it, so there is never an empty box.
+const heroLoaded = ref(false);
+watch(heroUrl, () => (heroLoaded.value = false));
+const heroStandIn = computed(() => {
+  const thumb = item.value?.thumb;
+  if (heroLoaded.value || !thumb?.url || thumb.type === "video") return undefined;
+  return { background: `var(--surface) url("${withBase(thumb.url).replace(/["\\\n]/g, encodeURIComponent)}") center / cover` };
+});
 const heroIsVideo = computed(() => !!heroUrl.value && mediaTypeFromUrl(heroUrl.value) === "video");
 const lead = computed(() => {
   const l = item.value?.lead.filter(Boolean) ?? [];
@@ -101,7 +109,7 @@ function copyHex(hex: string) {
   <div v-else class="wrapper">
     <div v-if="heroUrl" class="d-hero">
       <video v-if="heroIsVideo" :src="heroUrl" autoplay loop muted playsinline></video>
-      <img v-else :src="heroUrl" :alt="item.thumb?.alt || item.title" />
+      <img v-else :src="heroUrl" :style="heroStandIn" @load="heroLoaded = true" :alt="item.thumb?.alt || item.title" />
     </div>
 
     <main class="d-grid">

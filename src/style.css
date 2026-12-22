@@ -109,6 +109,8 @@
 
 .d-hero img,
 .d-hero video {
+	/* Keeps the box open until the file has loaded, then its own proportions take over */
+	aspect-ratio: auto 16 / 10;
 	width: 100%;
 	max-height: 520px;
 	object-fit: cover;

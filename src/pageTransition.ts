@@ -20,10 +20,7 @@ const onScreen = (el: Element) => {
 
 /** The picture and title of an item on the page shown now: on its own page, or on its card. */
 function sharedParts(slug: string, detail: boolean): (HTMLElement | null)[] {
-  const hero = document.querySelector<HTMLImageElement>(".d-hero img");
-  // A picture that is still loading would arrive half drawn, so it stays out of the animation.
-  const heroDrawn = !hero || (hero.complete && hero.naturalWidth > 0);
-  if (detail) return [heroDrawn ? document.querySelector(".d-hero") : null, document.querySelector(".d-side h1")];
+  if (detail) return [document.querySelector(".d-hero"), document.querySelector(".d-side h1")];
   const cards = [...document.querySelectorAll<HTMLElement>(`.project[data-slug="${CSS.escape(slug)}"]`)];
   const card = cards.find(onScreen);
   return card ? [card.querySelector(".thumb"), card.querySelector("h3")] : [];
@@ -67,11 +64,35 @@ function measureCard(card: Element, rim: HTMLElement) {
 /** The rim at the size of the whole screen, as on the project page. */
 const fillScreen = (rim: HTMLElement) => Object.assign(rim.style, { width: "", height: "", inset: "0" });
 
-/** Give the project picture a moment to load, so it has a size to grow into. */
+/** Give the project picture a moment to load. Until it has, ItemView shows the card's picture in its place. */
 async function heroReady() {
   const img = document.querySelector<HTMLImageElement>(".d-hero img");
   if (!img || img.complete) return;
-  await Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 400))]);
+  await Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 150))]);
+}
+
+/** Without a view transition (older browser, or the browser skipped it): open the window by hand, minus the travelling parts. */
+function openWindow(card: DOMRect) {
+  const app = document.getElementById("app");
+  if (!app?.animate) return;
+  const page = app.getBoundingClientRect();
+  const inset = (r: { top: number; right: number; bottom: number; left: number }, round: number) =>
+    `inset(${r.top - page.top}px ${page.right - r.right}px ${page.bottom - r.bottom}px ${r.left - page.left}px round ${round}px)`;
+  const screen = { top: 0, left: 0, right: page.right, bottom: innerHeight };
+  const timing = { duration: 520, easing: "cubic-bezier(.32, .72, 0, 1)" };
+  app.animate({ clipPath: [inset(card, 8), inset(screen, 0)], opacity: [0.2, 1, 1] }, timing);
+
+  const rim = document.createElement("div");
+  rim.className = "card-rim card-rim-drawn";
+  document.body.append(rim);
+  const box = (r: { top: number; right: number; bottom: number; left: number }) => ({
+    top: `${r.top}px`,
+    left: `${r.left}px`,
+    width: `${r.right - r.left}px`,
+    height: `${r.bottom - r.top}px`,
+  });
+  const drawn = rim.animate([{ ...box(card), opacity: 1 }, { ...box(screen), opacity: 0 }], timing);
+  drawn.onfinish = drawn.oncancel = () => rim.remove();
 }
 
 // Swiping back in Safari already animates the page, so don't animate it twice.
@@ -81,6 +102,11 @@ window.addEventListener("popstate", (e) => (nativeSwipe = e.hasUAVisualTransitio
 
 export function installPageTransition(router: Router) {
   let finishSwap: (() => void) | undefined;
+  let openByHand: (() => void) | undefined;
+  // The newest transition owns the names. An older one that ends late must not remove them:
+  // that made a card open without its picture right after another one had closed.
+  let current = 0;
+  let named: HTMLElement[] = [];
 
   // iOS only shows :active (the card's press) when something listens for touches.
   document.addEventListener("touchstart", () => {}, { passive: true });
@@ -88,7 +114,8 @@ export function installPageTransition(router: Router) {
   router.beforeResolve((to, from) => {
     const skip = nativeSwipe;
     nativeSwipe = false;
-    if (from === START_LOCATION || to.path === from.path || !document.startViewTransition) return;
+    openByHand = undefined;
+    if (from === START_LOCATION || to.path === from.path) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     // Also for a swipe, so the last transition's styles don't replay entrances on the page swiped to.
@@ -96,6 +123,20 @@ export function installPageTransition(router: Router) {
     window.setNavDirection?.(router.resolve(from.fullPath).href, router.resolve(to.fullPath).href);
     root.removeAttribute("data-shared");
     if (skip) return;
+
+    const id = ++current;
+    clearParts(named);
+    named = [];
+
+    // Remember where the tapped card is, in case the browser can't or won't run the transition.
+    const openSlug = slugOf(from) ? null : slugOf(to);
+    const cardRect =
+      openSlug &&
+      [...document.querySelectorAll(`.project[data-slug="${CSS.escape(openSlug)}"]`)].find(onScreen)?.getBoundingClientRect();
+    if (!document.startViewTransition) {
+      if (cardRect) openByHand = () => openWindow(cardRect);
+      return;
+    }
 
     const slug = slugOf(to) ? (slugOf(from) ? null : slugOf(to)) : slugOf(from);
     const rim = document.createElement("div");
@@ -113,7 +154,7 @@ export function installPageTransition(router: Router) {
       return nameParts([...parts, rim]);
     }
 
-    let named = slug ? nameShared(!!slugOf(from)) : [];
+    named = slug ? nameShared(!!slugOf(from)) : [];
     const hadParts = named.length > 0;
 
     return new Promise<void>((proceed) => {
@@ -123,9 +164,10 @@ export function installPageTransition(router: Router) {
           finishSwap = done;
           proceed();
         });
+        rim.remove();
+        if (id !== current) return;
         clearParts(named);
         named = [];
-        rim.remove();
         if (slug && hadParts) {
           if (slugOf(to)) await heroReady();
           named = nameShared(!!slugOf(to));
@@ -133,11 +175,18 @@ export function installPageTransition(router: Router) {
         root.toggleAttribute("data-shared", named.length > 0);
       });
       const end = () => {
-        clearParts(named);
         rim.remove();
+        if (id !== current) return;
+        clearParts(named);
+        named = [];
       };
-      // A quick second click skips the running animation. That is fine, not an error.
-      transition.ready.catch(() => {});
+      transition.ready.catch(() => {
+        // Skipped because of a quick second tap: fine, that one animates. Skipped by the browser: do it by hand.
+        if (id !== current || !cardRect) return;
+        const open = () => openWindow(cardRect);
+        if (router.currentRoute.value.path === to.path) open();
+        else openByHand = open; // skipped before the new page was in place
+      });
       transition.finished.then(end, end);
     });
   });
@@ -147,6 +196,10 @@ export function installPageTransition(router: Router) {
     finishSwap = undefined;
     // Wait for the new view and its scroll position before the browser takes the second picture.
     if (done) nextTick(() => setTimeout(done));
+
+    const byHand = openByHand;
+    openByHand = undefined;
+    if (byHand) nextTick(() => setTimeout(byHand));
   }
   router.afterEach(endSwap);
   router.onError(endSwap);

@@ -136,6 +136,13 @@ html[data-nav="back"]:not([data-shared])::view-transition-old(.shared) { animati
 	pointer-events: none;
 }
 
+.card-rim-drawn {
+	z-index: 1000;
+	box-sizing: border-box;
+	border: 1.5px solid #F0FE71;
+	border-radius: 8px;
+}
+
 ::view-transition-old(item-rim),
 ::view-transition-new(item-rim) { display: none; }
 
