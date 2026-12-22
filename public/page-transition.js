@@ -19,6 +19,7 @@
 
 	addEventListener("pagereveal", function (e) {
 		if (!e.viewTransition) return;
+		root.removeAttribute("data-shared");
 		// The intro is its own entrance: don't run both.
 		if (root.classList.contains("pl-loading")) return e.viewTransition.skipTransition();
 		var a = window.navigation && navigation.activation;

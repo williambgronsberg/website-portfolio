@@ -1,6 +1,6 @@
-import { nextTick } from "vue";
-import { createRouter, createWebHistory, START_LOCATION } from "vue-router";
+import { createRouter, createWebHistory } from "vue-router";
 import { useAuth } from "@/composables/useAuth";
+import { installPageTransition } from "@/pageTransition";
 import HomeView from "@/views/HomeView.vue";
 
 export const router = createRouter({
@@ -25,9 +25,10 @@ export const router = createRouter({
     { path: "/:pathMatch(.*)*", name: "not-found", component: () => import("@/views/NotFoundView.vue") },
   ],
   scrollBehavior(to, _from, saved) {
-    if (saved) return saved;
+    // "instant": the page must be in place before the page transition takes its picture.
+    if (saved) return { ...saved, behavior: "instant" };
     if (to.hash) return { el: to.hash, behavior: "smooth" };
-    return { top: 0 };
+    return { top: 0, behavior: "instant" };
   },
 });
 
@@ -54,42 +55,4 @@ router.beforeEach(async (to) => {
   return isAdmin.value ? true : { name: "login", query: { redirect: to.fullPath } };
 });
 
-// ===== Page transition (public/page-transition.css) =====
-// The browser takes a picture of the old page, Vue swaps the view, and the two are animated.
-// Links to static pages are full page loads; public/page-transition.js handles those.
-let finishSwap: (() => void) | undefined;
-let nativeSwipe = false;
-
-// Swiping back in Safari already animates the page, so don't animate it twice.
-window.addEventListener("popstate", (e) => (nativeSwipe = e.hasUAVisualTransition === true), { capture: true });
-
-router.beforeResolve((to, from) => {
-  const skip = nativeSwipe;
-  nativeSwipe = false;
-  if (skip || from === START_LOCATION || to.path === from.path || !document.startViewTransition) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  window.setNavDirection?.(router.resolve(from.fullPath).href, router.resolve(to.fullPath).href);
-  return new Promise<void>((proceed) => {
-    const transition = document.startViewTransition(
-      () =>
-        new Promise<void>((done) => {
-          finishSwap?.();
-          finishSwap = done;
-          proceed();
-        })
-    );
-    // A quick second click skips the running animation. That is fine, not an error.
-    transition.ready.catch(() => {});
-    transition.finished.catch(() => {});
-  });
-});
-
-function endSwap() {
-  const done = finishSwap;
-  finishSwap = undefined;
-  // Wait for the new view and its scroll position before the browser takes the second picture.
-  if (done) nextTick(() => setTimeout(done));
-}
-router.afterEach(endSwap);
-router.onError(endSwap);
+installPageTransition(router);

@@ -15,20 +15,20 @@
 ::view-transition-old(root),
 ::view-transition-new(root) {
 	mix-blend-mode: normal;
-	animation: .56s cubic-bezier(.77, 0, .175, 1) both;
+	animation: .7s cubic-bezier(.7, 0, .15, 1) both;
 }
 
 ::view-transition-old(root) { animation-name: page-recede; }
 
 ::view-transition-new(root) {
 	animation-name: page-cover;
-	box-shadow: 0 -2px 0 #F0FE71;
+	box-shadow: 0 -4px 0 #F0FE71;
 }
 
 html[data-nav="back"]::view-transition-old(root) {
 	z-index: 1;
 	animation-name: page-uncover;
-	box-shadow: 0 -2px 0 #F0FE71;
+	box-shadow: 0 -4px 0 #F0FE71;
 }
 
 html[data-nav="back"]::view-transition-new(root) {
@@ -37,7 +37,7 @@ html[data-nav="back"]::view-transition-new(root) {
 }
 
 @keyframes page-cover { from { transform: translateY(100%); } }
-@keyframes page-uncover { to { transform: translateY(calc(100% + 2px)); } }
+@keyframes page-uncover { to { transform: translateY(calc(100% + 4px)); } }
 @keyframes page-recede { to { transform: translateY(-12%); opacity: .35; } }
 @keyframes page-return { from { transform: translateY(-12%); opacity: .35; } }
 
@@ -51,3 +51,56 @@ html[data-nav="back"]::view-transition-new(root) {
 html[data-nav="back"] .hero-title > .caption,
 html[data-nav="back"] .breathe-animation h1 > span,
 html[data-nav="back"] .hero-info { animation: none; }
+
+html[data-nav="back"] .reveal,
+html[data-nav="back"] [data-aos] {
+	opacity: 1 !important;
+	transform: none !important;
+	transition: none !important;
+}
+
+/* The card border still eases under the mouse */
+html[data-nav="back"] .project[data-aos] { transition: border-color var(--duration-normal, .25s) !important; }
+
+/*
+ * ===== CARD ↔ PROJECT =====
+ * The card's picture and title travel to their place on the project page, and back again.
+ * src/pageTransition.ts names the pairs; view-transition-class styles them with one rule.
+ */
+html[data-shared]::view-transition-old(root),
+html[data-shared]::view-transition-new(root) {
+	z-index: auto;
+	box-shadow: none;
+	animation: .3s ease both;
+}
+
+html[data-shared]::view-transition-old(root) { animation-name: page-fade-out; }
+html[data-shared]::view-transition-new(root) { animation-name: page-fade-in; animation-delay: .25s; animation-duration: .4s; }
+
+::view-transition-group(.shared) {
+	animation-duration: .7s;
+	animation-timing-function: cubic-bezier(.7, 0, .15, 1);
+}
+
+::view-transition-image-pair(.shared) { overflow: clip; }
+
+::view-transition-old(.shared),
+::view-transition-new(.shared) { height: 100%; object-fit: cover; }
+
+::view-transition-old(item-title),
+::view-transition-new(item-title) { width: 100%; object-fit: none; object-position: left center; }
+
+/* Depth: home sinks back while the project opens, and comes forward again on the way back */
+html[data-shared][data-nav="forward"]::view-transition-old(root) { animation: page-sink .45s cubic-bezier(.4, 0, .2, 1) both; }
+html[data-shared][data-nav="back"]::view-transition-new(root) { animation: page-surface .5s cubic-bezier(.2, 0, 0, 1) .2s both; }
+
+/* The project text rises in, one part after the other */
+html[data-shared][data-nav="forward"] .d-content > * { animation: part-rise .6s cubic-bezier(.2, 0, 0, 1) .3s backwards; }
+html[data-shared][data-nav="forward"] .d-content > :nth-child(2) { animation-delay: .38s; }
+html[data-shared][data-nav="forward"] .d-content > :nth-child(n + 3) { animation-delay: .46s; }
+
+@keyframes page-fade-out { to { opacity: 0; } }
+@keyframes page-fade-in { from { opacity: 0; } }
+@keyframes page-sink { to { opacity: 0; transform: scale(.9); } }
+@keyframes page-surface { from { opacity: 0; transform: scale(.94); } }
+@keyframes part-rise { from { opacity: 0; transform: translateY(56px); } }

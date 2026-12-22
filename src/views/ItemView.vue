@@ -10,11 +10,13 @@ const props = defineProps<{ slug: string }>();
 
 const router = useRouter();
 const showToast = inject<(msg: string, type?: ToastType) => void>("showToast")!;
-const { getItem } = useContent();
+const { getItem, published } = useContent();
 const { whenReady } = useAuth();
 
-const item = ref<Item | null>(null);
-const loading = ref(true);
+// Coming from a card, the item is already loaded: show it at once, then refresh it below.
+const known = (slug: string) => published.value.find((i) => i.slug === slug) ?? null;
+const item = ref<Item | null>(known(props.slug));
+const loading = ref(!item.value);
 const loadFailed = ref(false);
 
 // noindex only when the item really doesn't exist, never when loading failed
@@ -22,15 +24,15 @@ const loadFailed = ref(false);
 useNoindex(() => !loading.value && !item.value && !loadFailed.value);
 
 async function load(slug: string) {
-  loading.value = true;
+  item.value = known(slug);
+  loading.value = !item.value;
   loadFailed.value = false;
   await whenReady(); // so an admin can preview drafts
   try {
     item.value = await getItem(slug);
   } catch (err) {
     console.error(err);
-    item.value = null;
-    loadFailed.value = true;
+    loadFailed.value = !item.value;
   }
   loading.value = false;
   if (item.value) document.title = `${item.value.title} · William Berge Grønsberg`;

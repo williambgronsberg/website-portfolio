@@ -17,7 +17,7 @@ Log in at `/admin` to add, edit, reorder, hide or publish **projects**, **AI sna
 | `src/copy.json` | Fixed text for the home and archive pages, shared by Vue and the prerender |
 | `scripts/prerender.mjs` | Writes each page's text, link preview and structured data into its HTML, so search and AI crawlers can read it without JavaScript. New items get theirs on the next production release |
 | `public/tjenester/` | Services and prices (Norwegian) |
-| `public/page-transition.*` | Animation between pages, shared by the app and the static pages (`src/router.ts` starts it inside the app) |
+| `public/page-transition.*` | Animation between pages, shared by the app and the static pages (`src/pageTransition.ts` runs it inside the app) |
 | `src/views/HomeView.vue` | Home page. Shows published items marked "Show on home page" |
 | `src/views/AllProjectsView.vue` | `/projects`, every published project, with tag filters |
 | `src/views/ItemView.vue` | `/p/<slug>`, the detail page (same layout as the Edge report) |

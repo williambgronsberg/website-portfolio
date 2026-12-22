@@ -16,7 +16,7 @@ const attrs = computed(() =>
 </script>
 
 <template>
-  <component :is="tag" v-bind="attrs" class="project" data-aos="fade-up">
+  <component :is="tag" v-bind="attrs" class="project" :data-slug="item.slug" data-aos="fade-up">
     <div v-if="item.thumb?.url" class="thumb">
       <video v-if="item.thumb.type === 'video'" autoplay loop muted playsinline :aria-label="item.thumb.alt">
         <source :src="withBase(item.thumb.url)" />
