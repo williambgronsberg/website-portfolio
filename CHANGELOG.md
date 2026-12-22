@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.4.0](https://github.com/williambgronsberg/website-portfolio/compare/v1.3.0...v1.4.0) (2026-12-22)
+
+
+### Features
+
+* animate between all pages ([5b81a2d](https://github.com/williambgronsberg/website-portfolio/commit/5b81a2d2351b5fbee9c3abe445af30426e4d8ce1))
+* **tjenester:** add website subscription and set web app price from 10 000 kr ([17dd490](https://github.com/williambgronsberg/website-portfolio/commit/17dd490338544992798abe0f3842ef32a13c5568))
+* **tjenester:** lower prices and rework the service cards ([805526e](https://github.com/williambgronsberg/website-portfolio/commit/805526ecb746d853dd6610e56cf908c121976325))
+* **tjenester:** lower the prototype price ([e6e23db](https://github.com/williambgronsberg/website-portfolio/commit/e6e23db9b5f37fa61be366dbb9e569fac10bd18e))
+
 ## [1.3.0](https://github.com/williambgronsberg/website-portfolio/compare/v1.2.1...v1.3.0) (2026-12-22)
 
 
