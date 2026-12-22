@@ -15,3 +15,8 @@ interface ImportMetaEnv {
   readonly VITE_CLOUDINARY_CLOUD_NAME?: string;
   readonly VITE_CLOUDINARY_UPLOAD_PRESET?: string;
 }
+
+interface Window {
+  /** From public/page-transition.js, loaded in index.html. */
+  setNavDirection?: (fromPath: string, toPath: string) => void;
+}

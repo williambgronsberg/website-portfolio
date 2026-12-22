@@ -1,0 +1,53 @@
+/*
+ * ===== PAGE TRANSITION =====
+ * Shared by the Vue app and the static pages, so every page change moves the same way.
+ * Deeper (home → project): the new page slides up over the old one, with the accent line on its edge.
+ * Back towards home: the current page slides down again and uncovers the one below.
+ * Same curve as the panel that ends the intro. Browsers without view transitions just change page.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	/* Full page loads between pages on this site (/tjenester/, project-side-edge/ …) */
+	@view-transition { navigation: auto; }
+}
+
+::view-transition { background: #0c0c0c; }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	mix-blend-mode: normal;
+	animation: .56s cubic-bezier(.77, 0, .175, 1) both;
+}
+
+::view-transition-old(root) { animation-name: page-recede; }
+
+::view-transition-new(root) {
+	animation-name: page-cover;
+	box-shadow: 0 -2px 0 #F0FE71;
+}
+
+html[data-nav="back"]::view-transition-old(root) {
+	z-index: 1;
+	animation-name: page-uncover;
+	box-shadow: 0 -2px 0 #F0FE71;
+}
+
+html[data-nav="back"]::view-transition-new(root) {
+	animation-name: page-return;
+	box-shadow: none;
+}
+
+@keyframes page-cover { from { transform: translateY(100%); } }
+@keyframes page-uncover { to { transform: translateY(calc(100% + 2px)); } }
+@keyframes page-recede { to { transform: translateY(-12%); opacity: .35; } }
+@keyframes page-return { from { transform: translateY(-12%); opacity: .35; } }
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) { animation: none !important; }
+}
+
+/* Coming back, the home page was there all along: don't replay its entrance (index.html, "HERO") */
+html[data-nav="back"] .hero-title > .caption,
+html[data-nav="back"] .breathe-animation h1 > span,
+html[data-nav="back"] .hero-info { animation: none; }
