@@ -70,6 +70,10 @@ const titles: Record<string, string> = {
   "not-found": `Not found · ${NAME}`,
 };
 
+let byKeyboard = false;
+window.addEventListener("keydown", () => (byKeyboard = true), { capture: true });
+window.addEventListener("pointerdown", () => (byKeyboard = false), { capture: true });
+
 router.afterEach((to, from, failure) => {
   if (failure || from === START_LOCATION || to.path === from.path) return;
   const title = titles[String(to.name)];
@@ -83,7 +87,8 @@ router.afterEach((to, from, failure) => {
     const target = card || document.querySelector<HTMLElement>("#app h1");
     if (!target) return;
     if (!card) target.tabIndex = -1;
-    target.focus({ preventScroll: true });
+    // The focus ring is for the keyboard only, never after a tap or a click.
+    target.focus({ preventScroll: true, focusVisible: byKeyboard } as FocusOptions);
   });
 });
 
