@@ -386,22 +386,6 @@ video {
 	transform: translateY(-2px);
 }
 
-/* FOOTER */
-
-footer {
-	border-top: 1px solid var(--separator);
-	padding: 28px 0 6px;
-	font-family: monospace;
-	font-size: 11px;
-	letter-spacing: .14em;
-	text-transform: uppercase;
-	color: var(--text-muted);
-}
-
-footer a:hover {
-	color: var(--accent);
-}
-
 /* ANIMATIONS */
 
 @keyframes letter-breathe {

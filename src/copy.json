@@ -29,6 +29,16 @@
       }
     }
   },
+  "footer": {
+    "title": [
+      "Got an idea?",
+      "Let’s build it."
+    ],
+    "cta": "Tell me about it",
+    "about": "Websites, prototypes and web apps for small businesses, made in Porsgrunn and Skien, Norway.",
+    "email": "william.berge.gronsberg27@gmail.com",
+    "github": "https://github.com/williambgronsberg"
+  },
   "archive": {
     "project": {
       "title": [

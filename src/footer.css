@@ -1,0 +1,162 @@
+/* ===== FOOTER =====
+   Three layers: a view that sinks into the page, the links, and the ground line. */
+
+.site-footer {
+	/* Edge to edge, out of the wrapper's and the body's padding. */
+	width: 100vw;
+	margin: 0 calc(50% - 50vw) -24px;
+	--gutter: max(96px, calc((100vw - 1800px) / 2 + 72px));
+}
+
+.site-footer__scene {
+	position: relative;
+	isolation: isolate;
+	height: clamp(560px, 88vh, 860px);
+	padding: 0 var(--gutter);
+	overflow: hidden;
+}
+
+.site-footer__range {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	height: 100%;
+}
+
+.site-footer__view {
+	border-top: 1px solid var(--separator);
+	padding-top: 72px;
+}
+
+.site-footer h2 {
+	font-size: clamp(40px, 6.4vw, 104px);
+	font-weight: 700;
+	line-height: .95;
+	letter-spacing: -.045em;
+	color: var(--text-primary);
+}
+
+.site-footer__cta {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	min-height: 52px;
+	margin-top: 32px;
+	padding: 0 26px;
+	border-radius: var(--radius-pill);
+	background: var(--accent);
+	color: var(--accent-on);
+	font-size: 16px;
+	font-weight: 600;
+	transition: background var(--duration-fast) var(--curve-standard), transform var(--duration-press) var(--curve-standard);
+}
+
+.site-footer__cta:active { transform: scale(var(--press-scale)); }
+
+.site-footer__links {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+	gap: 40px 32px;
+	padding: 40px var(--gutter) 64px;
+}
+
+.site-footer__about {
+	max-width: 34ch;
+	font-size: 17px;
+	line-height: 1.55;
+	color: var(--text-body);
+}
+
+.site-footer h3 {
+	margin-bottom: 8px;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--text-secondary);
+}
+
+.site-footer ul { list-style: none; }
+
+.site-footer li a,
+.site-footer__base a,
+.site-footer__base button {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--text-primary);
+	transition: color var(--duration-fast) var(--curve-standard);
+}
+
+.site-footer li a {
+	font-size: 17px;
+	font-weight: 500;
+}
+
+.site-footer__base {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0 32px;
+	margin: 0 var(--gutter);
+	padding: 12px 0 calc(20px + env(safe-area-inset-bottom));
+	border-top: 1px solid var(--separator);
+	font-size: 14px;
+	color: var(--text-secondary);
+}
+
+.site-footer__base button {
+	border: 0;
+	background: none;
+	font: inherit;
+	color: var(--text-primary);
+	cursor: pointer;
+}
+
+/* The one light still on. */
+.site-footer__light {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 10px;
+	border-radius: 1px;
+	background: var(--accent);
+	box-shadow: 0 0 12px 3px rgba(240, 254, 113, .45);
+}
+
+.site-footer :focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
+	border-radius: 4px;
+}
+
+.site-footer__cta:focus-visible { border-radius: var(--radius-pill); }
+
+@media (hover: hover) {
+	.site-footer__cta:hover { background: var(--accent-hover); }
+
+	.site-footer li a:hover,
+	.site-footer__base a:hover,
+	.site-footer__base button:hover { color: var(--accent); }
+}
+
+@media (max-width: 900px) {
+	.site-footer { --gutter: 34px; }
+}
+
+@media (max-width: 640px) {
+	.site-footer { --gutter: 20px; }
+
+	.site-footer__scene { height: clamp(500px, 78svh, 640px); }
+
+	.site-footer__view { padding-top: 48px; }
+
+	.site-footer__links {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		padding-top: 24px;
+		padding-bottom: 40px;
+	}
+
+	.site-footer__about { grid-column: 1 / -1; }
+}

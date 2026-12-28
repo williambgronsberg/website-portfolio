@@ -49,7 +49,6 @@ body:has(#menu-icon:checked) {
 	}
 
 	/* Small text links: a taller touch area without moving the layout. */
-	footer a,
 	.d-empty a {
 		display: inline-block;
 		padding: 14px 4px;
@@ -76,8 +75,7 @@ body:has(#menu-icon:checked) {
 		background: rgba(255, 255, 255, .03);
 	}
 
-	.nav a:hover,
-	footer a:hover {
+	.nav a:hover {
 		color: inherit;
 	}
 }
