@@ -18,7 +18,7 @@ import { seedItems } from "@/seed/seed";
 
 const ITEMS = "items";
 
-const seedAsItems = (): Item[] => seedItems.map((s) => normalizeItem(s.slug, s));
+const seedAsItems = (): Item[] => seedItems.filter((s) => s.status === "published").map((s) => normalizeItem(s.slug, s));
 
 // Shared state: one live subscription for the public site, one for the admin panel.
 const published = ref<Item[]>(firebaseConfigured ? [] : seedAsItems());
