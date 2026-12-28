@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, inject, ref, watch } from "vue";
 import { useRouter } from "vue-router";
+import ArticleSummary from "@/components/ArticleSummary.vue";
 import { useContent } from "@/composables/useContent";
 import { useAuth } from "@/composables/useAuth";
 import { useNoindex } from "@/composables/useNoindex";
@@ -132,6 +133,8 @@ function copyHex(hex: string) {
             <p>{{ row.value.split(" / ").join("\n") }}</p>
           </div>
         </div>
+
+        <ArticleSummary v-if="item.kind === 'article' && item.keyPoints.length" :key="item.slug" :points="item.keyPoints" />
 
         <div v-if="item.links.length || item.link" class="d-links">
           <a

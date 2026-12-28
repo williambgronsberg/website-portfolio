@@ -98,6 +98,10 @@ A portfolio uses a tiny fraction of this. On the Spark plan, Firebase stops serv
 
 `/admin` has a **Continue with Google** button. Turn it on once in Firebase under **Authentication → Sign-in method → Add new provider → Google → Enable**. Only Google accounts that have an `admins/<uid>` document can get in.
 
+## Short version of articles
+
+Articles show a short version at the top (`keyPoints`). When you publish an article without one, `/admin` writes it with the summarizer built into desktop Chrome and waits for you to read it before you press **Publish** again. It runs on your own computer, so there is no API key. It reads English, not Norwegian. The first time, press **Write it for me**, because Chrome has to download the model.
+
 ## MCP: write article and project drafts with Claude
 
 `mcp/server.mjs` is an MCP server with eight tools: `list_articles`, `get_article`, `create_article_draft`, `update_article_draft`, and the same four for projects (`list_projects`, `get_project`, `create_project_draft`, `update_project_draft`). It is **draft-only**: it can't publish, unpublish or delete, and you publish drafts yourself in `/admin`.

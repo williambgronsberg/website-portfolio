@@ -246,6 +246,11 @@ Done means: the file exists and opens, the manually triggered Wrapped transition
     ],
     thumb: { type: "image", url: "/rewind/thumb.jpg", alt: "Thousands of lines of code drawn as small marks above a timeline" },
     demo: "/rewind/index.html",
+    keyPoints: [
+      "William has made six portfolios since 2024, and you can drag through all of them on one timeline.",
+      "There are 17,609 lines of code in total, and 9,313 of them are still in use.",
+      "It also shows what didn't last, like an ASCII portrait that was removed after 12 minutes.",
+    ],
     lead: [
       "I have made six portfolios since 2024. This is all of them on one timeline.",
       "Every small mark is a line of code. Yellow is being written, red is being deleted.",

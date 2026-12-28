@@ -55,6 +55,8 @@ export interface Item {
   sections: Section[];
   /** Long-form text (articles). Blank line = new paragraph, "## " = heading, "### " = subheading. */
   body: string;
+  /** Articles: the short version at the top, written by AI in /admin and checked before publishing. One sentence each. */
+  keyPoints: string[];
   /** AI snacks: a self-contained HTML file to try inside the page ("/snacks/x.html" or https://…). */
   demo: string;
   /** AI snacks: the setup prompt, shown in a copyable block. Plain text. */
@@ -98,6 +100,7 @@ export function emptyItem(kind: Kind = "project"): ItemInput {
     palette: [],
     sections: [],
     body: "",
+    keyPoints: [],
     demo: "",
     setup: "",
     status: "draft",

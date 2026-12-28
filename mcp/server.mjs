@@ -129,6 +129,10 @@ const articleFields = {
     .describe(
       'The article text. Plain text, NOT HTML or full Markdown. Blank line = new paragraph, "## " = heading, "### " = subheading, "> " = quote.'
     ),
+  key_points: z
+    .array(z.string().max(200))
+    .max(5)
+    .describe("The short version shown at the top of the article: about 3 points, one plain sentence each, only facts from the body. Update it whenever the body changes."),
   category: z.string().max(60).describe('Shown on the card, e.g. "AI", "Internship", "Web design".'),
   year: z.union([z.string(), z.number()]).describe("Shown on the card, e.g. 2026."),
   caption: z.string().max(80).describe("Small caption under the title on the article page."),
@@ -187,6 +191,7 @@ server.registerTool(
       slug: z.string().optional().describe("URL name (/p/<slug>). Generated from the title if left out."),
       summary: articleFields.summary,
       body: articleFields.body,
+      key_points: articleFields.key_points.optional(),
       category: articleFields.category.optional(),
       year: articleFields.year.optional(),
       caption: articleFields.caption.optional(),
@@ -212,6 +217,7 @@ server.registerTool(
         title: args.title.trim(),
         summary: args.summary.trim(),
         body: args.body.trim(),
+        keyPoints: args.key_points ?? [],
         meta: buildMeta(args.category, args.year ?? new Date().getFullYear()),
         thumb: args.thumbnail_url
           ? { type: isVideo(args.thumbnail_url) ? "video" : "image", url: args.thumbnail_url, alt: args.thumbnail_alt ?? args.title }
@@ -246,6 +252,7 @@ server.registerTool(
       title: z.string().min(1).max(140).optional(),
       summary: articleFields.summary.optional(),
       body: articleFields.body.optional(),
+      key_points: articleFields.key_points.optional(),
       category: articleFields.category.optional(),
       year: articleFields.year.optional(),
       caption: articleFields.caption.optional(),
@@ -272,6 +279,7 @@ server.registerTool(
         if (args.title !== undefined) fields.title = args.title.trim();
         if (args.summary !== undefined) fields.summary = args.summary.trim();
         if (args.body !== undefined) fields.body = args.body.trim();
+        if (args.key_points !== undefined) fields.keyPoints = args.key_points;
         if (args.caption !== undefined) fields.caption = args.caption;
         if (args.hero_url !== undefined) fields.hero = args.hero_url;
         if (args.featured !== undefined) fields.featured = args.featured;

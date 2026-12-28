@@ -98,6 +98,7 @@ function itemBody(item) {
   return `${siteNav}<main><h1>${escapeHtml(item.title)}</h1>${p(item.caption)}${(lead.length ? lead : [item.summary]).map(p).join("")}`
     + metaRows(item)
     + links.map((l) => `<p>${a(l.url, l.label || l.url)}</p>`).join("")
+    + (item.kind === "article" && item.keyPoints?.length ? `<h2>The short version</h2><ul>${item.keyPoints.map((k) => `<li>${escapeHtml(k)}</li>`).join("")}</ul>` : "")
     + articleBody(item.body)
     + (item.setup ? `<h2>The prompt</h2><pre>${escapeHtml(item.setup)}</pre>` : "")
     + (item.sections ?? []).map((s) => `<section><h2>${escapeHtml(s.heading)}</h2>${p(s.body)}</section>`).join("")

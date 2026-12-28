@@ -294,6 +294,64 @@
 	white-space: pre-line;
 }
 
+/* Articles: the short version at the top */
+.a-summary {
+	max-width: 860px;
+	margin-bottom: 56px;
+	padding: 26px 28px 14px;
+	border-radius: var(--radius-lg);
+	background: var(--surface);
+}
+
+.a-summary h2 {
+	font-size: 20px;
+	font-weight: 650;
+	margin-bottom: 14px;
+}
+
+.a-summary ul {
+	display: grid;
+	gap: 12px;
+	padding-left: 20px;
+	font-size: 17px;
+	line-height: 1.55;
+	color: var(--text-emphasis);
+}
+
+.a-summary li { padding-left: 4px; }
+.a-summary li::marker { color: var(--accent); }
+
+.a-summary ul.clipped {
+	max-height: 92px;
+	overflow: hidden;
+	-webkit-mask-image: linear-gradient(#000 35%, transparent);
+	mask-image: linear-gradient(#000 35%, transparent);
+}
+
+.a-summary-foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0 24px;
+	min-height: 44px;
+	margin-top: 8px;
+	font-size: 14px;
+	color: var(--text-secondary);
+}
+
+.a-summary-foot button {
+	position: relative;
+	min-height: 44px;
+	border: 0;
+	background: none;
+	font: inherit;
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--accent);
+	cursor: pointer;
+}
+
 /* AI snacks: live demo and setup prompt */
 .d-demo {
 	margin-bottom: 70px;

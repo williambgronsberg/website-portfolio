@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from "vue";
 import MediaPicker from "@/components/admin/MediaPicker.vue";
+import { summarizerReady, toPoints, writeSummary } from "@/summarize";
 import {
   KIND_LABELS,
   mediaTypeFromUrl,
@@ -24,6 +25,7 @@ const thumbType = ref<MediaType>(draft.thumb?.type ?? "image");
 const leadText = ref(draft.lead.join("\n\n"));
 const tagsText = ref(draft.tags.join(", "));
 const paletteText = ref(draft.palette.join(", "));
+const pointsText = ref(draft.keyPoints.join("\n"));
 const linkText = ref(draft.link ?? "");
 const error = ref("");
 
@@ -64,6 +66,7 @@ function build(): ItemInput | null {
     title: draft.title.trim(),
     summary: draft.summary.trim(),
     body: draft.body.trim(),
+    keyPoints: draft.kind === "article" ? toPoints(pointsText.value) : [],
     demo: draft.demo.trim(),
     setup: draft.setup.trim(),
     link: linkText.value.trim() || null,
@@ -88,9 +91,48 @@ function fail(msg: string) {
   return null;
 }
 
-function submit(status: ItemStatus) {
+// ===== Short version of an article =====
+const writing = ref(false);
+const summaryNote = ref("");
+const summaryOffered = ref(false);
+const summaryOld = computed(
+  () => !!pointsText.value.trim() && pointsText.value === props.initial.keyPoints.join("\n") && draft.body.trim() !== props.initial.body.trim()
+);
+
+/** Fills the box and returns true when it worked. Never saves by itself. */
+async function makeSummary(): Promise<boolean> {
+  writing.value = true;
+  summaryNote.value = "Writing…";
+  try {
+    const points = await writeSummary(`${leadText.value}\n\n${draft.body}`.replace(/^(#{2,3}|>) /gm, ""), (percent) => {
+      summaryNote.value = percent < 100 ? `Getting the summarizer ready, only this first time: ${percent}%` : "Writing…";
+    });
+    pointsText.value = points.join("\n");
+    summaryNote.value = "Read it through before you publish: AI can get facts wrong.";
+    return true;
+  } catch (err: any) {
+    summaryNote.value = err?.message ?? "Could not write the summary";
+    return false;
+  } finally {
+    writing.value = false;
+  }
+}
+
+async function submit(status: ItemStatus) {
   const item = build();
-  if (item) emit("save", item, status);
+  if (!item) return;
+  // Publishing an article without a short version writes one first, and stops so it can be read.
+  const missing = item.kind === "article" && !!item.body && !item.link && !item.keyPoints.length;
+  if (status === "published" && missing && !summaryOffered.value && (await summarizerReady())) {
+    summaryOffered.value = true;
+    if (await makeSummary()) {
+      document.getElementById("f-points")?.scrollIntoView({ block: "center" });
+      document.getElementById("f-points")?.focus({ preventScroll: true });
+      summaryNote.value = "Not published yet. Read the short version, then press Publish again.";
+      return;
+    }
+  }
+  emit("save", item, status);
 }
 
 function onThumbUploaded(type: MediaType) {
@@ -184,6 +226,20 @@ Leave a blank line between paragraphs.
       <span class="form-hint">Blank line = new paragraph · "## " heading · "### " subheading · "> " quote</span>
     </div>
 
+    <fieldset v-if="draft.kind === 'article'" class="form-fieldset">
+      <legend>Short version</legend>
+      <div class="form-group">
+        <label for="f-points">One point per line, shown at the top of the article</label>
+        <textarea id="f-points" v-model="pointsText" class="input" rows="5" aria-describedby="f-points-note"></textarea>
+        <span id="f-points-note" class="form-hint" role="status">{{
+          summaryNote || (summaryOld ? "The article has changed since this was written." : "Leave it empty and it is written when you publish, in Chrome.")
+        }}</span>
+      </div>
+      <button type="button" class="btn" :disabled="writing" @click="makeSummary">
+        {{ writing ? "Writing…" : pointsText.trim() ? "Write it again" : "Write it for me" }}
+      </button>
+    </fieldset>
+
     <!-- ===== AI SNACK ===== -->
     <fieldset v-if="draft.kind === 'snack'" class="form-fieldset">
       <legend>AI snack</legend>
@@ -267,8 +323,8 @@ Leave a blank line between paragraphs.
 
     <div class="form-actions">
       <button type="button" class="btn" :disabled="saving" @click="emit('cancel')">Cancel</button>
-      <button type="button" class="btn" :disabled="saving" @click="submit('draft')">Save as draft</button>
-      <button type="button" class="btn btn-primary" :disabled="saving" @click="submit('published')">
+      <button type="button" class="btn" :disabled="saving || writing" @click="submit('draft')">Save as draft</button>
+      <button type="button" class="btn btn-primary" :disabled="saving || writing" @click="submit('published')">
         {{ saving ? "Saving…" : "Publish" }}
       </button>
     </div>
