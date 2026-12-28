@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.6.0](https://github.com/williambgronsberg/website-portfolio/compare/v1.5.0...v1.6.0) (2026-12-28)
+
+
+### Features
+
+* add example server data at /data.json ([#23](https://github.com/williambgronsberg/website-portfolio/issues/23)) ([195d1ab](https://github.com/williambgronsberg/website-portfolio/commit/195d1abe58d899dc0a7733f9273a3a2c45341a81))
+* **admin:** add new built-in items as drafts by themselves, with an article about the CMS ([8745e6d](https://github.com/williambgronsberg/website-portfolio/commit/8745e6d6289e1d38a4f6e59d4bea8e4474a74ec1))
+* **articles:** add a short version at the top, written by AI in /admin ([73ab2b1](https://github.com/williambgronsberg/website-portfolio/commit/73ab2b15d7ba7b880377005035f47f86e91f3031))
+* **articles:** add Rewind, every line of my portfolios on one timeline ([#21](https://github.com/williambgronsberg/website-portfolio/issues/21)) ([7544fae](https://github.com/williambgronsberg/website-portfolio/commit/7544fae231266eed30f616dca48399a1934bf66f))
+* **articles:** open Rewind as a playable show of every version ([7e77f09](https://github.com/williambgronsberg/website-portfolio/commit/7e77f093a5cd65629f76451f9caac8836f397551))
+* **articles:** put the site first in Rewind and step through every version ([2fa2e25](https://github.com/williambgronsberg/website-portfolio/commit/2fa2e258a72d8bcf488b0dfa67b7902c04badc49))
+* **home:** add a footer with mountains made of lines of code ([019b84d](https://github.com/williambgronsberg/website-portfolio/commit/019b84d54a7ad379e6a27fe805886b75f6a7af4d))
+* **home:** moving footer that fits one screen, with an email button that always works ([29ef66e](https://github.com/williambgronsberg/website-portfolio/commit/29ef66efeac73d68053e3b9de8d29353ac8f4e2f))
+* **i18n:** show the site in English or Norwegian by the browser's language, and give the CMS article a cover ([e869fb3](https://github.com/williambgronsberg/website-portfolio/commit/e869fb31ca0b7883f7b9471699dedd70595767a9))
+* **nav:** liquid glass menu ([19680c6](https://github.com/williambgronsberg/website-portfolio/commit/19680c600a791c2dac03b57805eefb587593099e))
+
 ## [1.5.0](https://github.com/williambgronsberg/website-portfolio/compare/v1.4.0...v1.5.0) (2026-12-22)
 
 
