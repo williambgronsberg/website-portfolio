@@ -160,7 +160,7 @@ function copyHex(hex: string) {
 
         <section v-if="demoUrl" class="d-demo" aria-label="Try it">
           <div class="d-demo-head">
-            <p class="d-caption">{{ item.kind === "article" ? "Drag the timeline or press play" : "Try it · tap the sides or use ← →" }}</p>
+            <p class="d-caption">{{ item.kind === "article" ? "Press play" : "Try it · tap the sides or use ← →" }}</p>
             <a v-if="item.kind !== 'article'" :href="demoUrl" target="_blank" rel="noopener" class="d-caption d-demo-open">Open full screen ›</a>
           </div>
           <div class="d-demo-frame" :class="{ tall: item.kind === 'article' }" @pointerdown="focusDemo">

@@ -63,11 +63,48 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-
 #site{width:100%;height:min(36vh,60vw)}
 .r i{width:50px;padding-left:8px}#bar{gap:8px}}
 @media(max-width:640px) and (max-height:680px){#app{grid-template-rows:auto minmax(0,1fr) 36px auto}#site{height:27vh}}
+/* ---- the show: one version at a time, no code. The code view lies under it. */
+#show{position:fixed;inset:0;z-index:5;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:14px;padding:16px}
+#show[hidden]{display:none}
+#segs{display:flex;gap:4px}
+#segs button{flex:1;height:28px;padding:0}
+#segs i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden}
+#segs b{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+#stage{position:relative;overflow:hidden;border-radius:8px;cursor:pointer}
+#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.03);transition:opacity .5s ease,transform .9s cubic-bezier(.2,0,0,1)}
+#stage img.on{opacity:1;transform:none}
+#show.cover #stage img.on{opacity:.38}
+#big{position:absolute;inset:0;margin:auto;width:112px;height:112px;border-radius:50%;background:var(--accent);color:#0c0c0c;display:grid;place-items:center;transition:transform .15s cubic-bezier(.2,0,0,1)}
+#big svg{width:44px;height:44px;fill:currentColor}#big:active{transform:scale(.95)}
+#show:not(.cover) #big{display:none}
+#say h1{margin:0;font-size:clamp(26px,5vw,44px);font-weight:650;letter-spacing:-.03em;line-height:1.05;min-height:1.05em}
+#say p{margin:8px 0 0;font-size:15px;color:var(--body)}
+#ctl{display:flex;align-items:center;gap:4px}
+#ctl button{min-width:48px;height:48px;display:grid;place-items:center}
+#ctl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ctl #go svg{fill:currentColor;stroke:none}
+#ctl button:disabled{opacity:.3;cursor:default}
+#ctl #tocode{margin-left:auto;padding:0 4px;color:var(--body)}
+#toshow{padding:0 13px;min-height:36px;border-radius:99px;background:var(--accent);color:#0c0c0c;font-size:13px;font-weight:600;flex:none}
+@media(hover:hover){#ctl button:not(:disabled):hover{color:var(--accent)}}
+@media(prefers-reduced-motion:reduce){#stage img{transition:none;transform:none}}
+@media(max-width:640px){#show{padding:12px}#say h1{min-height:2.1em;display:flex;align-items:end}#big{width:88px;height:88px}#big svg{width:34px;height:34px}}
 </style>
 </head>
 <body>
 <div id="wait">Loading 17,000 lines of code…</div>
-<main id="app">
+<section id="show" class="cover" aria-label="My portfolios, one by one">
+  <div id="segs"></div>
+  <div id="stage"><button id="big" aria-label="Play the show"><svg viewBox="0 0 20 20"><path d="M6 2.5l12 7.5-12 7.5z"/></svg></button></div>
+  <div id="say" aria-live="polite"><h1></h1><p></p></div>
+  <div id="ctl">
+    <button id="sb" aria-label="Previous"><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button>
+    <button id="go"></button>
+    <button id="sn" aria-label="Next"><svg viewBox="0 0 20 20"><path d="M8 4l6 6-6 6"/></svg></button>
+    <button id="tocode">See the code</button>
+  </div>
+</section>
+<main id="app" inert>
   <header><p id="subj"></p><div id="count"><b id="n"></b><span id="pm"></span></div><p id="when"></p></header>
   <div id="panes">
     <section class="pane sitep"><div><span id="cap"></span><span id="stop"></span><div id="walk"><button id="back" aria-label="Previous version of the site"><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button><button id="next" aria-label="Next version of the site"><svg viewBox="0 0 20 20"><path d="M8 4l6 6-6 6"/></svg></button></div></div><div id="site"><img id="shot" alt=""></div></section>
@@ -75,7 +112,7 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-
   </div>
   <div id="map"><canvas id="mc" role="img" aria-label="Every line of code as a small mark. Lines light up when written and fade when deleted."></canvas><div id="tip" hidden></div></div>
   <footer>
-    <div id="eras"></div>
+    <div style="display:flex;gap:6px;align-items:start"><button id="toshow">Back to the show</button><div id="eras"></div></div>
     <div id="bar">
       <button id="play" aria-label="Play"></button>
       <div id="track"><canvas id="tc"></canvas><input id="t" type="range" min="0" max="10000" value="10000" step="1" aria-label="Moment in time"></div>
@@ -87,7 +124,7 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-
 <script>
 {
 const $=i=>document.getElementById(i),{commits:C,files:F}=REWIND,N=C.length;
-const SHOTS={0:'The photo page',1:'Front page',2:'Front page',3:'Front page',4:'The projects',21:'The new home page',27:'Rebuilt in Vue',39:'My face in ASCII, for 12 minutes',45:'And gone again',56:'A Christmas sweater, for less than a day',59:'AI snacks move in',63:'New introduction',65:'Services and prices',70:'Cards open into projects',74:'Today'};
+const SHOTS={0:'The photo page',1:'My first own design',2:'Just my name',3:'The one you type into',4:'The projects',21:'The new home page',27:'Rebuilt in Vue',39:'My face in ASCII, for 12 minutes',45:'And gone again',56:'A Christmas sweater, for less than a day',59:'AI snacks move in',63:'New introduction',65:'Services and prices',70:'Cards open into projects',74:'Today'};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const day=c=>c.d.length<5?c.d:+c.d.slice(8,10)+' '+MON[c.d.slice(5,7)-1];
 const full=c=>c.d.length<5?'Sometime in '+c.d:day(c)+' '+c.d.slice(0,4)+(c.d.length>10?', '+c.d.slice(11,16):'');
@@ -188,7 +225,7 @@ $('eras').onclick=e=>{const b=e.target.closest('button');if(b){const E=eras[b.da
 $('play').onclick=()=>toggle();
 $('speed').onclick=()=>{speed=speed===1?2:speed===2?4:speed===4?.5:1;$('speed').textContent=(speed===.5?'½':speed)+'×'};
 $('t').oninput=()=>{toggle(false);seek($('t').value/1e4*T)};
-addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}});
+addEventListener('keydown',e=>{if(!$('show').hidden)return showKey(e);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}});
 $('code').onscroll=()=>paintRows();
 for(const n of['wheel','touchmove'])$('code').addEventListener(n,()=>{if(pin===null&&!playing){pin=view.f;$('follow').hidden=false}},{passive:true});
 $('follow').onclick=()=>{pin=null;draw()};
@@ -197,8 +234,33 @@ const hit=e=>{const r=mc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-
 mc.onpointermove=e=>{const h=hit(e),tip=$('tip');tip.hidden=!h;if(!h)return;const[[fi,i],x,y]=h,f=F[fi],dead=f.D[i]<=toC(s);tip.textContent=`${name(f,Math.floor(toC(s))).split('/').pop()} · ${dead?'deleted '+day(C[f.d[i]]):'written '+day(C[f.b[i]])}`;tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x+12))+'px';tip.style.top=Math.min(H-30,y+12)+'px'};
 mc.onpointerleave=()=>$('tip').hidden=true;
 mc.onclick=e=>{const h=hit(e);if(!h)return;toggle(false);pin=h[0][0];render();const r=view.rows.findIndex(i=>i>=h[0][1]);$('code').scrollTop=Math.max(0,r)*20-$('code').clientHeight*.4;paintRows()};
+// ---- the show
+const SLIDE=2800,ctl={PLAY:'<svg viewBox="0 0 20 20"><path d="M5 2l13 8-13 8z"/></svg>',PAUSE:'<svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>'};
+let at0=STOPS.length-1,on=false,ms=0,last=0,cover=true;
+$('segs').innerHTML=STOPS.map(k=>`<button aria-label="${SHOTS[k]}"><i><b></b></i></button>`).join('');
+$('stage').insertAdjacentHTML('afterbegin',STOPS.map(k=>`<img src="shots/${k}.jpg" alt="">`).join(''));
+const pics=[...$('stage').querySelectorAll('img')],bars=[...$('segs').querySelectorAll('b')];
+const when=c=>c.d.length<5?c.d:day(c)+' '+c.d.slice(0,4);
+function bar(){bars.forEach((b,i)=>b.style.transform=`scaleX(${cover?0:i<at0?1:i===at0?(on?ms/SLIDE:1):0})`)}
+function slide(i){
+  at0=i;ms=0;pics.forEach((p,j)=>p.classList.toggle('on',j===i));
+  const c=C[STOPS[i]],[h,p]=$('say').children;$('show').classList.toggle('cover',cover);
+  h.textContent=cover?'Six portfolios since 2024':SHOTS[STOPS[i]];p.textContent=cover?'Press play to see how each one looked.':c.era+' · '+when(c);
+  $('sb').disabled=cover||i===0;$('sn').disabled=!cover&&i===STOPS.length-1;knob();bar();
+}
+function knob(){$('go').innerHTML=on?ctl.PAUSE:ctl.PLAY;$('go').setAttribute('aria-label',on?'Pause':'Play')}
+function run(now){if(!on)return;ms+=Math.min(100,now-last);last=now;if(ms>=SLIDE){if(at0===STOPS.length-1){on=false;knob()}else slide(at0+1)}bar();if(on)requestAnimationFrame(run)}
+function present(go=!on){if(go===on)return;on=go;if(go){if(cover||at0===STOPS.length-1){cover=false;slide(0)}last=performance.now();requestAnimationFrame(run)}knob();bar()}
+const jump=i=>{if(i<0||i>=STOPS.length)return;cover=false;slide(i)};
+const hop=d=>jump(cover?0:at0+d);
+const showKey=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();hop(e.key==='ArrowRight'?1:-1)}else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();present()}};
+$('stage').onclick=()=>present();$('go').onclick=()=>present();$('sb').onclick=()=>hop(-1);$('sn').onclick=()=>hop(1);
+$('segs').onclick=e=>{const b=e.target.closest('button');if(b)jump([...$('segs').children].indexOf(b))};
+$('tocode').onclick=()=>{present(false);const c=STOPS[at0];seek(cover||c===N-1?T:at[c]+dur[c]*.999);$('show').hidden=true;$('app').inert=false;$('toshow').focus({focusVisible:false})};
+$('toshow').onclick=()=>{toggle(false);$('app').inert=true;$('show').hidden=false;$('go').focus({focusVisible:false})};
+slide(at0);
+
 const ro=new ResizeObserver(()=>{const P=$('panes');P.style.setProperty('--sw',Math.min(P.clientWidth*.66,(P.clientHeight-46)*1.6+2)+'px');dpr=Math.min(2,devicePixelRatio||1);W=$('map').clientWidth;H=$('map').clientHeight;mc.width=W*dpr;mc.height=H*dpr;render()});ro.observe($('map'));ro.observe($('panes'));
-for(const i in SHOTS)new Image().src=`shots/${i}.jpg`;
 icon();$('wait').remove();
 self.rewind={seek:c=>{s=toS(c);render()},T,play:toggle};
 }
