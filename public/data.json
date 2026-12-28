@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "source": "example",
+  "updatedAt": "2026-12-28T18:00:00Z",
+  "servers": [
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "cpu": 34.2,
+      "ram": 61.5,
+      "temp": 52.0,
+      "uptimeSeconds": 864000,
+      "containers": [
+        { "name": "web", "state": "running", "health": "healthy" },
+        { "name": "database", "state": "running", "health": null }
+      ]
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "cpu": 88.7,
+      "ram": 73.1,
+      "temp": 71.5,
+      "uptimeSeconds": 259200,
+      "containers": [
+        { "name": "media", "state": "running", "health": null },
+        { "name": "backup", "state": "exited", "health": null }
+      ]
+    },
+    {
+      "id": "pixel",
+      "name": "Pixel",
+      "cpu": 4.1,
+      "ram": 22.8,
+      "temp": null,
+      "uptimeSeconds": 1728000,
+      "containers": []
+    }
+  ]
+}
