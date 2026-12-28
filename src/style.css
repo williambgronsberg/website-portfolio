@@ -323,6 +323,13 @@
 	background: #161412;
 }
 
+/* Articles embed whole tools, which need room instead of a slide's 16:9 */
+.d-demo-frame.tall {
+	aspect-ratio: auto;
+	height: clamp(560px, 84svh, 800px);
+	background: var(--bg);
+}
+
 .d-demo-frame iframe {
 	display: block;
 	width: 100%;

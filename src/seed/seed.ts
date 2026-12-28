@@ -233,4 +233,37 @@ Done means: the file exists and opens, the manually triggered Wrapped transition
       { label: "Year", value: "2025" },
     ],
   }),
+  // Imported as a draft: publish it from /admin.
+  item("article", 40, {
+    status: "draft",
+    slug: "rewind",
+    title: "Every line of my portfolios",
+    summary: "Drag through every portfolio I have made since 2024 and watch the code get written, line by line.",
+    caption: "Interactive article",
+    meta: [
+      { label: "Category", value: "Code / History" },
+      { label: "Year", value: "2026" },
+    ],
+    thumb: { type: "image", url: "/rewind/thumb.jpg", alt: "Thousands of lines of code drawn as small marks above a timeline" },
+    demo: "/rewind/index.html",
+    lead: [
+      "I have made six portfolios since 2024. This is all of them on one timeline.",
+      "Every small mark is a line of code. Yellow is being written, red is being deleted.",
+    ],
+    body: [
+      "## How to read it",
+      "Drag the timeline or press play. The code shows up next to what the site looked like at that moment, and the date beside each line is the day it was written. Click a line to jump to when that happened.",
+      "## Six portfolios",
+      "The first one was a school project with photos from Heistad. Then came my first own design, a draft with only my name on it, and nerdy-cmd, a portfolio you use by typing commands.",
+      "Version 2.0 lasted from January to August 2026. When I started over, more than 3,200 lines went out at once. The last one is the site you are on now.",
+      "## The things that did not stay",
+      "On 14 December I put my face behind the title in ASCII. I removed it 12 minutes later. The day after there was a knitted Christmas sweater, also in plain text, and it was gone before the next afternoon.",
+      "A finished site never shows any of that.",
+      "## How it works",
+      "Replaying changes one by one gets slow, especially backwards. So every line is stored once, with the moment it was written and the moment it was deleted. To show any point in time, the page only asks which lines were alive right then. That is why you can drag both ways without waiting.",
+      "There are 17,609 lines in total, and 9,313 of them are still in use.",
+      "## What is real and what is not",
+      "The code, the dates and the commits come from Git. The two oldest portfolios only have a year. Git does not save the order I typed things in, so inside each commit I rebuilt it the way I usually work: hero first, then down the page.",
+    ].join("\n\n"),
+  }),
 ];

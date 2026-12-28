@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rewind · every line of my portfolios</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;650&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0c0c;--surface:#151515;--accent:#F0FE71;--red:#ff5a4f;--ink:#f5f5f5;--body:rgba(255,255,255,.72);--dim:rgba(255,255,255,.55);--line:rgba(255,255,255,.1);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#app{height:100%;display:grid;grid-template-rows:auto minmax(90px,1fr) minmax(0,1.25fr) auto;gap:12px;padding:16px}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:start}
+#subj{margin:0;font-size:clamp(17px,2.4vw,23px);font-weight:650;letter-spacing:-.02em;line-height:1.2;height:1.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#when{margin:0;color:var(--dim);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#count{grid-row:1/3;grid-column:2;text-align:right;font-variant-numeric:tabular-nums;font-size:13px;color:var(--dim)}
+#count b{display:block;font-size:clamp(20px,3vw,28px);font-weight:650;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+#map{position:relative}#map canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+#tip{position:absolute;pointer-events:none;background:#fff;color:#111;font-size:13px;padding:5px 9px;border-radius:5px;max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:3}
+#panes{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px}
+.pane{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface);display:grid;grid-template-rows:auto minmax(0,1fr)}
+.pane>div:first-child{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:36px;padding:0 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--body)}
+.pane span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#follow{color:var(--accent);flex:none;min-height:36px}
+#code{overflow:auto;position:relative;font:12.5px/20px var(--mono);overscroll-behavior:contain}
+#rows{position:absolute;left:0;top:0;min-width:100%}
+.r{display:flex;height:20px;white-space:pre;cursor:pointer;padding-right:16px}
+.r span{white-space:pre;overflow:visible}
+.r:hover{background:rgba(255,255,255,.05)}
+.r i{flex:none;width:56px;padding-left:12px;font-style:normal;color:rgba(255,255,255,.5);font-size:11.5px}
+.r u{flex:none;width:38px;text-align:right;padding-right:12px;text-decoration:none;color:rgba(255,255,255,.35)}
+.r.new{background:rgba(240,254,113,.09)}.r.new i{color:var(--accent)}
+.r.now{background:rgba(240,254,113,.2);box-shadow:inset 2px 0 var(--accent)}
+.c{color:rgba(255,255,255,.4)}.s{color:#b9d7a8}.k{color:#9cc4ff}
+#site{position:relative;background:#0c0c0c}
+#site img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
+#tabs{display:none}
+#eras{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:6px}
+#eras button,#tabs button{flex:none;min-height:36px;padding:0 13px;border-radius:99px;border:1px solid var(--line);font-size:13px;color:var(--body)}
+#eras button[aria-current=true],#tabs button[aria-pressed=true]{background:var(--ink);color:#0c0c0c;border-color:var(--ink)}
+#bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+#play{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#0c0c0c;display:grid;place-items:center}
+#play svg{width:20px;height:20px;fill:currentColor}
+#speed{min-width:44px;min-height:44px;color:var(--body);font-variant-numeric:tabular-nums}
+#track{position:relative;height:58px}
+#track canvas{position:absolute;inset:0;width:100%;height:100%}
+#t{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#track:focus-within{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+#wait{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);color:var(--dim);z-index:9}
+@media(max-width:640px){
+#app{padding:12px;gap:9px;grid-template-rows:auto minmax(70px,.75fr) minmax(0,1.25fr) auto}
+#tabs{display:flex;gap:6px;position:absolute;right:6px;top:3px;z-index:2}#tabs button{min-height:30px;background:var(--surface)}
+#panes{position:relative;grid-template-columns:minmax(0,1fr)}#panes .pane{grid-area:1/1}
+#panes.showsite .codep,#panes:not(.showsite) .sitep{visibility:hidden}
+#panes .pane>div:first-child{padding-right:126px}#follow{position:absolute;right:12px;bottom:6px;background:var(--surface);padding:0 10px;border-radius:99px;z-index:2}
+.r i{width:50px;padding-left:8px}#bar{gap:8px}}
+</style>
+</head>
+<body>
+<div id="wait">Loading 17,000 lines of code…</div>
+<main id="app">
+  <header><p id="subj"></p><div id="count"><b id="n"></b><span id="pm"></span></div><p id="when"></p></header>
+  <div id="map"><canvas id="mc" role="img" aria-label="Every line of code as a small mark. Lines light up when written and fade when deleted."></canvas><div id="tip" hidden></div></div>
+  <div id="panes">
+    <div id="tabs"><button id="tcode" aria-pressed="true">Code</button><button id="tsite" aria-pressed="false">Site</button></div>
+    <section class="pane codep"><div><span id="fn"></span><button id="follow" hidden>Follow along</button></div><div id="code" tabindex="0" aria-label="Code at this moment"><div id="rows"></div></div></section>
+    <section class="pane sitep"><div><span id="cap"></span></div><div id="site"><img id="shot" alt=""></div></section>
+  </div>
+  <footer>
+    <div id="eras"></div>
+    <div id="bar">
+      <button id="play" aria-label="Play"></button>
+      <div id="track"><canvas id="tc"></canvas><input id="t" type="range" min="0" max="10000" value="10000" step="1" aria-label="Moment in time"></div>
+      <button id="speed" aria-label="Playback speed">1×</button>
+    </div>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),{commits:C,files:F}=REWIND,N=C.length;
+const SHOTS={0:'The photo page',1:'Front page',2:'Front page',3:'Front page',4:'The projects',21:'The new home page',27:'Rebuilt in Vue',39:'My face in ASCII, for 12 minutes',45:'And gone again',56:'A Christmas sweater, for less than a day',59:'AI snacks move in',63:'New introduction',65:'Services and prices',70:'Cards open into projects',74:'Today'};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const day=c=>c.d.length<5?c.d:+c.d.slice(8,10)+' '+MON[c.d.slice(5,7)-1];
+const full=c=>c.d.length<5?'Sometime in '+c.d:day(c)+' '+c.d.slice(0,4)+(c.d.length>10?', '+c.d.slice(11,16):'');
+const clean=s=>{s=s.replace(/^(\w+)(\([\w-]+\))?!?: /,(m,k)=>/^(feat|fix|chore|ci|revert)$/.test(k)?'':m).replace(/ \(#\d+\)$/,'');return s[0].toUpperCase()+s.slice(1)};
+
+// ---- one event per line written or removed, in order, for each commit
+const ev=C.map(()=>[]);
+F.forEach((f,fi)=>f.b.forEach((b,i)=>{ev[b][f.p[i]]=[fi,i,0];if(f.d[i]<N)ev[f.d[i]][f.q[i]]=[fi,i,1]}));
+ev.forEach((e,i)=>ev[i]=e.filter(Boolean));
+F.forEach(f=>{const k=f.b.length;f.B=new Float32Array(k);f.D=new Float32Array(k)});
+ev.forEach((e,t)=>e.forEach(([f,i,w],r)=>{F[f][w?'D':'B'][i]=t+(r+.5)/e.length}));
+F.forEach(f=>f.d.forEach((d,i)=>{if(d>=N)f.D[i]=1e9}));
+
+// ---- playback time: big commits get longer, tiny ones still get a beat
+const dur=ev.map(e=>.35+Math.sqrt(e.length)/15),at=[0];dur.forEach((d,i)=>at.push(at[i]+d));
+const T=at[N],eras=[];C.forEach((c,i)=>{if(!i||c.era!==C[i-1].era)eras.push({name:c.era,a:i});eras.at(-1).z=i+1});
+const eraOf=t=>eras.findIndex(e=>t<e.z);
+const toC=s=>{if(s>=T)return N-1e-4;let i=0;while(at[i+1]<=s)i++;return i+(s-at[i])/dur[i]};
+const toS=c=>{const i=Math.min(N-1,Math.floor(c));return at[i]+(c-i)*dur[i]};
+
+// ---- each portfolio fills the map with a fixed slot per line, so nothing jumps
+eras.forEach((e,k)=>{e.slots=[];F.forEach((f,fi)=>{if(f.b[0]>=e.a&&f.b[0]<e.z){f.b.forEach((_,i)=>e.slots.push([fi,i]));e.slots.push(null,null)}})});
+let s=T,playing=false,speed=1,pin=null,geo=null,W=0,H=0,dpr=1;
+const mc=$('mc'),mx=mc.getContext('2d'),tc=$('tc'),tx=tc.getContext('2d');
+const name=(f,t)=>{let n=f.n[0][1];for(const[a,b]of f.n)if(a<=t&&b)n=b;return n};
+const isStyle=f=>/\.css$/.test(f.n.at(-1)[1]||f.n[0][1]);
+
+function drawMap(t){
+  const e=eras[eraOf(t)],n=e.slots.length,k=Math.floor(t);
+  let h=2;while(h<9&&Math.floor(H/(h+1))*Math.floor(W/((h+1)*9))>=n)h++;
+  const rows=Math.max(1,Math.floor(H/h)),cols=Math.ceil(n/rows),cw=W/cols;geo={e,h,rows,cw};
+  mx.setTransform(dpr,0,0,dpr,0,0);mx.clearRect(0,0,W,H);
+  const paths=[[],[],[],[],[]],th=h>3?h-1.5:h-.7;
+  for(let j=0;j<n;j++){const q=e.slots[j];if(!q)continue;const f=F[q[0]],i=q[1];if(f.B[i]>t)continue;
+    const l=f.l[i],ind=l.length-l.trimStart().length,len=l.length-ind;if(!len)continue;
+    const dead=f.D[i]<=t,g=dead?(Math.floor(f.D[i])===k?3:4):Math.floor(f.B[i])===k&&t<N-.01?2:isStyle(f)?1:0;
+    const u=(cw-2)/90,x=Math.floor(j/rows)*cw+Math.min(ind,40)*u;
+    paths[g].push(x,(j%rows)*h,Math.max(1,Math.min(len,90-Math.min(ind,40))*u),th)}
+  ['rgba(255,255,255,.8)','rgba(255,255,255,.42)','#F0FE71','#ff5a4f','rgba(255,90,79,.17)'].forEach((c,g)=>{mx.fillStyle=c;const p=paths[g];for(let i=0;i<p.length;i+=4)mx.fillRect(p[i],p[i+1],p[i+2],p[i+3])});
+}
+function drawTrack(){
+  const w=tc.clientWidth,h=tc.clientHeight,mid=h*.68;tc.width=w*dpr;tc.height=h*dpr;tx.setTransform(dpr,0,0,dpr,0,0);
+  const X=v=>v/T*w,sq=v=>Math.sqrt(v)/62;
+  C.forEach((c,i)=>{const x=X(at[i]),b=Math.max(1,X(dur[i])-1),past=at[i]<s;
+    tx.fillStyle=past?'#F0FE71':'rgba(255,255,255,.3)';tx.fillRect(x,mid-Math.max(1,sq(c.add)*(mid-4)),b,Math.max(1,sq(c.add)*(mid-4)));
+    tx.fillStyle=past?'#ff5a4f':'rgba(255,255,255,.18)';if(c.rm)tx.fillRect(x,mid+2,b,Math.max(1,sq(c.rm)*(h-mid-4)))});
+  tx.fillStyle='#fff';const x=Math.min(w-2,Math.max(0,X(s)-1));tx.fillRect(x,0,2,h);tx.beginPath();tx.arc(Math.min(w-6,Math.max(6,x+1)),6,6,0,7);tx.fill();
+}
+const esc=v=>v.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const paint=l=>/^\s*(\/\/|\/?\*|#|<!--)/.test(l)?`<span class="c">${esc(l)}</span>`:l.split(/("[^"]*"|'[^']*'|`[^`]*`)/).map((p,i)=>i%2?`<span class="s">${esc(p)}</span>`:esc(p).replace(/(&lt;\/?[\w-]+|\b(?:const|let|var|function|return|if|else|import|export|from|async|await|for|def|type|interface|new)\b)/g,'<span class="k">$1</span>')).join('');
+const HOME=F.findIndex(f=>/HomeView/.test(f.n[0][1]));
+let view={f:-1,rows:[],cur:-1};
+function drawCode(t){
+  const k=Math.floor(t);let e=null;
+  for(let j=k;j>=0&&!e;j--){const L=ev[j];if(L.length)e=L[j===k?Math.min(L.length-1,Math.floor((t-k)*L.length)):L.length-1]}
+  if(s>=T)e=[HOME,0,0];const fi=pin??e[0],f=F[fi],rows=[];let cur=0;
+  for(let i=0;i<f.l.length;i++)if(f.B[i]<=t&&f.D[i]>t){if(fi===e[0]&&i<=e[1])cur=rows.length;rows.push(i)}
+  view={f:fi,rows,cur,k};
+  $('fn').textContent=name(f,k)+' · '+(rows.length?rows.length+' lines':'not here at this moment');
+  $('follow').hidden=pin===null;$('rows').style.height=rows.length*20+'px';
+  if(pin===null)$('code').scrollTop=cur*20-$('code').clientHeight*.55;
+  paintRows();
+}
+function paintRows(){
+  const el=$('code'),a=Math.max(0,Math.floor(el.scrollTop/20)-3),z=Math.min(view.rows.length,a+Math.ceil(el.clientHeight/20)+8),f=F[view.f];if(!f)return;let h='';
+  for(let r=a;r<z;r++){const i=view.rows[r],b=f.b[i],show=r===a||f.b[view.rows[r-1]]!==b;
+    h+=`<div class="r${b===view.k&&s<T?' new':''}${r===view.cur&&pin===null&&s<T?' now':''}" data-i="${i}" title="Written ${esc(full(C[b]))}: ${esc(clean(C[b].s)).replace(/"/g,'&quot;')}"><i>${show?day(C[b]):''}</i><u>${r+1}</u><span>${paint(f.l[i])||' '}</span></div>`}
+  $('rows').innerHTML=`<div style="height:${a*20}px"></div>`+h;
+}
+let shotNow=-1;
+function render(){
+  const t=toC(s),k=Math.floor(t),c=C[k],r=Math.floor((t-k)*ev[k].length+1e-6);
+  let tot=0,add=0,rm=0;for(let i=0;i<k;i++)tot+=C[i].add-C[i].rm;
+  const m=s>=T?ev[k].length:r;for(let i=0;i<m;i++)ev[k][i][2]?rm++:add++;
+  $('subj').textContent=clean(c.s);$('when').textContent=full(c)+' · '+c.era+(c.a==='William'?'':' · '+(c.a==='Claude'?'with Claude':c.a));
+  $('n').textContent=(tot+add-rm).toLocaleString('en');$('pm').textContent=`lines · +${add} −${rm}`;
+  drawMap(t);drawTrack();drawCode(t);
+  let q=-1;for(const i in SHOTS)if(+i<=k)q=+i;const had=SHOTS[k===20?-1:q];
+  if(q!==shotNow){shotNow=q;$('shot').src=`shots/${q}.jpg`;$('shot').alt=$('cap').textContent=had||''}
+  const E=eraOf(t);[...$('eras').children].forEach((b,i)=>{const on=i===E;if(on&&b.getAttribute('aria-current')!=='true')$('eras').scrollLeft=b.offsetLeft-$('eras').offsetLeft-60;b.setAttribute('aria-current',on)});
+  $('t').value=Math.round(s/T*1e4);$('t').setAttribute('aria-valuetext',full(c)+', '+clean(c.s));
+}
+let queued=false;const draw=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;render()})}};
+const seek=v=>{s=Math.max(0,Math.min(T,v));draw()};
+const icon=()=>{$('play').innerHTML=playing?'<svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>':'<svg viewBox="0 0 20 20"><path d="M5 2l13 8-13 8z"/></svg>';$('play').setAttribute('aria-label',playing?'Pause':'Play')};
+let prev=0;function tick(now){if(!playing)return;s+=Math.min(.1,(now-prev)/1000)*speed;prev=now;if(s>=T){s=T;playing=false;icon()}render();if(playing)requestAnimationFrame(tick)}
+function toggle(on=!playing){playing=on;if(on){if(s>=T)s=0;pin=null;prev=performance.now();requestAnimationFrame(tick)}icon()}
+const step=d=>{toggle(false);const k=Math.floor(toC(s));seek(d>0?(k>=N-1?T:at[k+1]+dur[k+1]*.999):(k?at[k-1]+dur[k-1]*.999:0))};
+
+$('eras').innerHTML=eras.map((e,i)=>`<button data-i="${i}">${e.name}</button>`).join('');
+$('eras').onclick=e=>{const b=e.target.closest('button');if(b){const E=eras[b.dataset.i];pin=null;toggle(false);seek(+b.dataset.i===eras.length-1?T:at[E.a]);if(+b.dataset.i<eras.length-1)toggle(true)}};
+$('play').onclick=()=>toggle();
+$('speed').onclick=()=>{speed=speed===1?2:speed===2?4:speed===4?.5:1;$('speed').textContent=(speed===.5?'½':speed)+'×'};
+$('t').oninput=()=>{toggle(false);seek($('t').value/1e4*T)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}});
+$('code').onscroll=()=>paintRows();
+for(const n of['wheel','touchmove'])$('code').addEventListener(n,()=>{if(pin===null&&!playing){pin=view.f;$('follow').hidden=false}},{passive:true});
+$('follow').onclick=()=>{pin=null;draw()};
+$('rows').onclick=e=>{const r=e.target.closest('.r');if(r){const i=+r.dataset.i,f=F[view.f];toggle(false);pin=null;seek(toS(f.B[i])+.0005)}};
+$('tcode').onclick=$('tsite').onclick=e=>{const on=e.target.id==='tsite';$('panes').classList.toggle('showsite',on);$('tsite').setAttribute('aria-pressed',on);$('tcode').setAttribute('aria-pressed',!on)};
+const hit=e=>{const r=mc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,q=geo.e.slots[Math.floor(x/geo.cw)*geo.rows+Math.floor(y/geo.h)];return q&&F[q[0]].B[q[1]]<=toC(s)?[q,x,y]:null};
+mc.onpointermove=e=>{const h=hit(e),tip=$('tip');tip.hidden=!h;if(!h)return;const[[fi,i],x,y]=h,f=F[fi],dead=f.D[i]<=toC(s);tip.textContent=`${name(f,Math.floor(toC(s))).split('/').pop()} · ${dead?'deleted '+day(C[f.d[i]]):'written '+day(C[f.b[i]])}`;tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x+12))+'px';tip.style.top=Math.min(H-30,y+12)+'px'};
+mc.onpointerleave=()=>$('tip').hidden=true;
+mc.onclick=e=>{const h=hit(e);if(!h)return;toggle(false);pin=h[0][0];render();const r=view.rows.findIndex(i=>i>=h[0][1]);$('code').scrollTop=Math.max(0,r)*20-$('code').clientHeight*.4;paintRows()};
+const ro=new ResizeObserver(()=>{dpr=Math.min(2,devicePixelRatio||1);W=$('map').clientWidth;H=$('map').clientHeight;mc.width=W*dpr;mc.height=H*dpr;render()});ro.observe($('map'));
+for(const i in SHOTS)new Image().src=`shots/${i}.jpg`;
+icon();$('wait').remove();
+self.rewind={seek:c=>{s=toS(c);render()},T,play:toggle};
+}
+</script>
+</body>
+</html>
