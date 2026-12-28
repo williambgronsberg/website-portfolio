@@ -147,3 +147,12 @@ h1:focus { outline: none; }
 	text-decoration: underline;
 	text-underline-offset: 4px;
 }
+
+/* People who ask for less see-through get the solid menu. */
+@media (prefers-reduced-transparency: reduce) {
+	.nav {
+		background: var(--bg-overlay);
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+}
