@@ -15,8 +15,11 @@ import {
 import { db, firebaseConfigured } from "@/firebase";
 import { normalizeItem, type Item, type ItemInput, type Kind } from "@/types";
 import { seedItems } from "@/seed/seed";
+import { pickNew } from "@/seed/pickNew";
 
 const ITEMS = "items";
+/** Remembers which built-in items have been added. Lies among the items, so the same rules protect it. */
+const IMPORTED = "_imported";
 
 const seedAsItems = (): Item[] => seedItems.filter((s) => s.status === "published").map((s) => normalizeItem(s.slug, s));
 
@@ -39,7 +42,9 @@ export function byKind(list: Item[], kind: Kind): Item[] {
 
 function toItems(snapshot: { forEach: (cb: (d: { id: string; data: () => unknown }) => void) => void }) {
   const list: Item[] = [];
-  snapshot.forEach((d) => list.push(normalizeItem(d.id, d.data() as Partial<Item>)));
+  snapshot.forEach((d) => {
+    if (d.id !== IMPORTED) list.push(normalizeItem(d.id, d.data() as Partial<Item>));
+  });
   return sortItems(list);
 }
 
@@ -170,6 +175,25 @@ export function useContent() {
     return created;
   }
 
+  /** Adds built-in items that are new since last time, always as drafts. Returns their titles. */
+  async function importNew(): Promise<string[]> {
+    if (!firebaseConfigured) return [];
+    const ref = doc(db, ITEMS, IMPORTED);
+    const known = ((await getDoc(ref)).data()?.slugs as string[] | undefined) ?? null;
+    const all = seedItems.map((s) => s.slug);
+    if (known && all.every((slug) => known.includes(slug))) return [];
+
+    const added: string[] = [];
+    for (const s of pickNew(seedItems, new Set(allItems.value.map((i) => i.slug)), known)) {
+      const target = doc(db, ITEMS, s.slug);
+      if ((await getDoc(target)).exists()) continue;
+      await setDoc(target, { ...s, status: "draft", createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+      added.push(s.title);
+    }
+    await setDoc(ref, { status: "system", slugs: [...new Set([...(known ?? []), ...all])] });
+    return added;
+  }
+
   return {
     published,
     publishedLoaded,
@@ -185,5 +209,6 @@ export function useContent() {
     move,
     nextOrder,
     importSeed,
+    importNew,
   };
 }

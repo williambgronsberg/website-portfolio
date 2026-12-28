@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, inject, onUnmounted, ref } from "vue";
+import { computed, inject, onUnmounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { useAuth } from "@/composables/useAuth";
 import { byKind, useContent } from "@/composables/useContent";
@@ -14,7 +14,7 @@ import "@/admin.css";
 const router = useRouter();
 const showToast = inject<(msg: string, type?: ToastType) => void>("showToast")!;
 const { currentUser, logout } = useAuth();
-const { allItems, allLoaded, subscribeAll, unsubscribeAll, saveItem, deleteItem, updateFields, move, nextOrder, importSeed } =
+const { allItems, allLoaded, subscribeAll, unsubscribeAll, saveItem, deleteItem, updateFields, move, nextOrder, importSeed, importNew } =
   useContent();
 
 subscribeAll();
@@ -93,7 +93,24 @@ function askDelete(item: Item) {
   };
 }
 
-// Built-in starter items (e.g. a new AI snack) that aren't in the database yet.
+// New articles and snacks that come with the code are added as drafts when this page opens.
+// An empty database is a fresh setup: that one asks first, with the button below.
+const stopWaiting = watch(
+  allLoaded,
+  async (loaded) => {
+    if (!loaded || !allItems.value.length) return;
+    queueMicrotask(() => stopWaiting());
+    try {
+      const added = await importNew();
+      if (added.length) showToast(`New draft${added.length === 1 ? "" : "s"}: ${added.join(", ")}`, "success");
+    } catch (err) {
+      console.error("Could not add new built-in items:", err);
+    }
+  },
+  { immediate: true }
+);
+
+// Built-in starter items that aren't in the database yet.
 const missingSeed = computed(() => {
   const have = new Set(allItems.value.map((i) => i.slug));
   return seedItems.filter((s) => !have.has(s.slug));
@@ -220,9 +237,6 @@ async function handleLogout() {
         </div>
       </div>
 
-      <div v-if="allLoaded && allItems.length" style="margin-top: 32px">
-        <button class="btn" @click="askImport">Import missing old cards</button>
-      </div>
     </main>
 
     <BaseSheet :show="editing !== null" wide @close="editing = null">

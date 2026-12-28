@@ -71,6 +71,8 @@ The dev site (main, built by dev.yml) uses its own Firebase project, `test-8cfa9
 ### 7. Import the existing content
 Log in at `/admin` and click **Import existing content**. It adds the 11 cards from the old site.
 
+After that, new items in `src/seed/seed.ts` are added by themselves as drafts the next time you open `/admin`. Items you have deleted don't come back.
+
 ---
 
 ## Development
