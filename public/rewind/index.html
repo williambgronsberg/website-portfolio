@@ -124,10 +124,20 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-
 <script>
 {
 const $=i=>document.getElementById(i),{commits:C,files:F}=REWIND,N=C.length;
+// ---- Norwegian: told by the page around it, otherwise by the browser
+const NO=/^(nb|nn|no)/i.test(new URLSearchParams(location.search).get('lang')||navigator.language);
+const NB={'The photo page':'Bildesiden','My first own design':'Mitt første eget design','Just my name':'Bare navnet mitt','The one you type into':'Den du skriver i','The projects':'Prosjektene','The new home page':'Den nye forsiden','Rebuilt in Vue':'Bygget på nytt i Vue','My face in ASCII, for 12 minutes':'Ansiktet mitt i ASCII, i 12 minutter','And gone again':'Og borte igjen','A Christmas sweater, for less than a day':'En julegenser, i under et døgn','AI snacks move in':'AI-snacks flytter inn','New introduction':'Ny introduksjon','Services and prices':'Tjenester og priser','Cards open into projects':'Kortene åpner seg til prosjekter','Today':'I dag',
+'School portfolio':'Skoleportefølje','Version 1.0':'Versjon 1.0','Version 3 draft':'Utkast til versjon 3','Version 2.0':'Versjon 2.0','My first portfolio, made in class':'Min første portefølje, laget på skolen','The first one with my own design':'Den første med mitt eget design','Start over: just my name':'Begynner på nytt: bare navnet mitt','A portfolio you type commands into':'En portefølje du skriver kommandoer i',
+'Six portfolios since 2024':'Seks porteføljer siden 2024','Press play to see how each one looked.':'Trykk på spill av for å se hvordan hver av dem så ut.','See the code':'Se koden','Back to the show':'Tilbake til visningen','Follow along':'Følg med','Play':'Spill av','Pause':'Pause','Previous':'Forrige','Next':'Neste','Play the show':'Spill av visningen','My portfolios, one by one':'Porteføljene mine, én etter én','Previous version of the site':'Forrige versjon av siden','Next version of the site':'Neste versjon av siden','Playback speed':'Hastighet','Moment in time':'Tidspunkt','Code at this moment':'Koden akkurat da','Every line of code as a small mark. Lines light up when written and fade when deleted.':'Hver kodelinje som et lite merke. Linjer lyser når de skrives og falmer når de slettes.',
+'not here at this moment':'ikke her akkurat da',lines:'linjer',of:'av',deleted:'slettet',written:'skrevet',Written:'Skrevet','Sometime in ':'En gang i ','with Claude':'med Claude'};
+const tr=t=>NO&&NB[t]||t,num=n=>n.toLocaleString(NO?'nb':'en');
+if(NO){document.documentElement.lang='nb';document.title='Rewind · hver linje i porteføljene mine';document.querySelectorAll('[aria-label]').forEach(e=>e.setAttribute('aria-label',tr(e.getAttribute('aria-label'))));for(const i of['tocode','toshow','follow'])$(i).textContent=tr($(i).textContent)}
 const SHOTS={0:'The photo page',1:'My first own design',2:'Just my name',3:'The one you type into',4:'The projects',21:'The new home page',27:'Rebuilt in Vue',39:'My face in ASCII, for 12 minutes',45:'And gone again',56:'A Christmas sweater, for less than a day',59:'AI snacks move in',63:'New introduction',65:'Services and prices',70:'Cards open into projects',74:'Today'};
-const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const day=c=>c.d.length<5?c.d:+c.d.slice(8,10)+' '+MON[c.d.slice(5,7)-1];
-const full=c=>c.d.length<5?'Sometime in '+c.d:day(c)+' '+c.d.slice(0,4)+(c.d.length>10?', '+c.d.slice(11,16):'');
+for(const i in SHOTS)SHOTS[i]=tr(SHOTS[i]);
+C.forEach(c=>{c.era=tr(c.era);c.s=tr(c.s)});
+const MON=NO?['jan.','feb.','mars','april','mai','juni','juli','aug.','sep.','okt.','nov.','des.']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const day=c=>c.d.length<5?c.d:+c.d.slice(8,10)+(NO?'. ':' ')+MON[c.d.slice(5,7)-1];
+const full=c=>c.d.length<5?tr('Sometime in ')+c.d:day(c)+' '+c.d.slice(0,4)+(c.d.length>10?', '+c.d.slice(11,16):'');
 const clean=s=>{s=s.replace(/^(\w+)(\([\w-]+\))?!?: /,(m,k)=>/^(feat|fix|chore|ci|revert)$/.test(k)?'':m).replace(/ \(#\d+\)$/,'');return s[0].toUpperCase()+s.slice(1)};
 
 // ---- one event per line written or removed, in order, for each commit
@@ -183,7 +193,7 @@ function drawCode(t){
   if(s>=T)e=[HOME,0,0];const fi=pin??e[0],f=F[fi],rows=[];let cur=0;
   for(let i=0;i<f.l.length;i++)if(f.B[i]<=t&&f.D[i]>t){if(fi===e[0]&&i<=e[1])cur=rows.length;rows.push(i)}
   view={f:fi,rows,cur,k};
-  $('fn').textContent=name(f,k)+' · '+(rows.length?rows.length+' lines':'not here at this moment');
+  $('fn').textContent=name(f,k)+' · '+(rows.length?rows.length+' '+tr('lines'):tr('not here at this moment'));
   $('follow').hidden=pin===null;$('rows').style.height=rows.length*20+'px';
   if(pin===null)$('code').scrollTop=cur*20-$('code').clientHeight*.55;
   paintRows();
@@ -191,7 +201,7 @@ function drawCode(t){
 function paintRows(){
   const el=$('code'),a=Math.max(0,Math.floor(el.scrollTop/20)-3),z=Math.min(view.rows.length,a+Math.ceil(el.clientHeight/20)+8),f=F[view.f];if(!f)return;let h='';
   for(let r=a;r<z;r++){const i=view.rows[r],b=f.b[i],show=r===a||f.b[view.rows[r-1]]!==b;
-    h+=`<div class="r${b===view.k&&s<T?' new':''}${r===view.cur&&pin===null&&s<T?' now':''}" data-i="${i}" title="Written ${esc(full(C[b]))}: ${esc(clean(C[b].s)).replace(/"/g,'&quot;')}"><i>${show?day(C[b]):''}</i><u>${r+1}</u><span>${paint(f.l[i])||' '}</span></div>`}
+    h+=`<div class="r${b===view.k&&s<T?' new':''}${r===view.cur&&pin===null&&s<T?' now':''}" data-i="${i}" title="${tr('Written')} ${esc(full(C[b]))}: ${esc(clean(C[b].s)).replace(/"/g,'&quot;')}"><i>${show?day(C[b]):''}</i><u>${r+1}</u><span>${paint(f.l[i])||' '}</span></div>`}
   $('rows').innerHTML=`<div style="height:${a*20}px"></div>`+h;
 }
 const STOPS=Object.keys(SHOTS).map(Number);
@@ -200,18 +210,18 @@ function render(){
   const t=toC(s),k=Math.floor(t),c=C[k],r=Math.floor((t-k)*ev[k].length+1e-6);
   let tot=0,add=0,rm=0;for(let i=0;i<k;i++)tot+=C[i].add-C[i].rm;
   const m=s>=T?ev[k].length:r;for(let i=0;i<m;i++)ev[k][i][2]?rm++:add++;
-  $('subj').textContent=clean(c.s);$('when').textContent=full(c)+' · '+c.era+(c.a==='William'?'':' · '+(c.a==='Claude'?'with Claude':c.a));
-  $('n').textContent=(tot+add-rm).toLocaleString('en');$('pm').textContent=`lines · +${add} −${rm}`;
+  $('subj').textContent=clean(c.s);$('when').textContent=full(c)+' · '+c.era+(c.a==='William'?'':' · '+(c.a==='Claude'?tr('with Claude'):c.a));
+  $('n').textContent=num(tot+add-rm);$('pm').textContent=`${tr('lines')} · +${add} −${rm}`;
   drawMap(t);drawTrack();drawCode(t);
   let q=-1;for(const i in SHOTS)if(+i<=k)q=+i;const had=SHOTS[k===20?-1:q];
   if(q!==shotNow){shotNow=q;$('shot').src=`shots/${q}.jpg`;$('shot').alt=$('cap').textContent=had||''}
-  const w=STOPS.indexOf(q);$('stop').textContent=`${w+1} of ${STOPS.length}`;$('back').disabled=w<1;$('next').disabled=w===STOPS.length-1;
+  const w=STOPS.indexOf(q);$('stop').textContent=`${w+1} ${tr('of')} ${STOPS.length}`;$('back').disabled=w<1;$('next').disabled=w===STOPS.length-1;
   const E=eraOf(t);[...$('eras').children].forEach((b,i)=>{const on=i===E;if(on&&b.getAttribute('aria-current')!=='true')$('eras').scrollLeft=b.offsetLeft-$('eras').offsetLeft-60;b.setAttribute('aria-current',on)});
   $('t').value=Math.round(s/T*1e4);$('t').setAttribute('aria-valuetext',full(c)+', '+clean(c.s));
 }
 let queued=false;const draw=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;render()})}};
 const seek=v=>{s=Math.max(0,Math.min(T,v));draw()};
-const icon=()=>{$('play').innerHTML=playing?'<svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>':'<svg viewBox="0 0 20 20"><path d="M5 2l13 8-13 8z"/></svg>';$('play').setAttribute('aria-label',playing?'Pause':'Play')};
+const icon=()=>{$('play').innerHTML=playing?'<svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>':'<svg viewBox="0 0 20 20"><path d="M5 2l13 8-13 8z"/></svg>';$('play').setAttribute('aria-label',tr(playing?'Pause':'Play'))};
 let prev=0;function tick(now){if(!playing)return;s+=Math.min(.1,(now-prev)/1000)*speed;prev=now;if(s>=T){s=T;playing=false;icon()}render();if(playing)requestAnimationFrame(tick)}
 function toggle(on=!playing){playing=on;if(on){if(s>=T)s=0;pin=null;prev=performance.now();requestAnimationFrame(tick)}icon()}
 const step=d=>{toggle(false);const k=Math.floor(toC(s));seek(d>0?(k>=N-1?T:at[k+1]+dur[k+1]*.999):(k?at[k-1]+dur[k-1]*.999:0))};
@@ -231,7 +241,7 @@ for(const n of['wheel','touchmove'])$('code').addEventListener(n,()=>{if(pin===n
 $('follow').onclick=()=>{pin=null;draw()};
 $('rows').onclick=e=>{const r=e.target.closest('.r');if(r){const i=+r.dataset.i,f=F[view.f];toggle(false);pin=null;seek(toS(f.B[i])+.0005)}};
 const hit=e=>{const r=mc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,q=geo.e.slots[Math.floor(x/geo.cw)*geo.rows+Math.floor(y/geo.h)];return q&&F[q[0]].B[q[1]]<=toC(s)?[q,x,y]:null};
-mc.onpointermove=e=>{const h=hit(e),tip=$('tip');tip.hidden=!h;if(!h)return;const[[fi,i],x,y]=h,f=F[fi],dead=f.D[i]<=toC(s);tip.textContent=`${name(f,Math.floor(toC(s))).split('/').pop()} · ${dead?'deleted '+day(C[f.d[i]]):'written '+day(C[f.b[i]])}`;tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x+12))+'px';tip.style.top=Math.min(H-30,y+12)+'px'};
+mc.onpointermove=e=>{const h=hit(e),tip=$('tip');tip.hidden=!h;if(!h)return;const[[fi,i],x,y]=h,f=F[fi],dead=f.D[i]<=toC(s);tip.textContent=`${name(f,Math.floor(toC(s))).split('/').pop()} · ${dead?tr('deleted')+' '+day(C[f.d[i]]):tr('written')+' '+day(C[f.b[i]])}`;tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x+12))+'px';tip.style.top=Math.min(H-30,y+12)+'px'};
 mc.onpointerleave=()=>$('tip').hidden=true;
 mc.onclick=e=>{const h=hit(e);if(!h)return;toggle(false);pin=h[0][0];render();const r=view.rows.findIndex(i=>i>=h[0][1]);$('code').scrollTop=Math.max(0,r)*20-$('code').clientHeight*.4;paintRows()};
 // ---- the show
@@ -245,10 +255,10 @@ function bar(){bars.forEach((b,i)=>b.style.transform=`scaleX(${cover?0:i<at0?1:i
 function slide(i){
   at0=i;ms=0;pics.forEach((p,j)=>p.classList.toggle('on',j===i));
   const c=C[STOPS[i]],[h,p]=$('say').children;$('show').classList.toggle('cover',cover);
-  h.textContent=cover?'Six portfolios since 2024':SHOTS[STOPS[i]];p.textContent=cover?'Press play to see how each one looked.':c.era+' · '+when(c);
+  h.textContent=cover?tr('Six portfolios since 2024'):SHOTS[STOPS[i]];p.textContent=cover?tr('Press play to see how each one looked.'):c.era+' · '+when(c);
   $('sb').disabled=cover||i===0;$('sn').disabled=!cover&&i===STOPS.length-1;knob();bar();
 }
-function knob(){$('go').innerHTML=on?ctl.PAUSE:ctl.PLAY;$('go').setAttribute('aria-label',on?'Pause':'Play')}
+function knob(){$('go').innerHTML=on?ctl.PAUSE:ctl.PLAY;$('go').setAttribute('aria-label',tr(on?'Pause':'Play'))}
 function run(now){if(!on)return;ms+=Math.min(100,now-last);last=now;if(ms>=SLIDE){if(at0===STOPS.length-1){on=false;knob()}else slide(at0+1)}bar();if(on)requestAnimationFrame(run)}
 function present(go=!on){if(go===on)return;on=go;if(go){if(cover||at0===STOPS.length-1){cover=false;slide(0)}last=performance.now();requestAnimationFrame(run)}knob();bar()}
 const jump=i=>{if(i<0||i>=STOPS.length)return;cover=false;slide(i)};

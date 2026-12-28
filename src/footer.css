@@ -155,6 +155,11 @@
 	color: var(--text-secondary);
 }
 
+.site-footer__base div {
+	display: flex;
+	gap: 0 24px;
+}
+
 .site-footer__base button {
 	border: 0;
 	background: none;

@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Websites for businesses in Porsgrunn and Skien | Grønsberg Development</title>
+	<meta name="description" content="Websites, prototypes and web apps for small businesses in Porsgrunn, Skien and the rest of Norway. Simple website from NOK 3,500, delivered in 1–2 weeks. Free first meeting.">
+	<meta name="robots" content="index, follow">
+	<link rel="canonical" href="https://williambgronsberg.no/services/">
+	<link rel="alternate" hreflang="nb" href="https://williambgronsberg.no/tjenester/">
+	<link rel="alternate" hreflang="en" href="https://williambgronsberg.no/services/">
+	<link rel="alternate" hreflang="x-default" href="https://williambgronsberg.no/services/">
+	<link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Websites for businesses in Porsgrunn and Skien | Grønsberg Development">
+	<meta property="og:description" content="Websites, prototypes and web apps for small businesses in Porsgrunn, Skien and the rest of Norway. Simple website from NOK 3,500, delivered in 1–2 weeks. Free first meeting.">
+	<meta property="og:url" content="https://williambgronsberg.no/services/">
+	<meta property="og:image" content="https://williambgronsberg.no/assets/og-image.png">
+	<meta property="og:locale" content="en_US">
+	<meta name="twitter:card" content="summary_large_image">
+	<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://williambgronsberg.no/#studio",
+      "name": "Grønsberg Development",
+      "url": "https://williambgronsberg.no/services/",
+      "email": "william.berge.gronsberg27@gmail.com",
+      "founder": {
+        "@type": "Person",
+        "@id": "https://williambgronsberg.no/#person",
+        "name": "William Berge Grønsberg",
+        "url": "https://williambgronsberg.no/"
+      },
+      "areaServed": [{ "@type": "City", "name": "Porsgrunn" }, { "@type": "City", "name": "Skien" }, { "@type": "Country", "name": "Norway" }],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Services and prices",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Simple website",
+              "description": "A clean, modern and responsive website for personal brands, early startups or small businesses.",
+              "provider": {
+                "@id": "https://williambgronsberg.no/#studio"
+              }
+            },
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": 3500,
+              "maxPrice": 7000,
+              "priceCurrency": "NOK"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "MVP / Prototype",
+              "description": "A minimum viable product to validate your idea and test it with real users.",
+              "provider": {
+                "@id": "https://williambgronsberg.no/#studio"
+              }
+            },
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": 6000,
+              "maxPrice": 10000,
+              "priceCurrency": "NOK"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Web app",
+              "description": "A complete small web app with user accounts and features, a database and server logic.",
+              "provider": {
+                "@id": "https://williambgronsberg.no/#studio"
+              }
+            },
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": 10000,
+              "priceCurrency": "NOK"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Website subscription",
+              "description": "I keep your website up to date every month.",
+              "provider": {
+                "@id": "https://williambgronsberg.no/#studio"
+              }
+            },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 500,
+              "priceCurrency": "NOK",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Technical help",
+              "description": "Practical technical help for existing projects.",
+              "provider": {
+                "@id": "https://williambgronsberg.no/#studio"
+              }
+            },
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "minPrice": 200,
+              "maxPrice": 400,
+              "priceCurrency": "NOK",
+              "unitCode": "HUR"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
+	</script>
+
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0
+		}
+
+		html,
+		body {
+			background: #0c0c0c;
+			color: #f5f5f5;
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+		}
+
+		body {
+			padding: 24px;
+			-webkit-font-smoothing: antialiased;
+		}
+
+		a {
+			color: inherit;
+			text-decoration: none;
+		}
+
+		.close-btn {
+			position: fixed;
+			top: 28px;
+			right: 28px;
+			width: 28px;
+			height: 28px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			z-index: 999;
+			cursor: pointer;
+		}
+
+		.close-btn span {
+			position: absolute;
+			width: 20px;
+			height: 1.5px;
+			background: rgba(255, 255, 255, .75);
+			transition: .2s ease;
+		}
+
+		.close-btn span:first-child {
+			transform: rotate(45deg)
+		}
+
+		.close-btn span:last-child {
+			transform: rotate(-45deg)
+		}
+
+		.close-btn:hover span {
+			background: #fff
+		}
+
+		.wrapper {
+			max-width: 1800px;
+			margin: auto;
+			padding: 0 72px;
+		}
+
+		.hero {
+			min-height: 360px;
+			display: flex;
+			align-items: end;
+			border-bottom: 1px solid rgba(255, 255, 255, .1);
+			padding: 120px 0 54px;
+			margin-bottom: 54px;
+		}
+
+		.hero h1 {
+			font-size: clamp(52px, 8vw, 140px);
+			letter-spacing: -.07em;
+			line-height: .9;
+			font-weight: 700;
+		}
+
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(12, 1fr);
+			gap: 32px;
+		}
+
+		.side {
+			grid-column: 1/4;
+			position: sticky;
+			top: 48px;
+			height: fit-content;
+		}
+
+		.side h2 {
+			font-size: 20px;
+			font-weight: 650;
+			margin-bottom: 14px;
+		}
+
+		.side p:not(.caption) {
+			font-size: 15px;
+			line-height: 1.6;
+			color: rgba(255, 255, 255, .62);
+			max-width: 280px;
+			margin-top: 22px;
+		}
+
+		.caption {
+			font-family: monospace;
+			font-size: 11px;
+			letter-spacing: .18em;
+			text-transform: uppercase;
+			color: rgba(255, 255, 255, .55);
+		}
+
+		.content {
+			grid-column: 5/13;
+		}
+
+		.intro {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 52px;
+			margin-bottom: 56px;
+		}
+
+		.lead {
+			font-size: 18px;
+			line-height: 1.55;
+			font-weight: 650;
+		}
+
+		/* Service cards: what it is on the left, what it costs and includes on the right */
+		.services {
+			display: grid;
+			gap: 20px;
+			margin-bottom: 72px;
+		}
+
+		.service {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			border: 1px solid rgba(255, 255, 255, .12);
+			border-radius: 12px;
+			background: #151515;
+			overflow: hidden;
+		}
+
+		.service-about,
+		.service-offer {
+			padding: 32px;
+		}
+
+		.service-about {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		.service-offer {
+			border-left: 1px solid rgba(255, 255, 255, .1);
+		}
+
+		.service h3 {
+			font-size: 28px;
+			font-weight: 650;
+			letter-spacing: -.035em;
+			line-height: 1.1;
+			margin-bottom: 14px;
+		}
+
+		.service p {
+			font-size: 16px;
+			line-height: 1.55;
+			color: rgba(255, 255, 255, .72);
+		}
+
+		.service .fits {
+			font-size: 15px;
+			color: rgba(255, 255, 255, .6);
+			margin: 12px 0 28px;
+		}
+
+		.service .price {
+			font-size: 28px;
+			font-weight: 650;
+			letter-spacing: -.035em;
+			line-height: 1.1;
+			color: #F0FE71;
+			font-variant-numeric: tabular-nums;
+		}
+
+		.service .price-note {
+			font-size: 15px;
+			color: rgba(255, 255, 255, .6);
+			margin-top: 8px;
+		}
+
+		.included {
+			list-style: none;
+			margin-top: 24px;
+		}
+
+		.included li {
+			position: relative;
+			padding: 5px 0 5px 26px;
+			font-size: 15px;
+			line-height: 1.45;
+			color: rgba(255, 255, 255, .9);
+		}
+
+		.included li::before {
+			content: "";
+			position: absolute;
+			left: 3px;
+			top: 10px;
+			width: 11px;
+			height: 6px;
+			border: solid rgba(255, 255, 255, .6);
+			border-width: 0 0 1.5px 1.5px;
+			transform: rotate(-45deg);
+		}
+
+		.cta {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+			margin-top: auto;
+			padding: 0 20px;
+			border: 1px solid rgba(255, 255, 255, .3);
+			border-radius: 999px;
+			font-size: 15px;
+			font-weight: 600;
+			transition: .15s cubic-bezier(.2, 0, 0, 1);
+		}
+
+		.cta:active {
+			transform: scale(.97);
+		}
+
+		@media(hover:hover) {
+			.cta:hover {
+				background: #F0FE71;
+				border-color: #F0FE71;
+				color: #0c0c0c;
+			}
+		}
+
+		:focus-visible {
+			outline: 2px solid #F0FE71;
+			outline-offset: 3px;
+		}
+
+		.group-title {
+			font-size: 20px;
+			font-weight: 650;
+			margin-bottom: 20px;
+		}
+
+		.services-small {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.services-small .service {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			padding: 24px;
+		}
+
+		.services-small h3 {
+			font-size: 20px;
+			letter-spacing: -.02em;
+		}
+
+		.services-small .price {
+			font-size: 24px;
+		}
+
+		.services-small .price-note {
+			margin-bottom: 18px;
+		}
+
+		.services-small .service p:not(.price, .price-note) {
+			font-size: 15px;
+		}
+
+		.services-small .included {
+			margin: 16px 0 24px;
+		}
+
+		@media(max-width:1200px) {
+			.services-small {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		@media(prefers-reduced-motion:reduce) {
+			.cta {
+				transition: none;
+			}
+
+			.cta:active {
+				transform: none;
+			}
+		}
+
+		.section {
+			display: grid;
+			grid-template-columns: repeat(12, 1fr);
+			gap: 32px;
+			border-top: 1px solid rgba(255, 255, 255, .1);
+			padding-top: 34px;
+			margin-bottom: 80px;
+		}
+
+		.section h2 {
+			grid-column: 1/4;
+			font-size: 18px;
+			text-transform: uppercase;
+		}
+
+		.section p,
+		.section a {
+			grid-column: 5/11;
+			font-size: 17px;
+			line-height: 1.65;
+			color: rgba(255, 255, 255, .7);
+		}
+
+		.section a {
+			color: #F0FE71;
+			width: fit-content;
+		}
+
+		@media(max-width:900px) {
+			body {
+				padding: 14px
+			}
+
+			.wrapper {
+				padding: 0 20px
+			}
+
+			.close-btn {
+				top: 18px;
+				right: 18px;
+			}
+
+			.hero {
+				min-height: 240px;
+				padding: 90px 0 36px;
+			}
+
+			.grid {
+				grid-template-columns: minmax(0, 1fr);
+			}
+
+			.side,
+			.content {
+				grid-column: 1;
+			}
+
+			.side {
+				position: relative;
+				top: 0;
+			}
+
+			.intro {
+				grid-template-columns: 1fr;
+				gap: 24px;
+			}
+
+			.services:not(.services-small) .service {
+				grid-template-columns: minmax(0, 1fr);
+			}
+
+			.service-about h3 {
+				font-size: clamp(22px, 7vw, 28px);
+			}
+
+			.service-about,
+			.service-offer {
+				padding: 24px;
+			}
+
+			.service-offer {
+				border-left: 0;
+				border-top: 1px solid rgba(255, 255, 255, .1);
+			}
+
+			.section {
+				grid-template-columns: minmax(0, 1fr);
+			}
+
+			.section a {
+				min-width: 0;
+				overflow-wrap: anywhere;
+			}
+
+			.section h2,
+			.section p,
+			.section a {
+				grid-column: 1;
+			}
+		}
+
+		.other-lang a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+			color: #f5f5f5;
+			font-size: 16px;
+			text-underline-offset: 4px;
+		}
+	</style>
+	<link rel="stylesheet" href="../page-transition.css">
+	<script src="../page-transition.js"></script>
+</head>
+
+<body>
+
+	<a href="../" class="close-btn" aria-label="To the front page">
+		<span></span><span></span>
+	</a>
+
+	<div class="wrapper">
+
+		<header class="hero">
+			<h1>Services<br>and prices</h1>
+		</header>
+
+		<main class="grid">
+
+			<aside class="side">
+				<h2>Websites and web apps</h2>
+				<p class="caption">Grønsberg Development</p>
+				<p class="other-lang"><a href="../tjenester/" hreflang="nb" lang="nb" onclick="try{localStorage.setItem('lang','nb')}catch(e){}">Les på norsk</a></p>
+
+				<p>
+					Modern websites, prototypes and web apps for personal brands, startups and small businesses.
+				</p>
+			</aside>
+
+			<section class="content">
+
+				<div class="intro">
+					<p class="lead">
+						My name is William Berge Grønsberg and I run the web studio Grønsberg Development. I design and build clean, responsive websites and digital products for businesses in Porsgrunn, Skien and the rest of Norway.
+					</p>
+
+					<p class="lead">
+						This is for you if you need a good website, a working prototype or technical help with a project you already have.
+					</p>
+				</div>
+
+				<div class="services">
+
+					<article class="service">
+						<div class="service-about">
+							<h3>Simple website</h3>
+							<p>A clean, modern and responsive website.</p>
+							<p class="fits">Good for: personal brands, early startups and small businesses.</p>
+							<a class="cta" href="mailto:william.berge.gronsberg27@gmail.com?subject=Enquiry%3A%20Simple%20website">Ask about a website</a>
+						</div>
+						<div class="service-offer">
+							<p class="price">NOK 3,500 – 7,000</p>
+							<p class="price-note">Done in 1–2 weeks</p>
+							<ul class="included">
+								<li>Design based on references</li>
+								<li>Responsive design</li>
+								<li>Basic SEO</li>
+								<li>Publishing the website</li>
+							</ul>
+						</div>
+					</article>
+
+					<article class="service">
+						<div class="service-about">
+							<h3>MVP / Prototype</h3>
+							<p>A first version of your idea, so you can quickly test it with real users.</p>
+							<p class="fits">Good for: founders with an idea and projects without a technical co-founder.</p>
+							<a class="cta" href="mailto:william.berge.gronsberg27@gmail.com?subject=Enquiry%3A%20MVP%20/%20Prototype">Ask about a prototype</a>
+						</div>
+						<div class="service-offer">
+							<p class="price">NOK 6,000 – 10,000</p>
+							<p class="price-note">Done in 3–6 weeks</p>
+							<ul class="included">
+								<li>Idea analysis</li>
+								<li>Architecture</li>
+								<li>Frontend and backend</li>
+								<li>Authentication</li>
+								<li>Publishing</li>
+							</ul>
+						</div>
+					</article>
+
+					<article class="service">
+						<div class="service-about">
+							<h3>Web app</h3>
+							<p>A complete small web app with user accounts and features, a database and server logic.</p>
+							<p class="fits">Good for: digital products and projects that need more than a static page.</p>
+							<a class="cta" href="mailto:william.berge.gronsberg27@gmail.com?subject=Enquiry%3A%20Web%20app">Ask about a web app</a>
+						</div>
+						<div class="service-offer">
+							<p class="price">From NOK 10,000</p>
+							<p class="price-note">Done in 4–8 weeks</p>
+							<ul class="included">
+								<li>React / Next.js</li>
+								<li>REST API</li>
+								<li>Database integration</li>
+								<li>Admin panel</li>
+							</ul>
+						</div>
+					</article>
+
+					<article class="service">
+						<div class="service-about">
+							<h3>Website subscription</h3>
+							<p>I keep your website up to date. You send me what you want changed, and I publish it.</p>
+							<p class="fits">Good for: businesses that want an up-to-date website without doing the work themselves.</p>
+							<a class="cta" href="mailto:william.berge.gronsberg27@gmail.com?subject=Enquiry%3A%20Website%20subscription">Ask about the subscription</a>
+						</div>
+						<div class="service-offer">
+							<p class="price">NOK 500</p>
+							<p class="price-note">per month</p>
+							<ul class="included">
+								<li>Changes to text and images</li>
+								<li>Up to 1 hour of work every month</li>
+								<li>Technical updates</li>
+							</ul>
+						</div>
+					</article>
+
+				</div>
+
+				<h2 class="group-title">Help and advice</h2>
+
+				<div class="services services-small">
+
+					<article class="service">
+						<h3>Technical help</h3>
+						<p class="price">NOK 200–400</p>
+						<p class="price-note">per hour</p>
+						<p>Practical help when you are stuck in a project you already have.</p>
+						<ul class="included">
+								<li>Code and architecture review</li>
+								<li>Environment setup</li>
+								<li>Publishing</li>
+								<li>Technical guidance</li>
+							</ul>
+						<a class="cta" href="mailto:william.berge.gronsberg27@gmail.com?subject=Enquiry%3A%20Technical%20help">Get technical help</a>
+					</article>
+
+					<article class="service">
+						<h3>Consultation</h3>
+						<p class="price">Free</p>
+						<p class="price-note">first meeting, then NOK 150⁠–⁠300</p>
+						<p>A focused session for startups, designers and beginners who are planning a digital product.</p>
+						<ul class="included">
+								<li>Idea assessment</li>
+								<li>MVP recommendations</li>
+								<li>Choice of technology</li>
+								<li>Roadmap</li>
+							</ul>
+						<a class="cta" href="mailto:william.berge.gronsberg27@gmail.com?subject=Enquiry%3A%20Consultation">Book a meeting</a>
+					</article>
+
+					<article class="service">
+						<h3>Experimental</h3>
+						<p class="price">By agreement</p>
+						<p class="price-note">sometimes free</p>
+						<p>Unusual ideas, R&amp;D concepts and open source, built in the open.</p>
+						<ul class="included">
+								<li>Prototypes</li>
+								<li>Experiments</li>
+								<li>Open source projects</li>
+							</ul>
+						<a class="cta" href="mailto:william.berge.gronsberg27@gmail.com?subject=Enquiry%3A%20Experimental">Tell me about the idea</a>
+					</article>
+
+				</div>
+
+				<section class="section">
+					<h2>Contact</h2>
+					<p>
+						Have a project in mind? Send me a message, and I will help you choose direction, scope and technology.
+					</p>
+					<a href="mailto:william.berge.gronsberg27@gmail.com">william.berge.gronsberg27@gmail.com →</a>
+				</section>
+
+			</section>
+		</main>
+	</div>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+{
+  "home": {
+    "about": "Jeg heter William Berge Grønsberg og er webdesigner og utvikler i Porsgrunn og Skien. Gjennom studioet mitt, Grønsberg Development, designer og bygger jeg nettsider, prototyper og webapper for små bedrifter, startups og personlige merkevarer. Her viser jeg også mine egne prosjekter og eksperimenter.",
+    "servicesLink": "Tjenester og priser",
+    "sections": {
+      "project": {
+        "title": "Utvalgt arbeid",
+        "label": "Prosjekter fra skole, praksis og egne eksperimenter. Fokuset er ryddige grensesnitt, struktur og praktisk utvikling.",
+        "intro": [
+          "Her ser du arbeidet jeg har gjort med nettsider, systemer, visuell design og digital presentasjon.",
+          "Hvert prosjekt har lært meg mer om design, kode, struktur og hvordan man bygger noe som fungerer for ekte brukere."
+        ],
+        "all": "Se alle prosjekter"
+      },
+      "snack": {
+        "title": "AI-snacks",
+        "label": "Små automatiseringer jeg kjører hver dag. Åpne en, prøv den, og sett den opp selv.",
+        "intro": [
+          "Hver snack er én liten ting AI gjør for meg på fast tid, som å gjøre innboksen om til en kort presentasjon om morgenen.",
+          "Alle sidene har en demo du kan klikke deg gjennom og prompten jeg bruker, så du kan lage din egen."
+        ]
+      },
+      "article": {
+        "title": "Artikler",
+        "label": "Utvalgte artikler, refleksjoner og tekster fra skolen og egne prosjekter.",
+        "intro": [
+          "En liten samling artikler og dokumentasjon.",
+          "Artiklene handler om utvikling, design, arbeidsflyt og skoleprosjekter."
+        ],
+        "all": "Se alle artikler"
+      }
+    },
+    "kicker": "Portefølje · Webdesign · Utvikling",
+    "aboutTitle": "Om meg"
+  },
+  "footer": {
+    "title": [
+      "Har du en idé?",
+      "La oss bygge den."
+    ],
+    "cta": "Fortell meg om den",
+    "about": "Nettsider, prototyper og webapper for små bedrifter, laget i Porsgrunn og Skien.",
+    "explore": "Utforsk",
+    "projects": "Alle prosjekter",
+    "articles": "Alle artikler",
+    "snacks": "AI-snacks",
+    "work": "Jobb med meg",
+    "services": "Tjenester",
+    "email": "E-post",
+    "copy": "Kopier e-post",
+    "mailApp": "E-postapp",
+    "copied": "E-posten er kopiert",
+    "by": "Designet av",
+    "top": "Til toppen",
+    "other": "English"
+  },
+  "archive": {
+    "project": {
+      "title": [
+        "Alle",
+        "prosjekter"
+      ],
+      "side": "Prosjektarkiv",
+      "lead": [
+        "Denne siden samler prosjektene mine på ett sted. Hvert kort viser ideen, rollen, verktøyene og hva slags arbeid som ligger bak.",
+        "Fokuset er ikke bare ferdig design, men også prosess, problemløsning, tekniske valg og hva jeg lærte underveis."
+      ],
+      "empty": "Ingen prosjekter her ennå."
+    },
+    "article": {
+      "title": [
+        "Alle",
+        "artikler"
+      ],
+      "side": "Artikkelarkiv",
+      "lead": [
+        "Artikler, refleksjoner og dokumentasjon fra skolen, praksisen og egne prosjekter.",
+        "De handler om utvikling, design, arbeidsflyt og hva jeg har lært underveis."
+      ],
+      "empty": "Ingen artikler her ennå."
+    },
+    "snack": {
+      "title": [
+        "AI-",
+        "snacks"
+      ],
+      "side": "AI-snacks",
+      "lead": [
+        "Små automatiseringer jeg kjører hver dag, alle med en demo.",
+        "Prompten ligger på hver side, så du kan sette den opp selv."
+      ],
+      "empty": "Ingen snacks her ennå."
+    },
+    "mockup": {
+      "title": [
+        "Alle",
+        "mockups"
+      ],
+      "side": "Mockup-arkiv",
+      "lead": [
+        "Slik presenterer jeg ferdige prosjekter med rene mockups.",
+        "Fokuset er tydelighet, luft og en gjennomført stil."
+      ],
+      "empty": "Ingen mockups her ennå."
+    }
+  },
+  "nav": {
+    "articles": "Artikler",
+    "projects": "Prosjekter",
+    "snacks": "AI-snacks",
+    "hire": "Jobb med meg",
+    "open": "Åpne menyen",
+    "close": "Lukk menyen"
+  },
+  "page": {
+    "loading": "Laster …",
+    "notFound": "Fant ikke siden",
+    "back": "Tilbake til porteføljen",
+    "close": "Lukk siden",
+    "draft": "Utkast · bare du ser det",
+    "open": "Åpne prosjektet",
+    "tryArticle": "Trykk på spill av",
+    "trySnack": "Prøv den · trykk på sidene eller bruk ← →",
+    "tryLabel": "Prøv den",
+    "fullScreen": "Åpne i full skjerm",
+    "prompt": "Prompten",
+    "copyPrompt": "Kopier prompten",
+    "promptCopied": "Prompten er kopiert",
+    "copied": "{what} er kopiert",
+    "palette": "Fargepaletten i prosjektet",
+    "copy": "Kopier {what}",
+    "all": "Alle",
+    "archive": "Portefølje / 2025–2026"
+  },
+  "summary": {
+    "title": "Kort fortalt",
+    "more": "Vis alt",
+    "less": "Vis mindre",
+    "by": "Oppsummeringen er skrevet av AI og sjekket av William."
+  },
+  "titles": {
+    "home": "Webdesigner i Porsgrunn og Skien",
+    "projects": "Alle prosjekter",
+    "articles": "Artikler",
+    "notFound": "Fant ikke siden"
+  }
+}

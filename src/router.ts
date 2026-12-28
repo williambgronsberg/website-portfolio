@@ -1,6 +1,7 @@
-import { nextTick } from "vue";
+import { nextTick, watch } from "vue";
 import { createRouter, createWebHistory, START_LOCATION } from "vue-router";
 import { useAuth } from "@/composables/useAuth";
+import { i18n } from "@/i18n";
 import { installPageTransition } from "@/pageTransition";
 import HomeView from "@/views/HomeView.vue";
 
@@ -61,14 +62,18 @@ installPageTransition(router);
 // ===== Title and focus after a page change =====
 // Same titles as scripts/prerender.mjs. ItemView sets its own once the item is loaded.
 const NAME = "William Berge Grønsberg";
-const titles: Record<string, string> = {
-  home: `${NAME} · Web designer in Porsgrunn and Skien`,
-  projects: `All projects · ${NAME}`,
-  articles: `Articles · ${NAME}`,
-  login: `Admin · ${NAME}`,
-  admin: `Admin · ${NAME}`,
-  "not-found": `Not found · ${NAME}`,
-};
+function titleOf(route: string): string | undefined {
+  const { t } = i18n.global;
+  if (route === "home") return `${NAME} · ${t("titles.home")}`;
+  if (route === "projects" || route === "articles") return `${t(`titles.${route}`)} · ${NAME}`;
+  if (route === "login" || route === "admin") return `Admin · ${NAME}`;
+  if (route === "not-found") return `${t("titles.notFound")} · ${NAME}`;
+}
+// Also when the language is changed, and on the first page, which comes from the server in English.
+watch([i18n.global.locale, router.currentRoute], ([, route]) => {
+  const title = titleOf(String(route.name));
+  if (title) document.title = title;
+});
 
 let byKeyboard = false;
 window.addEventListener("keydown", () => (byKeyboard = true), { capture: true });
@@ -76,9 +81,6 @@ window.addEventListener("pointerdown", () => (byKeyboard = false), { capture: tr
 
 router.afterEach((to, from, failure) => {
   if (failure || from === START_LOCATION || to.path === from.path) return;
-  const title = titles[String(to.name)];
-  if (title) document.title = title;
-
   // Keyboard and screen reader users continue where they are: on the new page's heading, or back on the card.
   void nextTick(() => {
     const card =

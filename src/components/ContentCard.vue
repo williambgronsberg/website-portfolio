@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
+import { useLocale } from "@/composables/useLocale";
 import { withBase, type Item } from "@/types";
 
 const props = defineProps<{ item: Item }>();
+const { localize } = useLocale();
+const text = computed(() => localize(props.item));
 
 // Items with a link go there with a full page load (legacy static pages, external articles).
 // Items without one open their detail page in the app.
@@ -26,14 +29,14 @@ const attrs = computed(() =>
 
     <div class="project-info">
       <div class="project-top">
-        <h3>{{ item.title }}</h3>
+        <h3>{{ text.title }}</h3>
         <span class="arrow">›</span>
       </div>
 
-      <p>{{ item.summary }}</p>
+      <p>{{ text.summary }}</p>
 
       <div v-if="item.meta.length" class="meta">
-        <div v-for="(row, i) in item.meta" :key="i">
+        <div v-for="(row, i) in text.meta" :key="i">
           <span class="caption">{{ row.label }}</span>
           <strong>{{ row.value }}</strong>
         </div>

@@ -7,6 +7,9 @@
 	<meta name="description" content="Nettsider, prototyper og webapplikasjoner for små bedrifter i Porsgrunn, Skien og resten av landet. Enkel nettside fra 3 500 kr, levert på 1–2 uker. Gratis første møte.">
 	<meta name="robots" content="index, follow">
 	<link rel="canonical" href="https://williambgronsberg.no/tjenester/">
+	<link rel="alternate" hreflang="nb" href="https://williambgronsberg.no/tjenester/">
+	<link rel="alternate" hreflang="en" href="https://williambgronsberg.no/services/">
+	<link rel="alternate" hreflang="x-default" href="https://williambgronsberg.no/services/">
 	<link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
 	<meta property="og:type" content="website">
 	<meta property="og:title" content="Nettside for bedrifter i Porsgrunn og Skien | Grønsberg Development">
@@ -533,6 +536,15 @@
 				grid-column: 1;
 			}
 		}
+
+		.other-lang a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+			color: #f5f5f5;
+			font-size: 16px;
+			text-underline-offset: 4px;
+		}
 	</style>
 	<link rel="stylesheet" href="../page-transition.css">
 	<script src="../page-transition.js"></script>
@@ -555,6 +567,7 @@
 			<aside class="side">
 				<h2>Nettsider og webapper</h2>
 				<p class="caption">Grønsberg Development</p>
+				<p class="other-lang"><a href="../services/" hreflang="en" lang="en" onclick="try{localStorage.setItem('lang','en')}catch(e){}">Read in English</a></p>
 
 				<p>
 					Moderne nettsider, prototyper og webapplikasjoner for personlige merkevarer, startups og små bedrifter.

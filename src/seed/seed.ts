@@ -282,7 +282,7 @@ Done means: the file exists and opens, the manually triggered Wrapped transition
       { label: "Category", value: "Code / CMS" },
       { label: "Year", value: "2026" },
     ],
-    thumb: { type: "image", url: "/assets/img/cms-list.jpg", alt: "The admin page with a list of projects and buttons to move, hide, publish and edit them" },
+    thumb: { type: "image", url: "/assets/img/cms-cover.jpg", alt: "A dark keyboard where only the Enter key glows yellow" },
     tags: [],
     keyPoints: [
       "The portfolio runs on a CMS William built himself, with no server to look after and no monthly cost apart from the domain.",
@@ -293,7 +293,10 @@ Done means: the file exists and opens, the manually triggered Wrapped transition
       "Everything you read on this site goes through a small CMS that I made myself.",
       "This is how it works, from the button I press to the page you see.",
     ],
-    gallery: [{ url: "/assets/img/cms-form.jpg", alt: "The form for an article, with the text, the short version and the Publish button", size: "wide" }],
+    gallery: [
+      { url: "/assets/img/cms-list.jpg", alt: "The admin page with a list of projects and buttons to move, hide, publish and edit them", size: "wide" },
+      { url: "/assets/img/cms-form.jpg", alt: "The form for an article, with the text, the short version and the Publish button", size: "wide" },
+    ],
     body: [
       "## The short tour",
       "Before this, every card on my portfolio was written straight into the HTML. If I wanted to fix a typo I had to open the code, change it and deploy the whole site again.",
@@ -301,7 +304,7 @@ Done means: the file exists and opens, the manually triggered Wrapped transition
       "It costs 0 kroner a month to run, apart from the domain. There is no server that I have to look after. The site itself is static files on GitHub Pages, and the content is in a Firebase database on the free plan.",
       "## Everything is an item",
       "The most important choice is also the most boring one. The CMS only knows about one thing, and I call it an item.",
-      "A project is an item. An article is an item. The AI snacks and the mockups are items too. They all have the same 22 fields, like title, slug, card text, thumbnail, tags and status. One field called kind says which section it belongs to.",
+      "A project is an item. An article is an item. The AI snacks and the mockups are items too. They all have the same 23 fields, like title, slug, card text, thumbnail, tags and status. One field called kind says which section it belongs to.",
       "That means I only had to build one form, one list and one detail page. When I added AI snacks later, I didn't need a new system. I added a new kind and a couple of extra fields.",
       "Old items don't break when I add a field either. Every item gets its missing fields filled in with empty values when it is read. So an article from before a feature existed still opens like normal.",
       "### The slug is the ID",

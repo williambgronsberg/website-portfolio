@@ -62,12 +62,23 @@ export interface Item {
   /** AI snacks: the setup prompt, shown in a copyable block. Plain text. */
   setup: string;
 
+  nb: ItemNb | null;
+
   status: ItemStatus;
   order: number;
   /** Shown on the home page. */
   featured: boolean;
   createdAt?: Timestamp | null;
   updatedAt?: Timestamp | null;
+}
+
+/** The Norwegian texts of an item. Empty fields fall back to the English ones. */
+export interface ItemNb {
+  title: string;
+  summary: string;
+  lead: string[];
+  body: string;
+  keyPoints: string[];
 }
 
 export type ItemInput = Omit<Item, "id" | "createdAt" | "updatedAt">;
@@ -103,6 +114,7 @@ export function emptyItem(kind: Kind = "project"): ItemInput {
     keyPoints: [],
     demo: "",
     setup: "",
+    nb: null,
     status: "draft",
     order: 0,
     featured: true,

@@ -9,7 +9,8 @@
         "intro": [
           "This portfolio shows the work I have done with websites, systems, visual design and digital presentation.",
           "Each project has helped me understand design, code, structure and how to build something that works for real users."
-        ]
+        ],
+        "all": "See all projects"
       },
       "snack": {
         "title": "AI snacks",
@@ -25,9 +26,12 @@
         "intro": [
           "A small collection of selected articles and documentation work.",
           "These articles focus on development, design, workflow and school projects."
-        ]
+        ],
+        "all": "See all articles"
       }
-    }
+    },
+    "kicker": "Portfolio · Web design · Development",
+    "aboutTitle": "About"
   },
   "footer": {
     "title": [
@@ -36,8 +40,19 @@
     ],
     "cta": "Tell me about it",
     "about": "Websites, prototypes and web apps for small businesses, made in Porsgrunn and Skien, Norway.",
-    "email": "william.berge.gronsberg27@gmail.com",
-    "github": "https://github.com/williambgronsberg"
+    "explore": "Explore",
+    "projects": "All projects",
+    "articles": "All articles",
+    "snacks": "AI snacks",
+    "work": "Work with me",
+    "services": "Services",
+    "email": "Email",
+    "copy": "Copy email",
+    "mailApp": "Mail app",
+    "copied": "Email copied",
+    "by": "Designed by",
+    "top": "Back to top",
+    "other": "Norsk"
   },
   "archive": {
     "project": {
@@ -88,5 +103,45 @@
       ],
       "empty": "No mockups here yet."
     }
+  },
+  "nav": {
+    "articles": "Articles",
+    "projects": "Projects",
+    "snacks": "AI snacks",
+    "hire": "Hire me",
+    "open": "Open menu",
+    "close": "Close menu"
+  },
+  "page": {
+    "loading": "Loading…",
+    "notFound": "Not found",
+    "back": "Back to portfolio",
+    "close": "Close page",
+    "draft": "Draft · only visible to you",
+    "open": "Open project",
+    "tryArticle": "Press play",
+    "trySnack": "Try it · tap the sides or use ← →",
+    "tryLabel": "Try it",
+    "fullScreen": "Open full screen",
+    "prompt": "The prompt",
+    "copyPrompt": "Copy prompt",
+    "promptCopied": "Prompt copied",
+    "copied": "{what} copied",
+    "palette": "Project color palette",
+    "copy": "Copy {what}",
+    "all": "All",
+    "archive": "Portfolio / 2025–2026"
+  },
+  "summary": {
+    "title": "The short version",
+    "more": "Show all",
+    "less": "Show less",
+    "by": "Summary written by AI, checked by William."
+  },
+  "titles": {
+    "home": "Web designer in Porsgrunn and Skien",
+    "projects": "All projects",
+    "articles": "Articles",
+    "notFound": "Not found"
   }
 }

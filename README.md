@@ -14,9 +14,9 @@ Log in at `/admin` to add, edit, reorder, hide or publish **projects**, **AI sna
 
 | Part | What it does |
 |---|---|
-| `src/copy.json` | Fixed text for the home and archive pages, shared by Vue and the prerender |
+| `src/locales/` | All fixed text in English and Norwegian (vue-i18n). Visitors get the language of their browser, and can switch in the footer. `items.nb.ts` has the Norwegian texts of the built-in items; new ones are written under "Norwegian version" in `/admin` |
 | `scripts/prerender.mjs` | Writes each page's text, link preview and structured data into its HTML, so search and AI crawlers can read it without JavaScript. New items get theirs on the next production release |
-| `public/tjenester/` | Services and prices (Norwegian) |
+| `public/tjenester/`, `public/services/` | Services and prices, one page per language. Change prices in both |
 | `public/page-transition.*` | Animation between pages, shared by the app and the static pages (`src/pageTransition.ts` runs it inside the app) |
 | `src/views/HomeView.vue` | Home page. Shows published items marked "Show on home page" |
 | `src/views/AllProjectsView.vue` | `/projects`, every published project, with tag filters |

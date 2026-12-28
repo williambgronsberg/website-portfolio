@@ -17,7 +17,7 @@ const DEFAULT_IMAGE = `${SITE}/assets/og-image.png`;
 
 const template = readFileSync(join(DIST, "index.html"), "utf8");
 // Same text as the Vue views, so crawlers that don't run JavaScript read what visitors see.
-const copy = JSON.parse(readFileSync("src/copy.json", "utf8"));
+const copy = JSON.parse(readFileSync("src/locales/en.json", "utf8"));
 const BASE = (process.env.BASE_PATH || "/").replace(/\/$/, "");
 const env = loadEnv("production", process.cwd(), "VITE_");
 
@@ -66,7 +66,7 @@ function render({ path, title, description, image, imageIsDefault, noindex = fal
 const p = (text) => (text ? `<p>${escapeHtml(text)}</p>` : "");
 const href = (url) => escapeHtml(url.startsWith("/") && !url.startsWith("//") ? BASE + url : url);
 const a = (url, label) => (/^(https?:|mailto:|\/)/.test(url) ? `<a href="${href(url)}">${escapeHtml(label)}</a>` : escapeHtml(label));
-const siteNav = `<nav>${[["/", "Home"], ["/projects", "Projects"], ["/articles", "Articles"], ["/tjenester/", "Services and prices"]]
+const siteNav = `<nav>${[["/", "Home"], ["/projects", "Projects"], ["/articles", "Articles"], ["/services/", "Services and prices"], ["/tjenester/", "Tjenester og priser"]]
   .map(([url, label]) => a(url, label)).join(" · ")}</nav>`;
 const metaRows = (item) => (item.meta ?? []).filter((m) => m.value).map((m) => p(`${m.label}: ${m.value}`)).join("");
 const card = (item) => `<article><h3>${a(item.link || `/p/${item.slug}`, item.title)}</h3>${p(item.summary)}${metaRows(item)}</article>`;
@@ -227,6 +227,7 @@ const sitemapUrls = [
   { path: "/projects" },
   { path: "/articles" },
   { path: "/tjenester/" },
+  { path: "/services/" },
   ...items
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
     .map((item) => ({ path: itemPath(item), updated: item.updatedAt ?? item.createdAt }))

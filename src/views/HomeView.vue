@@ -4,11 +4,10 @@ import SiteNav from "@/components/SiteNav.vue";
 import SiteFooter from "@/components/SiteFooter.vue";
 import EditorialSection from "@/components/EditorialSection.vue";
 import { byKind, useContent } from "@/composables/useContent";
-import copyText from "@/copy.json";
-import { withBase } from "@/types";
+import { useLocale } from "@/composables/useLocale";
 import { usePageEffects } from "@/composables/usePageEffects";
 
-const { about, servicesLink, sections } = copyText.home;
+const { t, list, services } = useLocale();
 
 const { published, publishedLoaded, subscribePublished } = useContent();
 subscribePublished();
@@ -29,7 +28,7 @@ usePageEffects(root, published);
     <div class="wrapper">
       <header class="hero">
         <div class="hero-title">
-          <p class="caption">Portfolio · Web design · Development</p>
+          <p class="caption">{{ t("home.kicker") }}</p>
 
           <div class="breathe-animation">
             <h1>
@@ -40,40 +39,40 @@ usePageEffects(root, published);
         </div>
 
         <div class="hero-info">
-          <p class="caption">About</p>
-          <p>{{ about }}</p>
-          <p><a class="hero-link" :href="withBase('/tjenester/')">{{ servicesLink }} ›</a></p>
+          <p class="caption">{{ t("home.aboutTitle") }}</p>
+          <p>{{ t("home.about") }}</p>
+          <p><a class="hero-link" :href="services">{{ t("home.servicesLink") }} ›</a></p>
         </div>
       </header>
 
       <main>
         <EditorialSection
           id="projects"
-          :title="sections.project.title"
-          :label="sections.project.label"
-          :intro="sections.project.intro"
+          :title="t('home.sections.project.title')"
+          :label="t('home.sections.project.label')"
+          :intro="list('home.sections.project.intro')"
           :items="projects"
           :loaded="publishedLoaded"
-          :see-all="{ label: 'See all projects', to: '/projects' }"
+          :see-all="{ label: t('home.sections.project.all'), to: '/projects' }"
         />
 
         <EditorialSection
           id="snacks"
-          :title="sections.snack.title"
-          :label="sections.snack.label"
-          :intro="sections.snack.intro"
+          :title="t('home.sections.snack.title')"
+          :label="t('home.sections.snack.label')"
+          :intro="list('home.sections.snack.intro')"
           :items="snacks"
           :loaded="publishedLoaded"
         />
 
         <EditorialSection
           id="articles"
-          :title="sections.article.title"
-          :label="sections.article.label"
-          :intro="sections.article.intro"
+          :title="t('home.sections.article.title')"
+          :label="t('home.sections.article.label')"
+          :intro="list('home.sections.article.intro')"
           :items="articles"
           :loaded="publishedLoaded"
-          :see-all="{ label: 'See all articles', to: '/articles' }"
+          :see-all="{ label: t('home.sections.article.all'), to: '/articles' }"
         />
 
       </main>

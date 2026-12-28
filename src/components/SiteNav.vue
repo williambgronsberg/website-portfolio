@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
-import { withBase } from "@/types";
+import { useLocale } from "@/composables/useLocale";
+
+const { t, services } = useLocale();
 
 const open = ref(false);
 
@@ -22,7 +24,7 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKey));
     class="menu-icon"
     type="checkbox"
     name="menu-icon"
-    :aria-label="open ? 'Close menu' : 'Open menu'"
+    :aria-label="t(open ? 'nav.close' : 'nav.open')"
     aria-controls="site-menu"
     :aria-expanded="open"
   />
@@ -33,10 +35,10 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKey));
 
   <nav id="site-menu" class="nav" :inert="!open">
     <ul>
-      <li><a href="#articles" @click="open = false">Articles</a></li>
-      <li><a href="#projects" @click="open = false">Projects</a></li>
-      <li><a href="#snacks" @click="open = false">AI snacks</a></li>
-      <li><a :href="withBase('/tjenester/')" @click="open = false">Hire me</a></li>
+      <li><a href="#articles" @click="open = false">{{ t("nav.articles") }}</a></li>
+      <li><a href="#projects" @click="open = false">{{ t("nav.projects") }}</a></li>
+      <li><a href="#snacks" @click="open = false">{{ t("nav.snacks") }}</a></li>
+      <li><a :href="services" @click="open = false">{{ t("nav.hire") }}</a></li>
     </ul>
   </nav>
 </template>

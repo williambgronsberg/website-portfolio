@@ -5,12 +5,13 @@ import ContentCard from "@/components/ContentCard.vue";
 import SkeletonCards from "@/components/SkeletonCards.vue";
 import { byKind, useContent } from "@/composables/useContent";
 import { usePageEffects } from "@/composables/usePageEffects";
-import copyText from "@/copy.json";
+import { useLocale } from "@/composables/useLocale";
 import type { Kind } from "@/types";
 
 const props = withDefaults(defineProps<{ kind?: Kind }>(), { kind: "project" });
 
-const copy = computed(() => copyText.archive[props.kind]);
+const { t, list, word } = useLocale();
+const key = computed(() => `archive.${props.kind}`);
 
 const router = useRouter();
 const { published, publishedLoaded, subscribePublished } = useContent();
@@ -34,26 +35,26 @@ usePageEffects(root, visible);
 
 <template>
   <div ref="root">
-    <button class="close-btn" aria-label="Close page" @click="close"><span></span><span></span></button>
+    <button class="close-btn" :aria-label="t('page.close')" @click="close"><span></span><span></span></button>
 
     <div class="wrapper">
       <header class="ap-hero">
-        <h1>{{ copy.title[0] }}<br />{{ copy.title[1] }}</h1>
+        <h1>{{ list(`${key}.title`)[0] }}<br />{{ list(`${key}.title`)[1] }}</h1>
       </header>
 
       <main class="d-grid">
         <aside class="d-side">
-          <h1>{{ copy.side }}</h1>
-          <p class="d-caption">Portfolio / 2025–2026</p>
+          <h1>{{ t(`${key}.side`) }}</h1>
+          <p class="d-caption">{{ t("page.archive") }}</p>
         </aside>
 
         <section class="d-content">
           <div class="ap-intro">
-            <p v-for="(text, i) in copy.lead" :key="i" class="d-lead">{{ text }}</p>
+            <p v-for="(text, i) in list(`${key}.lead`)" :key="i" class="d-lead">{{ text }}</p>
           </div>
 
           <div v-if="tags.length" class="ap-filters">
-            <button class="ap-filter" :class="{ active: filter === 'all' }" :aria-pressed="filter === 'all'" @click="filter = 'all'">All</button>
+            <button class="ap-filter" :class="{ active: filter === 'all' }" :aria-pressed="filter === 'all'" @click="filter = 'all'">{{ t("page.all") }}</button>
             <button
               v-for="tag in tags"
               :key="tag"
@@ -62,7 +63,7 @@ usePageEffects(root, visible);
               :aria-pressed="filter === tag"
               @click="filter = tag"
             >
-              {{ tag }}
+              {{ word(tag) }}
             </button>
           </div>
 
@@ -70,7 +71,7 @@ usePageEffects(root, visible);
             <SkeletonCards v-if="!publishedLoaded" :count="4" />
             <ContentCard v-for="item in visible" :key="item.id" :item="item" />
           </div>
-          <p v-if="publishedLoaded && !visible.length" class="ap-empty">{{ copy.empty }}</p>
+          <p v-if="publishedLoaded && !visible.length" class="ap-empty">{{ t(`${key}.empty`) }}</p>
         </section>
       </main>
     </div>

@@ -26,6 +26,13 @@ const leadText = ref(draft.lead.join("\n\n"));
 const tagsText = ref(draft.tags.join(", "));
 const paletteText = ref(draft.palette.join(", "));
 const pointsText = ref(draft.keyPoints.join("\n"));
+const nb = reactive({
+  title: draft.nb?.title ?? "",
+  summary: draft.nb?.summary ?? "",
+  lead: (draft.nb?.lead ?? []).join("\n\n"),
+  body: draft.nb?.body ?? "",
+  points: (draft.nb?.keyPoints ?? []).join("\n"),
+});
 const linkText = ref(draft.link ?? "");
 const error = ref("");
 
@@ -51,6 +58,12 @@ const splitList = (text: string) =>
     .map((s) => s.trim())
     .filter(Boolean);
 
+const splitParagraphs = (text: string) =>
+  text
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
 const paletteInvalid = computed(() => splitList(paletteText.value).filter((h) => !HEX.test(h)));
 
 function build(): ItemInput | null {
@@ -67,16 +80,16 @@ function build(): ItemInput | null {
     summary: draft.summary.trim(),
     body: draft.body.trim(),
     keyPoints: draft.kind === "article" ? toPoints(pointsText.value) : [],
+    nb: Object.values(nb).some((x) => x.trim())
+      ? { title: nb.title.trim(), summary: nb.summary.trim(), lead: splitParagraphs(nb.lead), body: nb.body.trim(), keyPoints: toPoints(nb.points) }
+      : null,
     demo: draft.demo.trim(),
     setup: draft.setup.trim(),
     link: linkText.value.trim() || null,
     thumb: thumbUrl.value
       ? { url: thumbUrl.value, alt: thumbAlt.value.trim() || draft.title.trim(), type: thumbType.value }
       : null,
-    lead: leadText.value
-      .split(/\n\s*\n/)
-      .map((p) => p.trim())
-      .filter(Boolean),
+    lead: splitParagraphs(leadText.value),
     tags: splitList(tagsText.value).map((t) => t.toLowerCase()),
     palette: splitList(paletteText.value),
     meta: draft.meta.filter((m) => m.label.trim() || m.value.trim()),
@@ -256,6 +269,32 @@ Leave a blank line between paragraphs.
       <div class="form-group">
         <label for="f-setup">Setup prompt (shown with a Copy button)</label>
         <textarea id="f-setup" v-model="draft.setup" class="input" rows="14"></textarea>
+      </div>
+    </fieldset>
+
+    <!-- ===== NORWEGIAN ===== -->
+    <fieldset class="form-fieldset">
+      <legend>Norwegian version (optional)</legend>
+      <span class="form-hint">Shown to people with a Norwegian browser. What you leave empty is shown in English.</span>
+      <div class="form-group">
+        <label for="f-nb-title">Title</label>
+        <input id="f-nb-title" v-model="nb.title" class="input" lang="nb" />
+      </div>
+      <div class="form-group">
+        <label for="f-nb-summary">Card text</label>
+        <textarea id="f-nb-summary" v-model="nb.summary" class="input" rows="3" lang="nb"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="f-nb-lead">Intro (blank line between paragraphs)</label>
+        <textarea id="f-nb-lead" v-model="nb.lead" class="input" rows="4" lang="nb"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="f-nb-body">{{ draft.kind === "article" ? "Article text" : "Main text" }}</label>
+        <textarea id="f-nb-body" v-model="nb.body" class="input" :rows="draft.kind === 'article' ? 12 : 5" lang="nb"></textarea>
+      </div>
+      <div v-if="draft.kind === 'article'" class="form-group">
+        <label for="f-nb-points">Short version, one point per line</label>
+        <textarea id="f-nb-points" v-model="nb.points" class="input" rows="4" lang="nb"></textarea>
       </div>
     </fieldset>
 

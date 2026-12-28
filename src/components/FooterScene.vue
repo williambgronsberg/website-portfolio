@@ -122,8 +122,9 @@ function draw(now: number) {
   const written = still ? 2 : started ? t / WRITE_MS : 0;
   const trip = (t / DAY_MS + 0.42) % 1;
   // Up from behind the big peak, across the right half, and down again: never behind the headline.
+  // On a phone the headline fills the width, so there it stays below it.
   const sunX = 0.6 + trip * 0.44;
-  const sun = { x: toScreen(sunX), y: height * (0.68 - Math.sin(Math.PI * trip) * 0.44), r: Math.min(56, height * 0.105) };
+  const sun = { x: toScreen(sunX), y: height * (0.68 - Math.sin(Math.PI * trip) * (width < 700 ? 0.31 : 0.44)), r: Math.min(56, height * 0.105) };
 
   if (!streak && !still && t > 5000 && Math.random() < 0.004) {
     streak = { x: width * (0.45 + Math.random() * 0.4), y: ROW * Math.floor(2 + Math.random() * 7), at: now };
