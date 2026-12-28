@@ -5,13 +5,17 @@
 	/* Edge to edge, out of the wrapper's and the body's padding. */
 	width: 100vw;
 	margin: 0 calc(50% - 50vw) -24px;
+	/* The whole footer is one screen: the view takes what the links leave. */
+	display: grid;
+	grid-template-rows: minmax(340px, 1fr) auto auto;
+	min-height: 100vh;
+	min-height: 100svh;
 	--gutter: max(96px, calc((100vw - 1800px) / 2 + 72px));
 }
 
 .site-footer__scene {
 	position: relative;
 	isolation: isolate;
-	height: clamp(560px, 88vh, 860px);
 	padding: 0 var(--gutter);
 	overflow: hidden;
 }
@@ -26,11 +30,11 @@
 
 .site-footer__view {
 	border-top: 1px solid var(--separator);
-	padding-top: 72px;
+	padding-top: clamp(28px, 6vh, 64px);
 }
 
 .site-footer h2 {
-	font-size: clamp(40px, 6.4vw, 104px);
+	font-size: clamp(38px, min(5vw, 9.5vh), 80px);
 	font-weight: 700;
 	line-height: .95;
 	letter-spacing: -.045em;
@@ -41,9 +45,12 @@
 	position: relative;
 	display: inline-flex;
 	align-items: center;
-	min-height: 52px;
-	margin-top: 32px;
-	padding: 0 26px;
+	min-height: 48px;
+	margin-top: 24px;
+	padding: 0 24px;
+	border: 0;
+	cursor: pointer;
+	font-family: inherit;
 	border-radius: var(--radius-pill);
 	background: var(--accent);
 	color: var(--accent-on);
@@ -52,13 +59,46 @@
 	transition: background var(--duration-fast) var(--curve-standard), transform var(--duration-press) var(--curve-standard);
 }
 
+/* The address and three ways to use it, where the button was. */
+.site-footer__write { margin-top: 20px; }
+
+.site-footer__write p {
+	font-size: 17px;
+	width: fit-content;
+	font-weight: 500;
+	color: var(--text-primary);
+	background: var(--bg);
+	overflow-wrap: anywhere;
+}
+
+.site-footer__write div {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.site-footer__write .site-footer__cta { margin: 0; }
+
+.site-footer__write a {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	padding: 0 20px;
+	border-radius: var(--radius-pill);
+	background: #262626;
+	font-size: 16px;
+	font-weight: 500;
+}
+
 .site-footer__cta:active { transform: scale(var(--press-scale)); }
 
 .site-footer__links {
 	display: grid;
 	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
-	gap: 40px 32px;
-	padding: 40px var(--gutter) 64px;
+	gap: 20px 32px;
+	padding: 16px var(--gutter) 20px;
 }
 
 .site-footer__about {
@@ -69,7 +109,7 @@
 }
 
 .site-footer h3 {
-	margin-bottom: 8px;
+	margin-bottom: 2px;
 	font-size: 14px;
 	font-weight: 500;
 	color: var(--text-secondary);
@@ -78,17 +118,26 @@
 .site-footer ul { list-style: none; }
 
 .site-footer li a,
+.site-footer li button,
 .site-footer__base a,
 .site-footer__base button {
 	position: relative;
 	display: inline-flex;
 	align-items: center;
-	min-height: 44px;
+	min-height: 36px;
 	color: var(--text-primary);
 	transition: color var(--duration-fast) var(--curve-standard);
 }
 
-.site-footer li a {
+.site-footer li button {
+	border: 0;
+	background: none;
+	font: inherit;
+	cursor: pointer;
+}
+
+.site-footer li a,
+.site-footer li button {
 	font-size: 17px;
 	font-weight: 500;
 }
@@ -100,7 +149,7 @@
 	justify-content: space-between;
 	gap: 0 32px;
 	margin: 0 var(--gutter);
-	padding: 12px 0 calc(20px + env(safe-area-inset-bottom));
+	padding: 8px 0 calc(10px + env(safe-area-inset-bottom));
 	border-top: 1px solid var(--separator);
 	font-size: 14px;
 	color: var(--text-secondary);
@@ -136,27 +185,37 @@
 @media (hover: hover) {
 	.site-footer__cta:hover { background: var(--accent-hover); }
 
+	.site-footer__write a:hover { background: #333; }
+
 	.site-footer li a:hover,
+	.site-footer li button:hover,
 	.site-footer__base a:hover,
 	.site-footer__base button:hover { color: var(--accent); }
 }
 
 @media (max-width: 900px) {
-	.site-footer { --gutter: 34px; }
+	.site-footer { --gutter: 34px; margin-bottom: -14px; }
 }
 
 @media (max-width: 640px) {
 	.site-footer { --gutter: 20px; }
 
-	.site-footer__scene { height: clamp(500px, 78svh, 640px); }
-
-	.site-footer__view { padding-top: 48px; }
-
 	.site-footer__links {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		padding-top: 24px;
-		padding-bottom: 40px;
 	}
 
-	.site-footer__about { grid-column: 1 / -1; }
+	/* The hero already says this, and the screen is short. */
+	.site-footer__about { display: none; }
+}
+
+@media (max-width: 520px) {
+	.site-footer { margin-bottom: -10px; }
+}
+
+/* Fingers need taller links. */
+@media (pointer: coarse) {
+	.site-footer li a,
+	.site-footer li button,
+	.site-footer__base a,
+	.site-footer__base button { min-height: 44px; }
 }
