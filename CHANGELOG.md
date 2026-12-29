@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/williambgronsberg/website-portfolio/compare/v1.6.0...v1.7.0) (2026-12-29)
+
+
+### Features
+
+* serve the Grenland Bygg concept at /grenlandbygg ([#24](https://github.com/williambgronsberg/website-portfolio/issues/24)) ([401ed3c](https://github.com/williambgronsberg/website-portfolio/commit/401ed3c6ab31431d6e091fb2c1de6b37038eb6d2))
+
 ## [1.6.0](https://github.com/williambgronsberg/website-portfolio/compare/v1.5.0...v1.6.0) (2026-12-28)
 
 
