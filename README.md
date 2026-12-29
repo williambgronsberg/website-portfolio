@@ -24,6 +24,7 @@ Log in at `/admin` to add, edit, reorder, hide or publish **projects**, **AI sna
 | `src/views/AdminView.vue` | `/admin`, the publish panel |
 | `src/composables/useContent.ts` | Reads from and writes to Firestore |
 | `firestore.rules` | Anyone can read published items. Only admins can see drafts or write |
+| `/grenlandbygg/` | Client concept from the [grenlandbygg](https://github.com/williambgronsberg/grenlandbygg) repo. `release.yml` copies its `main` into the build, so changes there go live with the next production release |
 | `public/` | Static files copied as-is (images, the old `project-side-edge` pages, CNAME) |
 
 Without a Firebase config, the site still runs and shows the content from `src/seed/seed.ts`.
