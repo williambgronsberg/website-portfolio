@@ -41,6 +41,17 @@ jobs:
         env:
           BASE_PATH: /website-portfolio-dev/
 
+      # Same client concept as prod (see release.yml), so it can be checked here first.
+      - uses: actions/checkout@v4
+        with:
+          repository: williambgronsberg/grenlandbygg
+          path: grenlandbygg
+      - name: Add the Grenland Bygg concept
+        run: |
+          rm -rf grenlandbygg/.git grenlandbygg/README.md
+          test -f grenlandbygg/index.html
+          mv grenlandbygg dist/grenlandbygg
+
       # Keep the dev site out of search engines and drop prod-only files.
       - name: Make the build dev-only
         run: |
