@@ -52,7 +52,7 @@ jobs:
       - run: npm run build
 
       # The Grenland Bygg concept lives in its own repo and is served at
-      # https://williambgronsberg.no/grenlandbygg/. Prod only, not on the dev site.
+      # https://williambgronsberg.no/grenlandbygg/.
       - uses: actions/checkout@v4
         with:
           repository: williambgronsberg/grenlandbygg
