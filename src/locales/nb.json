@@ -52,7 +52,12 @@
     "copied": "E-posten er kopiert",
     "by": "Designet av",
     "top": "Til toppen",
-    "other": "English"
+    "other": "English",
+    "haptics": "Vibrasjon i musen",
+    "hapticsOn": "Vibrasjon i musen: på",
+    "hapticsWait": "Kobler til …",
+    "hapticsHint": "For Logitech MX Master 4 med tillegget HapticWeb",
+    "hapticsMissing": "Fant ikke tillegget HapticWeb. Det krever en MX Master 4 og Logi Options+."
   },
   "archive": {
     "project": {
