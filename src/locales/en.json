@@ -52,7 +52,12 @@
     "copied": "Email copied",
     "by": "Designed by",
     "top": "Back to top",
-    "other": "Norsk"
+    "other": "Norsk",
+    "haptics": "Mouse haptics",
+    "hapticsOn": "Mouse haptics: on",
+    "hapticsWait": "Connecting…",
+    "hapticsHint": "For the Logitech MX Master 4 with the HapticWeb plugin",
+    "hapticsMissing": "Couldn’t reach the HapticWeb plugin. It needs an MX Master 4 and Logi Options+."
   },
   "archive": {
     "project": {

@@ -5,8 +5,10 @@
  *    but toggling an <input type="checkbox" switch> plays the system haptic, so we click
  *    a hidden one. iOS only plays it while it is handling the tap itself, so the first
  *    tick must run synchronously in the click handler (not in a setTimeout).
- *  - Desktop and older iOS: no vibration hardware or API, so it does nothing.
+ *  - Desktop: the MX Master 4 mouse, if the visitor turns it on in the footer (see mouseHaptics.ts).
+ *  - Older iOS: no vibration API, so it does nothing.
  */
+import { mouseHaptic, restoreMouseHaptics } from "./mouseHaptics";
 
 export type HapticKind = "tap" | "success" | "error";
 
@@ -19,7 +21,7 @@ const PATTERNS: Record<HapticKind, number | number[]> = {
 const IOS_TICKS: Record<HapticKind, number> = { tap: 1, success: 2, error: 3 };
 
 const canVibrate = typeof navigator !== "undefined" && typeof navigator.vibrate === "function";
-const isTouch = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches;
+export const isTouch = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches;
 const isIOS =
   typeof navigator !== "undefined" &&
   (/iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -40,7 +42,7 @@ function iosTick() {
 }
 
 export function haptic(kind: HapticKind = "tap") {
-  if (!isTouch) return;
+  if (!isTouch) return mouseHaptic(kind);
   try {
     if (canVibrate) {
       navigator.vibrate(PATTERNS[kind]);
@@ -58,9 +60,11 @@ const INTERACTIVE =
 
 /** One light tap for every link, button and toggle on the site. */
 export function installTapHaptics() {
-  if (!isTouch) return;
-  if (canVibrate) {
-    installVibrateOnClick();
+  if (!isTouch) {
+    restoreMouseHaptics();
+    installTickOnClick();
+  } else if (canVibrate) {
+    installTickOnClick();
     installScrollTicks();
   } else if (isIOS) installIOSTapSwitches();
 }
@@ -120,7 +124,7 @@ function installScrollTicks() {
   );
 }
 
-function installVibrateOnClick() {
+function installTickOnClick() {
   let last = 0;
   document.addEventListener(
     "click",
@@ -128,6 +132,8 @@ function installVibrateOnClick() {
       const target = e.target as Element | null;
       if (!target || target.closest("[data-haptic]")) return; // our own hidden switch
       if (!target.closest(INTERACTIVE)) return;
+      // Enter and Space also click, but then the hand is not on the mouse.
+      if (!isTouch && e.detail === 0) return;
       // A tap on a <label> also clicks its input: count it once.
       const now = performance.now();
       if (now - last < 60) return;

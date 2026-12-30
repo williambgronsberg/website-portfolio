@@ -2,6 +2,8 @@
 import { inject, nextTick, ref } from "vue";
 import FooterScene from "@/components/FooterScene.vue";
 import { useLocale } from "@/composables/useLocale";
+import { haptic, isTouch } from "@/haptics";
+import { mouseHapticsOn, toggleMouseHaptics } from "@/mouseHaptics";
 import type { ToastType } from "@/types";
 
 const EMAIL = "william.berge.gronsberg27@gmail.com";
@@ -30,6 +32,16 @@ async function copyEmail() {
   } catch {
     showToast(EMAIL);
   }
+}
+
+const connecting = ref(false);
+async function toggleHaptics() {
+  if (connecting.value) return;
+  connecting.value = true;
+  const ok = await toggleMouseHaptics();
+  connecting.value = false;
+  if (!ok) showToast(t("footer.hapticsMissing"), "error");
+  else if (mouseHapticsOn.value) haptic("success");
 }
 
 function toTop() {
@@ -82,6 +94,9 @@ function toTop() {
         <RouterLink :to="{ name: 'item', params: { slug: 'nerdy-cmd' } }">W.B.G.</RouterLink>
       </p>
       <div>
+        <button v-if="!isTouch" type="button" :title="t('footer.hapticsHint')" @click="toggleHaptics">
+          {{ t(connecting ? "footer.hapticsWait" : mouseHapticsOn ? "footer.hapticsOn" : "footer.haptics") }}
+        </button>
         <button type="button" :lang="lang === 'nb' ? 'en' : 'nb'" @click="switchLocale">{{ t("footer.other") }}</button>
         <button type="button" @click="toTop">{{ t("footer.top") }}&nbsp;<span aria-hidden="true">↑</span></button>
       </div>
