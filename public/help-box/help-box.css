@@ -1,0 +1,253 @@
+/* The help box. Own values, since the static pages don't have the tokens from src/style.css. */
+.hb {
+	--hb-accent: #F0FE71;
+	--hb-line: rgba(255, 255, 255, .12);
+	--hb-soft: rgba(255, 255, 255, .68);
+	--hb-curve: cubic-bezier(.2, 0, 0, 1);
+	color: #f5f5f5;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+.hb [hidden] { display: none; }
+.hb button, .hb input { font: inherit; }
+.hb button { cursor: pointer; }
+
+.hb-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+/* Not on /admin and /login, and not over the open menu */
+html[data-no-help] .hb,
+html:has(#menu-icon:checked) .hb { display: none; }
+
+.hb .hb-launch,
+.hb-panel {
+	position: fixed;
+	right: max(20px, env(safe-area-inset-right));
+	bottom: max(20px, env(safe-area-inset-bottom));
+	z-index: 990;
+}
+
+.hb .hb-launch {
+	min-height: 48px;
+	padding: 0 22px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--hb-accent);
+	color: #0c0c0c;
+	font-weight: 600;
+	box-shadow: 0 6px 24px rgba(0, 0, 0, .5);
+	transition: transform .1s var(--hb-curve), opacity .15s, visibility .15s;
+}
+
+.hb .hb-launch.hb-away { opacity: 0; visibility: hidden; }
+
+.hb-launch:active, .hb-send:active, .hb-chips button:active, .hb-actions > :active { transform: scale(.97); }
+
+.hb-panel {
+	display: flex;
+	flex-direction: column;
+	width: min(400px, calc(100vw - 40px));
+	height: min(620px, calc(100dvh - 110px));
+	border: 1px solid var(--hb-line);
+	border-radius: 16px;
+	background: #151515;
+	box-shadow: 0 16px 60px rgba(0, 0, 0, .6);
+	overflow: hidden;
+	transform-origin: bottom right;
+	animation: hb-in .2s var(--hb-curve);
+}
+
+@keyframes hb-in { from { opacity: 0; transform: scale(.96); } }
+
+.hb-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 8px 8px 8px 20px;
+	border-bottom: 1px solid var(--hb-line);
+}
+
+.hb-head h2 { margin: 0; font-size: 17px; font-weight: 650; }
+
+.hb-close {
+	position: relative;
+	width: 44px;
+	height: 44px;
+	border: 0;
+	background: none;
+}
+
+.hb-close span {
+	position: absolute;
+	left: 13px;
+	top: 21px;
+	width: 18px;
+	height: 1.5px;
+	background: #f5f5f5;
+}
+
+.hb-close span:first-child { transform: rotate(45deg); }
+.hb-close span:last-child { transform: rotate(-45deg); }
+
+.hb-log {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 20px;
+}
+
+.hb-log > * { flex: none; margin: 0; }
+.hb-log p, .hb-log h3, .hb-log ul { margin: 0; padding: 0; }
+.hb-answer { overflow-wrap: anywhere; white-space: pre-line; }
+.hb-answer h3 { font-size: 17px; font-weight: 650; }
+
+.hb-answer .hb-price {
+	margin-top: 4px;
+	font-size: 24px;
+	font-weight: 650;
+	letter-spacing: -.03em;
+	line-height: 1.2;
+	color: var(--hb-accent);
+}
+
+.hb-small, .hb-wait { font-size: 14px; color: var(--hb-soft); }
+.hb-small + p { margin-top: 12px; }
+
+.hb-me {
+	align-self: flex-end;
+	max-width: 85%;
+	overflow-wrap: anywhere;
+}
+
+.hb-log > .hb-me { padding: 9px 14px; border-radius: 14px; background: #2a2a2a; }
+
+.hb-included { margin-top: 10px; list-style: none; }
+.hb-log .hb-included { margin-top: 10px; }
+.hb-included li { position: relative; padding: 3px 0 3px 22px; font-size: 15px; }
+
+.hb-included li::before {
+	content: "";
+	position: absolute;
+	left: 2px;
+	top: 9px;
+	width: 10px;
+	height: 5px;
+	border: solid var(--hb-soft);
+	border-width: 0 0 1.5px 1.5px;
+	transform: rotate(-45deg);
+}
+
+.hb-log .hb-prices { margin-top: 12px; list-style: none; }
+.hb-prices li { border-top: 1px solid var(--hb-line); }
+
+.hb-prices button {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 0 12px;
+	width: 100%;
+	padding: 10px 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	text-align: left;
+}
+
+.hb-prices b { font-weight: 600; white-space: nowrap; }
+.hb-prices small { grid-column: 1 / -1; font-size: 14px; color: var(--hb-soft); }
+
+.hb-chips { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.hb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+.hb-chips button,
+.hb-actions > * {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 16px;
+	border: 1px solid rgba(255, 255, 255, .28);
+	border-radius: 999px;
+	background: none;
+	color: #f5f5f5;
+	font-size: 15px;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+
+.hb-write {
+	min-height: 44px;
+	margin-top: 4px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--hb-accent);
+	font-weight: 600;
+}
+
+.hb-form { display: flex; gap: 8px; padding: 12px 12px 0; border-top: 1px solid var(--hb-line); }
+
+/* 16px or more: iPhones zoom in on smaller fields */
+.hb-form input {
+	flex: 1;
+	min-width: 0;
+	min-height: 44px;
+	padding: 0 14px;
+	border: 1px solid rgba(255, 255, 255, .28);
+	border-radius: 10px;
+	background: #0c0c0c;
+	color: #f5f5f5;
+}
+
+.hb-form input::placeholder { color: rgba(255, 255, 255, .6); opacity: 1; }
+
+.hb-send {
+	min-height: 44px;
+	padding: 0 16px;
+	border: 0;
+	border-radius: 10px;
+	background: var(--hb-accent);
+	color: #0c0c0c;
+	font-weight: 600;
+}
+
+.hb-send:disabled { opacity: .5; cursor: default; }
+.hb-note { margin: 0; padding: 8px 14px 12px; font-size: 13px; line-height: 1.4; color: var(--hb-soft); }
+
+.hb :focus-visible { outline: 2px solid var(--hb-accent); outline-offset: 2px; }
+.hb .hb-launch:focus-visible { outline-color: #fff; }
+
+@media (hover: hover) {
+	.hb .hb-launch:hover, .hb-send:hover:not(:disabled) { background: #e2f05f; }
+	.hb-chips button:hover, .hb-actions > :hover { border-color: var(--hb-accent); color: var(--hb-accent); }
+	.hb-prices button:hover span, .hb-write:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+@media (max-width: 520px) {
+	.hb-panel {
+		right: 0;
+		bottom: 0;
+		width: 100%;
+		height: min(620px, 86dvh);
+		border-width: 1px 0 0;
+		border-radius: 16px 16px 0 0;
+		padding-bottom: env(safe-area-inset-bottom);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hb-panel { animation: none; }
+	.hb .hb-launch { transition: none; }
+}
+
+@media print { .hb { display: none; } }

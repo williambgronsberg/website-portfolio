@@ -1,0 +1,83 @@
+{
+  "email": "william.berge.gronsberg27@gmail.com",
+  "services": [
+    {
+      "id": "sub",
+      "match": "abonnement|subscription|vedlikehold|maintenance|maintain|oppdater|holde? .*(oppdatert|ved like)|keep .*up to date|per month|monthly|månedlig|i måneden",
+      "en": { "name": "Website subscription", "price": "NOK 500", "note": "per month", "about": "I keep your website up to date. You send me what you want changed, and I publish it.", "includes": ["Changes to text and images", "Up to 1 hour of work every month", "Technical updates"] },
+      "nb": { "name": "Nettsideabonnement", "price": "500 kr", "note": "per måned", "about": "Jeg holder nettsiden din oppdatert. Du sender meg det du vil endre, så legger jeg det ut.", "includes": ["Endringer i tekst og bilder", "Inntil 1 time arbeid hver måned", "Tekniske oppdateringer"] }
+    },
+    {
+      "id": "tech",
+      "match": "teknisk hjelp|technical help|\\bfix\\b|\\bfiks|\\bbug|\\bfeil\\b|sitter fast|\\bstuck\\b|timepris|per time|per hour|hourly|code review|kodegjennomgang",
+      "en": { "name": "Technical help", "price": "NOK 200–400", "note": "per hour", "about": "Practical help when you are stuck in a project you already have.", "includes": ["Code and architecture review", "Environment setup", "Publishing", "Technical guidance"] },
+      "nb": { "name": "Teknisk hjelp", "price": "200–400 kr", "note": "per time", "about": "Praktisk hjelp når du sitter fast i et prosjekt du allerede har.", "includes": ["Kode- og arkitekturgjennomgang", "Miljøoppsett", "Publisering", "Teknisk veiledning"] }
+    },
+    {
+      "id": "mvp",
+      "match": "\\bmvp|prototyp",
+      "en": { "name": "MVP / Prototype", "price": "NOK 6,000 – 10,000", "note": "Done in 3–6 weeks", "about": "A first version of your idea, so you can quickly test it with real users.", "includes": ["Idea analysis", "Architecture", "Frontend and backend", "Authentication", "Publishing"] },
+      "nb": { "name": "MVP / Prototype", "price": "6 000 – 10 000 kr", "note": "Ferdig på 3–6 uker", "about": "En første versjon av ideen din, så du raskt kan teste den med ekte brukere.", "includes": ["Idéanalyse", "Arkitektur", "Frontend og backend", "Autentisering", "Publisering"] }
+    },
+    {
+      "id": "app",
+      "match": "web ?-?app|webapplikasjon|\\bapp(en|er|s)?\\b|database|innlogging|\\blogin\\b|admin ?panel",
+      "en": { "name": "Web app", "price": "From NOK 10,000", "note": "Done in 4–8 weeks", "about": "A complete small web app with user accounts and features, a database and server logic.", "includes": ["React / Next.js", "REST API", "Database integration", "Admin panel"] },
+      "nb": { "name": "Webapplikasjon", "price": "Fra 10 000 kr", "note": "Ferdig på 4–8 uker", "about": "En fullverdig liten webapp med brukerfunksjonalitet, database og serverlogikk.", "includes": ["React / Next.js", "REST API", "Databaseintegrasjon", "Adminpanel"] }
+    },
+    {
+      "id": "web",
+      "match": "nettsid|nettsted|hjemmesid|web ?-?sid|web ?-?site|homepage|landing ?page|landingssid",
+      "en": { "name": "Simple website", "price": "NOK 3,500 – 7,000", "note": "Done in 1–2 weeks", "about": "A clean, modern and responsive website.", "includes": ["Design based on references", "Responsive design", "Basic SEO", "Publishing the website"] },
+      "nb": { "name": "Enkel nettside", "price": "3 500 – 7 000 kr", "note": "Ferdig på 1–2 uker", "about": "En ren, moderne og responsiv nettside.", "includes": ["Design basert på referanser", "Responsivt design", "Grunnleggende SEO", "Publisering av nettsiden"] }
+    }
+  ],
+  "topics": [
+    {
+      "id": "start",
+      "match": "\\bi gang\\b|get(ting)? started|\\bstarter?\\b|\\bstart\\b|møte|meeting|konsultasjon|consult|hvordan funker|how does it work|neste steg|next step",
+      "write": true,
+      "en": "The first meeting is free. Write a few lines about what you need, and William helps you choose direction, scope and technology.",
+      "nb": "Det første møtet er gratis. Skriv noen linjer om hva du trenger, så hjelper William deg med å velge retning, omfang og teknologi."
+    },
+    {
+      "id": "price",
+      "match": "pris|kost|price|pricing|cost|how much|hvor mye|budsjett|budget|billig|cheap",
+      "list": true,
+      "en": "These are the prices. Tap one to see what you get.",
+      "nb": "Dette er prisene. Trykk på en for å se hva du får."
+    },
+    {
+      "id": "time",
+      "match": "hvor lang|hvor fort|hvor raskt|\\buker?\\b|leveringstid|how long|how fast|how soon|\\bweeks?\\b|deadline|frist",
+      "en": "A simple website is done in 1–2 weeks, a prototype in 3–6 weeks and a web app in 4–8 weeks.",
+      "nb": "En enkel nettside er ferdig på 1–2 uker, en prototype på 3–6 uker og en webapp på 4–8 uker."
+    },
+    {
+      "id": "contact",
+      "match": "kontakt|contact|e-?post|\\be?-?mail|snakke? med|talk to|ring(e|er)?\\b|telefon|phone|\\bcall\\b",
+      "write": true,
+      "en": "Write to William by email.",
+      "nb": "Skriv til William på e-post."
+    },
+    {
+      "id": "area",
+      "match": "porsgrunn|skien|grenland|\\bnorge\\b|norway|\\bhvor (er|holder|jobber)|where are you|based",
+      "en": "William is based in Porsgrunn and Skien, and builds for businesses in the rest of Norway too.",
+      "nb": "William holder til i Porsgrunn og Skien, og bygger for bedrifter i resten av Norge også."
+    },
+    {
+      "id": "work",
+      "match": "prosjekt|project|portfolio|portefølje|eksemp|example|tidligere arbeid|previous work",
+      "link": "projects",
+      "en": "You can see what William has built on the projects page.",
+      "nb": "Du kan se hva William har bygget på prosjektsiden."
+    },
+    {
+      "id": "who",
+      "match": "hvem er|who (is|are)|about you|om deg|grønsberg|gronsberg",
+      "en": "William Berge Grønsberg is a web designer and developer. He runs the web studio Grønsberg Development, and he does the work himself.",
+      "nb": "William Berge Grønsberg er webdesigner og utvikler. Han driver webstudioet Grønsberg Development, og gjør jobben selv."
+    }
+  ]
+}

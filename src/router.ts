@@ -59,6 +59,11 @@ router.beforeEach(async (to) => {
 
 installPageTransition(router);
 
+// The help box is for visitors, not for /admin.
+router.afterEach((to) => {
+  document.documentElement.toggleAttribute("data-no-help", to.name === "admin" || to.name === "login");
+});
+
 // ===== Title and focus after a page change =====
 // Same titles as scripts/prerender.mjs. ItemView sets its own once the item is loaded.
 const NAME = "William Berge Grønsberg";
