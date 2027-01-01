@@ -17,6 +17,8 @@ Log in at `/admin` to add, edit, reorder, hide or publish **projects**, **AI sna
 | `src/locales/` | All fixed text in English and Norwegian (vue-i18n). Visitors get the language of their browser, and can switch in the footer. `items.nb.ts` has the Norwegian texts of the built-in items; new ones are written under "Norwegian version" in `/admin` |
 | `scripts/prerender.mjs` | Writes each page's text, link preview and structured data into its HTML, so search and AI crawlers can read it without JavaScript. New items get theirs on the next production release |
 | `public/tjenester/`, `public/services/` | Services and prices, one page per language. Change prices in both |
+| `public/help-box/` | The help box in the corner of every page. Its prices are in `facts.json`, and the build stops if they differ from the services pages |
+| `help/` | Optional worker that lets an AI answer in the help box |
 | `public/page-transition.*` | Animation between pages, shared by the app and the static pages (`src/pageTransition.ts` runs it inside the app) |
 | `src/views/HomeView.vue` | Home page. Shows published items marked "Show on home page" |
 | `src/views/AllProjectsView.vue` | `/projects`, every published project, with tag filters |
@@ -104,6 +106,21 @@ A portfolio uses a tiny fraction of this. On the Spark plan, Firebase stops serv
 ## Short version of articles
 
 Articles show a short version at the top (`keyPoints`). When you publish an article without one, `/admin` writes it with the summarizer built into desktop Chrome and waits for you to read it before you press **Publish** again. It runs on your own computer, so there is no API key. It reads English, not Norwegian. The first time, press **Write it for me**, because Chrome has to download the model.
+
+## Help box
+
+The box works without any setup: it gives the ready answers in `public/help-box/facts.json` and helps the visitor write you an email. To let an AI answer, deploy the worker in `help/`. It runs an open model on Cloudflare's free plan (10,000 neurons a day). When the free amount is used up, the box goes back to the ready answers, and nothing is billed as long as you stay on the Workers Free plan.
+
+1. Create a free account at [cloudflare.com](https://dash.cloudflare.com/sign-up).
+2. Deploy, and sign in when the browser opens:
+   ```bash
+   cd help && npx wrangler deploy
+   ```
+3. Put the address it prints in `API` at the top of `public/help-box/help-box.js`, and push.
+
+After changing `facts.json`, deploy the worker again so the AI knows it too.
+
+Don't use the free Gemini API for this: Google only allows its paid services in apps for visitors in the EEA, which includes Norway.
 
 ## MCP: write article and project drafts with Claude
 
