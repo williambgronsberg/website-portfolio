@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.0](https://github.com/williambgronsberg/website-portfolio/compare/v1.8.0...v1.9.0) (2026-12-30)
+
+
+### Features
+
+* add haptics for the MX Master 4 mouse, turned on in the footer ([#28](https://github.com/williambgronsberg/website-portfolio/issues/28)) ([706dcdf](https://github.com/williambgronsberg/website-portfolio/commit/706dcdfc2c68c1cf74ca2bc9182c76a595530447))
+
 ## [1.8.0](https://github.com/williambgronsberg/website-portfolio/compare/v1.7.0...v1.8.0) (2026-12-29)
 
 
